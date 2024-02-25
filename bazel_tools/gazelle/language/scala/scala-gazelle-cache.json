@@ -1,0 +1,6113 @@
+{
+  "packageCount": 54,
+  "rules": [
+    {
+      "label": "//app/articles/controllers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ArticleController.scala",
+          "imports": [
+            "articles.controllers.ArticleController.defaultLimit",
+            "articles.controllers.ArticleController.defaultOffset",
+            "articles.exceptions.AuthorMismatchException",
+            "articles.models._",
+            "articles.services.ArticleReadService",
+            "articles.services.ArticleWriteService",
+            "commons.controllers.RealWorldAbstractController",
+            "commons.exceptions.MissingModelException",
+            "commons.models.Descending",
+            "commons.models.Ordering",
+            "commons.models.Username",
+            "commons.services.ActionRunner",
+            "org.apache.commons.lang3.StringUtils",
+            "play.api.libs.json._",
+            "play.api.mvc.Action",
+            "play.api.mvc.AnyContent",
+            "play.api.mvc.ControllerComponents",
+            "users.controllers.AuthenticatedActionBuilder",
+            "users.controllers.OptionallyAuthenticatedActionBuilder"
+          ],
+          "packages": [
+            "articles.controllers"
+          ],
+          "classes": [
+            "articles.controllers.ArticleController"
+          ],
+          "objects": [
+            "articles.controllers.ArticleController"
+          ],
+          "names": [
+            "Action",
+            "ArticleController",
+            "ArticlesAll",
+            "ArticlesByAuthor",
+            "ArticlesByFavorited",
+            "ArticlesByTag",
+            "BadRequest",
+            "List",
+            "RealWorldAbstractController",
+            "UserFeedPageRequest",
+            "articles.controllers",
+            "authenticatedAction.async",
+            "buildPageRequest",
+            "components",
+            "create",
+            "delete",
+            "favorite",
+            "findAll",
+            "findBySlug",
+            "findFeed",
+            "maybeAuthor.isDefined",
+            "maybeFavorited.isDefined",
+            "maybeLimit.getOrElse",
+            "maybeOffset.getOrElse",
+            "maybeTag.isDefined",
+            "optionallyAuthenticatedActionBuilder.async",
+            "pageRequest",
+            "possibleFilters.count",
+            "unfavorite",
+            "update",
+            "validateNoMoreThanOneFilterIsGiven"
+          ],
+          "extends": {
+            "class articles.controllers.ArticleController": {
+              "classes": [
+                "commons.controllers.RealWorldAbstractController"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "CommentController.scala",
+          "imports": [
+            "articles.exceptions.AuthorMismatchException",
+            "articles.models._",
+            "articles.services.CommentService",
+            "commons.controllers.RealWorldAbstractController",
+            "commons.exceptions.MissingModelException",
+            "commons.services.ActionRunner",
+            "org.apache.commons.lang3.StringUtils",
+            "play.api.libs.json._",
+            "play.api.mvc.Action",
+            "play.api.mvc.AnyContent",
+            "play.api.mvc.ControllerComponents",
+            "users.controllers.AuthenticatedActionBuilder",
+            "users.controllers.OptionallyAuthenticatedActionBuilder"
+          ],
+          "packages": [
+            "articles.controllers"
+          ],
+          "classes": [
+            "articles.controllers.CommentController"
+          ],
+          "names": [
+            "Action",
+            "CommentController",
+            "RealWorldAbstractController",
+            "articles.controllers",
+            "authenticatedAction.async",
+            "components",
+            "create",
+            "delete",
+            "findByArticleSlug",
+            "optionallyAuthenticatedActionBuilder.async"
+          ],
+          "extends": {
+            "class articles.controllers.CommentController": {
+              "classes": [
+                "commons.controllers.RealWorldAbstractController"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "TagController.scala",
+          "imports": [
+            "articles.models._",
+            "articles.services.TagService",
+            "commons.controllers.RealWorldAbstractController",
+            "commons.services.ActionRunner",
+            "play.api.libs.json._",
+            "play.api.mvc.Action",
+            "play.api.mvc.AnyContent",
+            "play.api.mvc.ControllerComponents"
+          ],
+          "packages": [
+            "articles.controllers"
+          ],
+          "classes": [
+            "articles.controllers.TagController"
+          ],
+          "names": [
+            "Action",
+            "Action.async",
+            "RealWorldAbstractController",
+            "TagController",
+            "articles.controllers",
+            "components",
+            "findAll"
+          ],
+          "extends": {
+            "class articles.controllers.TagController": {
+              "classes": [
+                "commons.controllers.RealWorldAbstractController"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "d237963cf6dab5d79406dbc94e2f1e878770a78a264ced5c15f4eac7f3ee83a7"
+    },
+    {
+      "label": "//app/articles/exceptions:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "AuthorMismatchException.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "articles.exceptions"
+          ],
+          "classes": [
+            "articles.exceptions.AuthorMismatchException"
+          ],
+          "names": [
+            "AuthorMismatchException",
+            "RuntimeException",
+            "articles.exceptions"
+          ],
+          "extends": {
+            "class articles.exceptions.AuthorMismatchException": {
+              "classes": [
+                "RuntimeException"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "0c9bf72047f5467979bc8b3b4b795da135c91bcd070b3550e201b19e30ef5ca9"
+    },
+    {
+      "label": "//app/articles/models:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "Article.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "commons.models.IdMetaModel",
+            "commons.models.Property",
+            "commons.models.WithId",
+            "java.time.Instant",
+            "play.api.libs.json._",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.Article",
+            "articles.models.ArticleId"
+          ],
+          "objects": [
+            "articles.models.Article",
+            "articles.models.ArticleId",
+            "articles.models.ArticleMetaModel"
+          ],
+          "names": [
+            "AnyVal",
+            "Article",
+            "ArticleId",
+            "ArticleMetaModel",
+            "BaseColumnType",
+            "BaseId",
+            "Format",
+            "IdMetaModel",
+            "JsNumber",
+            "JsResult",
+            "Json.format",
+            "Long",
+            "MappedColumnType.base",
+            "ModelId",
+            "Property",
+            "WithId",
+            "Writes.LongWrites.writes",
+            "articles.models",
+            "reads",
+            "writes"
+          ],
+          "extends": {
+            "class articles.models.Article": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class articles.models.ArticleId": {
+              "classes": [
+                "AnyVal",
+                "commons.models.BaseId"
+              ]
+            },
+            "object articles.models.ArticleMetaModel": {
+              "classes": [
+                "commons.models.IdMetaModel"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ArticlePage.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticlePage"
+          ],
+          "objects": [
+            "articles.models.ArticlePage"
+          ],
+          "names": [
+            "ArticlePage",
+            "Format",
+            "Json.format",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "ArticleTagAssociation.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "commons.models.IdMetaModel",
+            "commons.models.Property",
+            "commons.models.WithId",
+            "play.api.libs.json._",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticleTagAssociation",
+            "articles.models.ArticleTagAssociationId"
+          ],
+          "objects": [
+            "articles.models.ArticleTagAssociation",
+            "articles.models.ArticleTagAssociationId",
+            "articles.models.ArticleTagAssociationMetaModel"
+          ],
+          "names": [
+            "AnyVal",
+            "ArticleTagAssociation",
+            "ArticleTagAssociationId",
+            "ArticleTagAssociationMetaModel",
+            "BaseColumnType",
+            "BaseId",
+            "Format",
+            "IdMetaModel",
+            "JsNumber",
+            "JsResult",
+            "Long",
+            "MappedColumnType.base",
+            "ModelId",
+            "Property",
+            "WithId",
+            "Writes.LongWrites.writes",
+            "articles.models",
+            "from",
+            "reads",
+            "writes"
+          ],
+          "extends": {
+            "class articles.models.ArticleTagAssociation": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class articles.models.ArticleTagAssociationId": {
+              "classes": [
+                "AnyVal",
+                "commons.models.BaseId"
+              ]
+            },
+            "object articles.models.ArticleTagAssociationMetaModel": {
+              "classes": [
+                "commons.models.IdMetaModel"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ArticleUpdate.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticleUpdate"
+          ],
+          "objects": [
+            "articles.models.ArticleUpdate"
+          ],
+          "names": [
+            "ArticleUpdate",
+            "Format",
+            "Json.format",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "ArticleUpdateWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticleUpdateWrapper"
+          ],
+          "objects": [
+            "articles.models.ArticleUpdateWrapper"
+          ],
+          "names": [
+            "ArticleUpdateWrapper",
+            "Format",
+            "Json.format",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "ArticleWithTags.scala",
+          "imports": [
+            "java.time.Instant",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json",
+            "users.models.Profile"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticleWithTags"
+          ],
+          "objects": [
+            "articles.models.ArticleWithTags"
+          ],
+          "names": [
+            "ArticleWithTags",
+            "Format",
+            "Json.format",
+            "apply",
+            "articles.models",
+            "fromTagValues",
+            "tagValues.sorted"
+          ]
+        },
+        {
+          "filename": "ArticleWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticleWrapper"
+          ],
+          "objects": [
+            "articles.models.ArticleWrapper"
+          ],
+          "names": [
+            "ArticleWrapper",
+            "Format",
+            "Json.format",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "ArticlesPageRequest.scala",
+          "imports": [
+            "commons.models.Username"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticlesAll",
+            "articles.models.ArticlesByAuthor",
+            "articles.models.ArticlesByFavorited",
+            "articles.models.ArticlesByTag"
+          ],
+          "traits": [
+            "articles.models.ArticlesPageRequest"
+          ],
+          "names": [
+            "ArticlesAll",
+            "ArticlesByAuthor",
+            "ArticlesByFavorited",
+            "ArticlesByTag",
+            "ArticlesPageRequest",
+            "Long",
+            "articles.models",
+            "limit",
+            "offset"
+          ],
+          "extends": {
+            "class articles.models.ArticlesAll": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            },
+            "class articles.models.ArticlesByAuthor": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            },
+            "class articles.models.ArticlesByFavorited": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            },
+            "class articles.models.ArticlesByTag": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Comment.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "commons.models.IdMetaModel",
+            "commons.models.Property",
+            "commons.models.WithId",
+            "java.time.Instant",
+            "play.api.libs.json._",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.Comment",
+            "articles.models.CommentId"
+          ],
+          "objects": [
+            "articles.models.CommentId",
+            "articles.models.CommentMetaModel"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "BaseId",
+            "Comment",
+            "CommentId",
+            "CommentMetaModel",
+            "Format",
+            "IdMetaModel",
+            "JsNumber",
+            "JsResult",
+            "Long",
+            "MappedColumnType.base",
+            "ModelId",
+            "Property",
+            "WithId",
+            "Writes.LongWrites.writes",
+            "articles.models",
+            "reads",
+            "writes"
+          ],
+          "extends": {
+            "class articles.models.Comment": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class articles.models.CommentId": {
+              "classes": [
+                "AnyVal",
+                "commons.models.BaseId"
+              ]
+            },
+            "object articles.models.CommentMetaModel": {
+              "classes": [
+                "commons.models.IdMetaModel"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "CommentList.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.CommentList"
+          ],
+          "objects": [
+            "articles.models.CommentList"
+          ],
+          "names": [
+            "CommentList",
+            "Format",
+            "Json.format",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "CommentWithAuthor.scala",
+          "imports": [
+            "java.time.Instant",
+            "play.api.libs.json._",
+            "users.models.Profile"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.CommentWithAuthor"
+          ],
+          "objects": [
+            "articles.models.CommentWithAuthor"
+          ],
+          "names": [
+            "CommentWithAuthor",
+            "Format",
+            "Json.format",
+            "apply",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "CommentWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.CommentWrapper"
+          ],
+          "objects": [
+            "articles.models.CommentWrapper"
+          ],
+          "names": [
+            "CommentWrapper",
+            "Format",
+            "Json.format",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "FavoriteAssociation.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "commons.models.IdMetaModel",
+            "commons.models.Property",
+            "commons.models.WithId",
+            "slick.jdbc.MySQLProfile.api.DBIO",
+            "slick.jdbc.MySQLProfile.api.MappedTo",
+            "slick.jdbc.MySQLProfile.api.Rep",
+            "slick.jdbc.MySQLProfile.api.TableQuery",
+            "slick.jdbc.MySQLProfile.api._",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.FavoriteAssociation",
+            "articles.models.FavoriteAssociationId"
+          ],
+          "objects": [
+            "articles.models.FavoriteAssociationId",
+            "articles.models.FavoriteAssociationMetaModel"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "BaseId",
+            "FavoriteAssociation",
+            "FavoriteAssociationId",
+            "FavoriteAssociationMetaModel",
+            "IdMetaModel",
+            "Long",
+            "MappedColumnType.base",
+            "ModelId",
+            "Property",
+            "WithId",
+            "articles.models"
+          ],
+          "extends": {
+            "class articles.models.FavoriteAssociation": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class articles.models.FavoriteAssociationId": {
+              "classes": [
+                "AnyVal",
+                "commons.models.BaseId"
+              ]
+            },
+            "object articles.models.FavoriteAssociationMetaModel": {
+              "classes": [
+                "commons.models.IdMetaModel"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "NewArticle.scala",
+          "imports": [
+            "commons.repositories.DateTimeProvider",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.NewArticle"
+          ],
+          "objects": [
+            "articles.models.NewArticle"
+          ],
+          "names": [
+            "Article",
+            "Format",
+            "Json.format",
+            "NewArticle",
+            "articles.models",
+            "dateTimeProvider.now",
+            "toArticle"
+          ]
+        },
+        {
+          "filename": "NewArticleWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.NewArticleWrapper"
+          ],
+          "objects": [
+            "articles.models.NewArticleWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "NewArticleWrapper",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "NewComment.scala",
+          "imports": [
+            "play.api.libs.json._"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.NewComment"
+          ],
+          "objects": [
+            "articles.models.NewComment"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "NewComment",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "NewCommentWrapper.scala",
+          "imports": [
+            "play.api.libs.json._"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.NewCommentWrapper"
+          ],
+          "objects": [
+            "articles.models.NewCommentWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "NewCommentWrapper",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "NewTag.scala",
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.NewTag"
+          ],
+          "names": [
+            "NewTag",
+            "Tag",
+            "articles.models",
+            "toTag"
+          ]
+        },
+        {
+          "filename": "Tag.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "commons.models.IdMetaModel",
+            "commons.models.Property",
+            "commons.models.WithId",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.Tag",
+            "articles.models.TagId"
+          ],
+          "objects": [
+            "articles.models.Tag",
+            "articles.models.TagId",
+            "articles.models.TagMetaModel"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "BaseId",
+            "IdMetaModel",
+            "Long",
+            "MappedColumnType.base",
+            "ModelId",
+            "Property",
+            "Tag",
+            "TagId",
+            "TagMetaModel",
+            "WithId",
+            "articles.models",
+            "from"
+          ],
+          "extends": {
+            "class articles.models.Tag": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class articles.models.TagId": {
+              "classes": [
+                "AnyVal",
+                "commons.models.BaseId"
+              ]
+            },
+            "object articles.models.TagMetaModel": {
+              "classes": [
+                "commons.models.IdMetaModel"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "TagListWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.TagListWrapper"
+          ],
+          "objects": [
+            "articles.models.TagListWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "TagListWrapper",
+            "articles.models"
+          ]
+        },
+        {
+          "filename": "UserFeedPageRequest.scala",
+          "imports": [
+            "commons.models.Ordering"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.UserFeedPageRequest"
+          ],
+          "names": [
+            "UserFeedPageRequest",
+            "articles.models"
+          ]
+        }
+      ],
+      "sha256": "efcc1f9923b5df60135334a04565d2113dbffe702ad865c64a6dcc33106b2390"
+    },
+    {
+      "label": "//app/articles/repositories:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ArticleRepo.scala",
+          "imports": [
+            "ArticleTable.articles",
+            "ArticleTagAssociationTable.articleTagAssociations",
+            "FavoriteAssociationTable.favoriteAssociations",
+            "TagTable.tags",
+            "UsersTable.users",
+            "articles.models.Tag",
+            "articles.models._",
+            "commons.exceptions.MissingModelException",
+            "commons.models._",
+            "commons.utils.DbioUtils",
+            "java.time.Instant",
+            "org.apache.commons.lang3.StringUtils",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted.Rep",
+            "slick.lifted.TableQuery",
+            "users.models.User",
+            "users.models.UserId",
+            "users.repositories.FollowAssociationRepo",
+            "users.repositories.UsersTable"
+          ],
+          "packages": [
+            "articles.repositories"
+          ],
+          "classes": [
+            "articles.repositories.ArticleRepo"
+          ],
+          "objects": [
+            "articles.repositories.ArticleTable"
+          ],
+          "names": [
+            "ArticleId",
+            "ArticleRepo",
+            "ArticleTable",
+            "Articles",
+            "ArticlesAll",
+            "ArticlesByAuthor",
+            "ArticlesByFavorited",
+            "ArticlesByTag",
+            "DBIO",
+            "DBIO.successful",
+            "Page",
+            "ProvenShape",
+            "Rep",
+            "Table",
+            "TableQuery",
+            "articles.repositories",
+            "articles.size.result",
+            "authorId",
+            "body",
+            "buildPage",
+            "byUserFeedPageRequest",
+            "column",
+            "createdAt",
+            "delete",
+            "description",
+            "findById",
+            "findByIdWithUser",
+            "findByIds",
+            "findBySlug",
+            "findBySlugOption",
+            "findByUserFeedPageRequest",
+            "findPageRequest",
+            "getAll",
+            "getByAuthor",
+            "getByFavorited",
+            "getByTag",
+            "getFollowedIdsAction",
+            "getFollowedIdsAction.flatMap",
+            "id",
+            "insertAndGet",
+            "pageRequest",
+            "queryBase.size.result",
+            "require",
+            "slug",
+            "tag",
+            "title",
+            "updateAndGet",
+            "updatedAt"
+          ]
+        },
+        {
+          "filename": "ArticleTagAssociationRepo.scala",
+          "imports": [
+            "ArticleTagAssociationTable.articleTagAssociations",
+            "TagTable.tags",
+            "articles.models",
+            "articles.models.Tag",
+            "articles.models._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted._"
+          ],
+          "packages": [
+            "articles.repositories"
+          ],
+          "classes": [
+            "articles.repositories.ArticleIdWithTag",
+            "articles.repositories.ArticleTagAssociationRepo"
+          ],
+          "objects": [
+            "articles.repositories.ArticleTagAssociationTable"
+          ],
+          "names": [
+            "ArticleIdWithTag",
+            "ArticleTagAssociationId",
+            "ArticleTagAssociationRepo",
+            "ArticleTagAssociationTable",
+            "ArticleTagAssociations",
+            "DBIO",
+            "DBIO.successful",
+            "ProvenShape",
+            "Rep",
+            "Table",
+            "TableQuery",
+            "articleId",
+            "articles.repositories",
+            "column",
+            "delete",
+            "findByArticleId",
+            "findByArticleIds",
+            "findByIds",
+            "findTagsByArticleId",
+            "id",
+            "insertAndGet",
+            "require",
+            "tag",
+            "tagId"
+          ]
+        },
+        {
+          "filename": "ArticleWithTagsRepo.scala",
+          "imports": [
+            "articles.models._",
+            "commons.models.Page",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.Profile",
+            "users.models.User",
+            "users.models.UserId",
+            "users.repositories._"
+          ],
+          "packages": [
+            "articles.repositories"
+          ],
+          "classes": [
+            "articles.repositories.ArticleWithTagsRepo"
+          ],
+          "names": [
+            "ArticleWithTags",
+            "ArticleWithTagsRepo",
+            "DBIO",
+            "Page",
+            "articleRepo.findByUserFeedPageRequest",
+            "articleTagAssociationRepo.findTagsByArticleId",
+            "articles.map",
+            "articles.repositories",
+            "articlesPage",
+            "createArticleWithTagsHelper",
+            "createArticlesWithTags",
+            "favoritedArticleIds.contains",
+            "favoritesCountByArticleId.getOrElse",
+            "findAll",
+            "findBySlug",
+            "findFeed",
+            "getArticleWithTags",
+            "getArticlesPage",
+            "getArticlesWithTagsPage",
+            "getFavoritedArticleIds",
+            "getFavoritesCount",
+            "getGroupedTagsByArticleId",
+            "getProfileByUserId",
+            "isFavorited",
+            "profileByUserId",
+            "profileRepo.findByUserId",
+            "profileRepo.getProfileByUserId",
+            "require"
+          ]
+        },
+        {
+          "filename": "CommentRepo.scala",
+          "imports": [
+            "CommentTable.comments",
+            "articles.models.Tag",
+            "articles.models._",
+            "commons.exceptions.MissingModelException",
+            "commons.utils.DbioUtils",
+            "java.time.Instant",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted._",
+            "users.models.UserId",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "articles.repositories"
+          ],
+          "classes": [
+            "articles.repositories.CommentRepo"
+          ],
+          "objects": [
+            "articles.repositories.CommentTable"
+          ],
+          "names": [
+            "CommentId",
+            "CommentRepo",
+            "CommentTable",
+            "Comments",
+            "DBIO",
+            "ProvenShape",
+            "Rep",
+            "Table",
+            "TableQuery",
+            "articleId",
+            "articles.repositories",
+            "authorId",
+            "body",
+            "column",
+            "createdAt",
+            "delete",
+            "findByArticleId",
+            "findById",
+            "id",
+            "insert",
+            "insertAndGet",
+            "require",
+            "tag",
+            "updatedAt"
+          ]
+        },
+        {
+          "filename": "CommentWithAuthorRepo.scala",
+          "imports": [
+            "articles.models._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.Profile",
+            "users.models.UserId",
+            "users.repositories.ProfileRepo"
+          ],
+          "packages": [
+            "articles.repositories"
+          ],
+          "classes": [
+            "articles.repositories.CommentWithAuthorRepo"
+          ],
+          "names": [
+            "CommentWithAuthor",
+            "CommentWithAuthorRepo",
+            "DBIO",
+            "articleRepo.findBySlug",
+            "articles.repositories",
+            "commentRepo.findByArticleId",
+            "comments.map",
+            "commentsWithAuthors",
+            "findByArticleSlug",
+            "getCommentWithAuthor",
+            "getCommentsWithAuthors",
+            "profileByUserId",
+            "require"
+          ]
+        },
+        {
+          "filename": "FavoriteAssociationRepo.scala",
+          "imports": [
+            "FavoriteAssociationTable.favoriteAssociations",
+            "articles.models.Tag",
+            "articles.models._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.MySQLProfile.api.DBIO",
+            "slick.jdbc.MySQLProfile.api.MappedTo",
+            "slick.jdbc.MySQLProfile.api.Rep",
+            "slick.jdbc.MySQLProfile.api.TableQuery",
+            "slick.jdbc.MySQLProfile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted._",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "articles.repositories"
+          ],
+          "classes": [
+            "articles.repositories.FavoriteAssociationRepo"
+          ],
+          "objects": [
+            "articles.repositories.FavoriteAssociationTable"
+          ],
+          "names": [
+            "DBIO",
+            "DBIO.successful",
+            "FavoriteAssociationId",
+            "FavoriteAssociationRepo",
+            "FavoriteAssociationTable",
+            "FavoriteAssociations",
+            "ProvenShape",
+            "Rep",
+            "Table",
+            "TableQuery",
+            "articles.repositories",
+            "column",
+            "delete",
+            "favoritedId",
+            "findByArticle",
+            "findByUserAndArticle",
+            "findByUserAndArticles",
+            "groupByArticleAndCount",
+            "id",
+            "insert",
+            "require",
+            "tag",
+            "userId"
+          ]
+        },
+        {
+          "filename": "TagRepo.scala",
+          "imports": [
+            "TagTable.tags",
+            "articles.models.Tag",
+            "articles.models._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted._"
+          ],
+          "packages": [
+            "articles.repositories"
+          ],
+          "classes": [
+            "articles.repositories.TagRepo"
+          ],
+          "objects": [
+            "articles.repositories.TagTable"
+          ],
+          "names": [
+            "DBIO",
+            "DBIO.successful",
+            "ProvenShape",
+            "Rep",
+            "Table",
+            "TableQuery",
+            "TagId",
+            "TagRepo",
+            "TagTable",
+            "Tags",
+            "articles.repositories",
+            "column",
+            "findAll",
+            "findByIds",
+            "findByNames",
+            "id",
+            "insertAndGet",
+            "name",
+            "tableTag"
+          ]
+        }
+      ],
+      "sha256": "7b32214ce7838ecf9c4d217f61727384b93d0fba5c3107654b7aeedb337b7975"
+    },
+    {
+      "label": "//app/articles/services:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ArticleCreateUpdateService.scala",
+          "imports": [
+            "articles.models._",
+            "articles.repositories.ArticleRepo",
+            "articles.repositories.ArticleTagAssociationRepo",
+            "articles.repositories.ArticleWithTagsRepo",
+            "articles.repositories.TagRepo",
+            "commons.exceptions.ValidationException",
+            "commons.repositories.DateTimeProvider",
+            "commons.utils.DbioUtils",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.UserId",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "traits": [
+            "articles.services.ArticleCreateUpdateService"
+          ],
+          "names": [
+            "ArticleCreateUpdateService",
+            "ArticleRepo",
+            "ArticleTagAssociationRepo",
+            "ArticleValidator",
+            "ArticleWithTagsRepo",
+            "DBIO",
+            "DateTimeProvider",
+            "ExecutionContext",
+            "Slugifier",
+            "TagRepo",
+            "UserRepo",
+            "article.copy",
+            "articleRepo.insertAndGet",
+            "articleTagAssociationRepo.insertAndGet",
+            "articleUpdate.body.getOrElse",
+            "articleUpdate.description.getOrElse",
+            "articleUpdate.title.getOrElse",
+            "articleWithTag",
+            "articleWithTags",
+            "articleWithTagsRepo.getArticleWithTags",
+            "articles.services",
+            "associateTagsWithArticle",
+            "create",
+            "createArticle",
+            "createTagsIfNotExist",
+            "createUpdatedArticle",
+            "doUpdate",
+            "handleTags",
+            "newArticle.toArticle",
+            "newTagNames.map",
+            "require",
+            "slugifier.slugify",
+            "tagRepo.findByNames",
+            "tagRepo.insertAndGet",
+            "tags",
+            "tags.map",
+            "update",
+            "updatedArticle",
+            "validate"
+          ]
+        },
+        {
+          "filename": "ArticleDeleteService.scala",
+          "imports": [
+            "articles.exceptions.AuthorMismatchException",
+            "articles.models.Article",
+            "articles.repositories._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.UserId",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "traits": [
+            "articles.services.ArticleDeleteService"
+          ],
+          "names": [
+            "ArticleDeleteService",
+            "ArticleRepo",
+            "ArticleTagAssociationRepo",
+            "ArticleWithTagsRepo",
+            "CommentRepo",
+            "DBIO",
+            "ExecutionContext",
+            "FavoriteAssociationRepo",
+            "UserRepo",
+            "articleRepo.delete",
+            "articleRepo.findBySlug",
+            "articleTagAssociationRepo.delete",
+            "articleTagAssociationRepo.findByArticleId",
+            "articleTags.map",
+            "articles.services",
+            "commentRepo.delete",
+            "commentRepo.findByArticleId",
+            "comments.map",
+            "delete",
+            "deleteArticle",
+            "deleteArticleTags",
+            "deleteComments",
+            "deleteFavoriteAssociations",
+            "favoriteAssociationRepo.delete",
+            "favoriteAssociationRepo.findByArticle",
+            "favoriteAssociations.map",
+            "require",
+            "validate"
+          ]
+        },
+        {
+          "filename": "ArticleFavoriteService.scala",
+          "imports": [
+            "articles.models.Article",
+            "articles.models.ArticleWithTags",
+            "articles.models.FavoriteAssociation",
+            "articles.models.FavoriteAssociationId",
+            "articles.repositories.ArticleRepo",
+            "articles.repositories.ArticleWithTagsRepo",
+            "articles.repositories.FavoriteAssociationRepo",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.User",
+            "users.models.UserId",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "traits": [
+            "articles.services.ArticleFavoriteService"
+          ],
+          "names": [
+            "ArticleFavoriteService",
+            "ArticleRepo",
+            "ArticleWithTagsRepo",
+            "DBIO",
+            "ExecutionContext",
+            "FavoriteAssociation",
+            "FavoriteAssociationRepo",
+            "UserRepo",
+            "articleRepo.findBySlug",
+            "articleWithTags",
+            "articleWithTagsRepo.getArticleWithTags",
+            "articles.services",
+            "createFavoriteAssociation",
+            "deleteFavoriteAssociation",
+            "favorite",
+            "favoriteAssociationRepo.insert",
+            "require",
+            "unfavorite"
+          ]
+        },
+        {
+          "filename": "ArticleReadService.scala",
+          "imports": [
+            "articles.models.ArticleWithTags",
+            "articles.models.ArticlesPageRequest",
+            "articles.models.UserFeedPageRequest",
+            "articles.repositories.ArticleWithTagsRepo",
+            "commons.models.Page",
+            "slick.dbio.DBIO",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "classes": [
+            "articles.services.ArticleReadService"
+          ],
+          "names": [
+            "ArticleReadService",
+            "DBIO",
+            "articleWithTagsRepo.findAll",
+            "articleWithTagsRepo.findBySlug",
+            "articleWithTagsRepo.findFeed",
+            "articles.services",
+            "findAll",
+            "findBySlug",
+            "findFeed",
+            "require"
+          ]
+        },
+        {
+          "filename": "ArticleValidator.scala",
+          "imports": [
+            "articles.models.ArticleUpdate",
+            "articles.models.NewArticle",
+            "commons.utils.RealWorldStringUtils",
+            "commons.validations.PropertyViolation",
+            "commons.validations.constraints._",
+            "org.apache.commons.lang3.StringUtils",
+            "scala.concurrent.ExecutionContext"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "classes": [
+            "articles.services.ArticleValidator"
+          ],
+          "names": [
+            "ArticleValidator",
+            "BodyValidator",
+            "DescriptionValidator",
+            "Nil",
+            "Seq",
+            "StringUtils.isBlank",
+            "StringValidator",
+            "TagValidator",
+            "TitleValidator",
+            "articles.services",
+            "bodyValidator.validate",
+            "descriptionValidator.validate",
+            "maxLength",
+            "require",
+            "tags.flatMap",
+            "titleValidator.validate",
+            "validate",
+            "validateArticleUpdate",
+            "validateBody",
+            "validateDescription",
+            "validateNewArticle",
+            "validateTags",
+            "validateTitle"
+          ]
+        },
+        {
+          "filename": "ArticleWriteService.scala",
+          "imports": [
+            "articles.repositories._",
+            "commons.repositories.DateTimeProvider",
+            "scala.concurrent.ExecutionContext",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "classes": [
+            "articles.services.ArticleWriteService"
+          ],
+          "names": [
+            "ArticleCreateUpdateService",
+            "ArticleDeleteService",
+            "ArticleFavoriteService",
+            "ArticleWriteService",
+            "articles.services"
+          ],
+          "extends": {
+            "class articles.services.ArticleWriteService": {
+              "classes": [
+                "ArticleCreateUpdateService",
+                "ArticleFavoriteService",
+                "ArticleDeleteService"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "CommentService.scala",
+          "imports": [
+            "articles.exceptions.AuthorMismatchException",
+            "articles.models._",
+            "articles.repositories._",
+            "commons.repositories.DateTimeProvider",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.UserId",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "classes": [
+            "articles.services.CommentService"
+          ],
+          "names": [
+            "Comment",
+            "CommentService",
+            "DBIO",
+            "DBIO.failed",
+            "DBIO.successful",
+            "articleRepo.findBySlug",
+            "articles.services",
+            "commentRepo.delete",
+            "commentRepo.findById",
+            "commentRepo.insertAndGet",
+            "commentWithAuthor",
+            "commentWithAuthorRepo.findByArticleSlug",
+            "commentWithAuthorRepo.getCommentWithAuthor",
+            "create",
+            "dateTimeProvider.now",
+            "delete",
+            "doCreate",
+            "findByArticleSlug",
+            "require",
+            "savedComment",
+            "validateAuthor"
+          ]
+        },
+        {
+          "filename": "Slugifier.scala",
+          "imports": [
+            "com.github.slugify.Slugify",
+            "java.util.UUID"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "classes": [
+            "articles.services.Slugifier"
+          ],
+          "names": [
+            "Slugifier",
+            "Slugify",
+            "String",
+            "UUID.randomUUID",
+            "articles.services",
+            "slugifier.slugify",
+            "slugify"
+          ]
+        },
+        {
+          "filename": "TagService.scala",
+          "imports": [
+            "articles.models.Tag",
+            "articles.repositories.TagRepo",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "articles.services"
+          ],
+          "classes": [
+            "articles.services.TagService"
+          ],
+          "names": [
+            "DBIO",
+            "TagService",
+            "articles.services",
+            "findAll",
+            "tagRepo.findAll"
+          ]
+        }
+      ],
+      "sha256": "439a74fe6d66e1b949bd8e11cb98f3d6b4178a3b57582dc1e4cf04ed23117da8"
+    },
+    {
+      "label": "//app/articles:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ArticleComponents.scala",
+          "imports": [
+            "articles.controllers.ArticleController",
+            "articles.controllers.CommentController",
+            "articles.controllers.TagController",
+            "articles.models._",
+            "articles.repositories._",
+            "articles.services._",
+            "com.softwaremill.macwire.wire",
+            "commons.CommonsComponents",
+            "commons.config.WithControllerComponents",
+            "commons.config.WithExecutionContextComponents",
+            "commons.models._",
+            "play.api.routing.Router",
+            "play.api.routing.sird._",
+            "users.UserComponents",
+            "users.controllers.AuthenticatedActionBuilder"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "traits": [
+            "articles.ArticleComponents"
+          ],
+          "names": [
+            "&",
+            "?",
+            "ArticleComponents",
+            "ArticleController",
+            "ArticleReadService",
+            "ArticleRepo",
+            "ArticleTagAssociationRepo",
+            "ArticleWithTagsRepo",
+            "ArticleWriteService",
+            "AuthenticatedActionBuilder",
+            "CommentController",
+            "CommentRepo",
+            "CommentService",
+            "CommentWithAuthorRepo",
+            "CommonsComponents",
+            "DELETE",
+            "FavoriteAssociationRepo",
+            "GET",
+            "POST",
+            "PUT",
+            "Router.Routes",
+            "TagController",
+            "TagRepo",
+            "TagService",
+            "UserComponents",
+            "WithControllerComponents",
+            "WithExecutionContextComponents",
+            "articleController.create",
+            "articleController.delete",
+            "articleController.favorite",
+            "articleController.findAll",
+            "articleController.findBySlug",
+            "articleController.findFeed",
+            "articleController.unfavorite",
+            "articleController.update",
+            "articles",
+            "authenticatedAction",
+            "commentController.create",
+            "commentController.delete",
+            "commentController.findByArticleSlug",
+            "long",
+            "p",
+            "q_o",
+            "tagController.findAll",
+            "wire"
+          ],
+          "extends": {
+            "trait articles.ArticleComponents": {
+              "classes": [
+                "commons.config.WithControllerComponents",
+                "users.UserComponents",
+                "commons.CommonsComponents",
+                "commons.config.WithExecutionContextComponents"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "0b39e74644245716abacb9114c01fc8aca43c5033a78d91d3cb85295c754936b"
+    },
+    {
+      "label": "//app/authentication/api:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "Authenticator.scala",
+          "imports": [
+            "play.api.mvc.Request",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "authentication.api"
+          ],
+          "traits": [
+            "authentication.api.Authenticator"
+          ],
+          "names": [
+            "Authenticator",
+            "DBIO",
+            "RequestBodyType",
+            "authenticate",
+            "authentication.api"
+          ]
+        },
+        {
+          "filename": "Profile.scala",
+          "packages": [
+            "authentication.api"
+          ],
+          "traits": [
+            "authentication.api.Profile"
+          ],
+          "names": [
+            "Profile",
+            "authentication.api"
+          ]
+        },
+        {
+          "filename": "SecurityUserCreator.scala",
+          "imports": [
+            "authentication.models.NewSecurityUser",
+            "authentication.models.SecurityUser",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "authentication.api"
+          ],
+          "traits": [
+            "authentication.api.SecurityUserCreator"
+          ],
+          "names": [
+            "DBIO",
+            "SecurityUserCreator",
+            "authentication.api",
+            "create"
+          ]
+        },
+        {
+          "filename": "SecurityUserProvider.scala",
+          "imports": [
+            "authentication.models.SecurityUser",
+            "authentication.models.SecurityUserId",
+            "commons.models.Email",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "authentication.api"
+          ],
+          "traits": [
+            "authentication.api.SecurityUserProvider"
+          ],
+          "names": [
+            "DBIO",
+            "SecurityUserProvider",
+            "authentication.api",
+            "findByEmail",
+            "findByEmailOption",
+            "findById"
+          ]
+        },
+        {
+          "filename": "SecurityUserUpdater.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "authentication.models.SecurityUser",
+            "authentication.models.SecurityUserId",
+            "commons.models.Email",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "authentication.api"
+          ],
+          "classes": [
+            "authentication.api.SecurityUserUpdate"
+          ],
+          "traits": [
+            "authentication.api.SecurityUserUpdater"
+          ],
+          "names": [
+            "DBIO",
+            "SecurityUserUpdate",
+            "SecurityUserUpdater",
+            "authentication.api",
+            "update"
+          ]
+        },
+        {
+          "filename": "TokenGenerator.scala",
+          "packages": [
+            "authentication.api"
+          ],
+          "traits": [
+            "authentication.api.TokenGenerator"
+          ],
+          "names": [
+            "Profile",
+            "ProfileType",
+            "ResultType",
+            "TokenGenerator",
+            "authentication.api",
+            "generate"
+          ]
+        }
+      ],
+      "sha256": "a35db2aadd76f6281150c68fb5bfcbba4903f695b49648a837ae479c57677012"
+    },
+    {
+      "label": "//app/authentication/exceptions:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "AuthenticationExceptionCode.scala",
+          "imports": [
+            "julienrf.json.derived",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.__"
+          ],
+          "packages": [
+            "authentication.exceptions"
+          ],
+          "objects": [
+            "authentication.exceptions.AuthenticationExceptionCode",
+            "authentication.exceptions.ExpiredCredentialsCode",
+            "authentication.exceptions.MissingOrInvalidCredentialsCode",
+            "authentication.exceptions.UserDoesNotExistCode"
+          ],
+          "traits": [
+            "authentication.exceptions.AuthenticationExceptionCode"
+          ],
+          "names": [
+            "AuthenticationExceptionCode",
+            "ExpiredCredentialsCode",
+            "Format",
+            "MissingOrInvalidCredentialsCode",
+            "String",
+            "UserDoesNotExistCode",
+            "authentication.exceptions",
+            "derived.flat.oformat",
+            "message"
+          ],
+          "extends": {
+            "object authentication.exceptions.ExpiredCredentialsCode": {
+              "classes": [
+                "AuthenticationExceptionCode"
+              ]
+            },
+            "object authentication.exceptions.MissingOrInvalidCredentialsCode": {
+              "classes": [
+                "AuthenticationExceptionCode"
+              ]
+            },
+            "object authentication.exceptions.UserDoesNotExistCode": {
+              "classes": [
+                "AuthenticationExceptionCode"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ExceptionWithCode.scala",
+          "packages": [
+            "authentication.exceptions"
+          ],
+          "classes": [
+            "authentication.exceptions.ExceptionWithCode"
+          ],
+          "names": [
+            "ExceptionWithCode",
+            "RuntimeException",
+            "authentication.exceptions",
+            "exceptionCode.toString"
+          ],
+          "extends": {
+            "class authentication.exceptions.ExceptionWithCode": {
+              "classes": [
+                "RuntimeException"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "InvalidPasswordException.scala",
+          "packages": [
+            "authentication.exceptions"
+          ],
+          "classes": [
+            "authentication.exceptions.InvalidPasswordException"
+          ],
+          "names": [
+            "InvalidPasswordException",
+            "RuntimeException",
+            "authentication.exceptions",
+            "message"
+          ],
+          "extends": {
+            "class authentication.exceptions.InvalidPasswordException": {
+              "classes": [
+                "RuntimeException"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "MissingSecurityUserException.scala",
+          "packages": [
+            "authentication.exceptions"
+          ],
+          "classes": [
+            "authentication.exceptions.MissingSecurityUserException"
+          ],
+          "names": [
+            "MissingSecurityUserException",
+            "RuntimeException",
+            "authentication.exceptions",
+            "message"
+          ],
+          "extends": {
+            "class authentication.exceptions.MissingSecurityUserException": {
+              "classes": [
+                "RuntimeException"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "35977ea2006c91c0a841c645c059873a8a3fe57dd668744ca6c00fb1f2400e3d"
+    },
+    {
+      "label": "//app/authentication/jwt/services:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "JwtAuthenticator.scala",
+          "imports": [
+            "authentication.exceptions._",
+            "authentication.models.SecurityUserId",
+            "commons.repositories.DateTimeProvider",
+            "io.jsonwebtoken._",
+            "play.api.mvc.RequestHeader",
+            "play.mvc.Http"
+          ],
+          "packages": [
+            "authentication.jwt.services"
+          ],
+          "classes": [
+            "authentication.jwt.services.JwtAuthenticator"
+          ],
+          "names": [
+            "Boolean",
+            "Either",
+            "JwtAuthenticator",
+            "JwtException",
+            "Left",
+            "Right",
+            "SecurityUserId",
+            "authenticate",
+            "authentication.jwt.services",
+            "authorizationHeader.stripPrefix",
+            "dateTimeProvider.now.isBefore",
+            "expirationIsMissing",
+            "getSecurityUserId",
+            "isNotExpired",
+            "java.lang.Long.parseLong",
+            "jwt.getBody.getExpiration.toInstant",
+            "parse",
+            "validate"
+          ]
+        },
+        {
+          "filename": "JwtTokenGenerator.scala",
+          "imports": [
+            "authentication.api.TokenGenerator",
+            "authentication.models.IdProfile",
+            "authentication.models.JwtToken",
+            "commons.repositories.DateTimeProvider",
+            "io.jsonwebtoken.Jwts",
+            "io.jsonwebtoken.SignatureAlgorithm",
+            "java.time.Duration",
+            "java.util.Date"
+          ],
+          "packages": [
+            "authentication.jwt.services"
+          ],
+          "classes": [
+            "authentication.jwt.services.JwtTokenGenerator"
+          ],
+          "objects": [
+            "authentication.jwt.services.JwtTokenGenerator"
+          ],
+          "names": [
+            "Duration.ofHours",
+            "JwtToken",
+            "JwtTokenGenerator",
+            "String",
+            "TokenGenerator",
+            "authentication.jwt.services",
+            "dateTimeProvider.now",
+            "expiredAt",
+            "generate",
+            "now.plus"
+          ],
+          "extends": {
+            "class authentication.jwt.services.JwtTokenGenerator": {
+              "classes": [
+                "authentication.api.TokenGenerator"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "SecretProvider.scala",
+          "imports": [
+            "play.api.Configuration"
+          ],
+          "packages": [
+            "authentication.jwt.services"
+          ],
+          "classes": [
+            "authentication.jwt.services.SecretProvider"
+          ],
+          "names": [
+            "SecretProvider",
+            "String",
+            "authentication.jwt.services",
+            "config.get",
+            "get"
+          ]
+        }
+      ],
+      "sha256": "c7f7371a65752b3981238a7d565a7c13b302c2cd7fea2e24453dfd7057cc362a"
+    },
+    {
+      "label": "//app/authentication/jwt:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "JwtAuthComponents.scala",
+          "imports": [
+            "authentication.api._",
+            "authentication.jwt.services.JwtAuthenticator",
+            "authentication.jwt.services.JwtTokenGenerator",
+            "authentication.jwt.services.SecretProvider",
+            "authentication.models.IdProfile",
+            "authentication.models.JwtToken",
+            "com.softwaremill.macwire.wire",
+            "commons.CommonsComponents",
+            "commons.config.WithExecutionContextComponents",
+            "play.api.Configuration",
+            "play.api.mvc.PlayBodyParsers"
+          ],
+          "packages": [
+            "authentication.jwt"
+          ],
+          "traits": [
+            "authentication.jwt.JwtAuthComponents"
+          ],
+          "names": [
+            "CommonsComponents",
+            "Configuration",
+            "JwtAuthComponents",
+            "JwtAuthenticator",
+            "JwtTokenGenerator",
+            "PlayBodyParsers",
+            "SecretProvider",
+            "SecurityUserProvider",
+            "TokenGenerator",
+            "WithExecutionContextComponents",
+            "authentication.jwt",
+            "configuration",
+            "playBodyParsers",
+            "securityUserProvider",
+            "wire"
+          ],
+          "extends": {
+            "trait authentication.jwt.JwtAuthComponents": {
+              "classes": [
+                "commons.config.WithExecutionContextComponents",
+                "commons.CommonsComponents"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "c93db403612c767591e04cc090131db05e9df35c2230270290ba5c45a590fc3d"
+    },
+    {
+      "label": "//app/authentication/models:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "CredentialsWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "authentication.models"
+          ],
+          "classes": [
+            "authentication.models.CredentialsWrapper"
+          ],
+          "objects": [
+            "authentication.models.CredentialsWrapper"
+          ],
+          "names": [
+            "CredentialsWrapper",
+            "Format",
+            "Json.format",
+            "authentication.models"
+          ]
+        },
+        {
+          "filename": "EmailAndPasswordCredentials.scala",
+          "imports": [
+            "commons.models.Email",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "authentication.models"
+          ],
+          "classes": [
+            "authentication.models.EmailAndPasswordCredentials"
+          ],
+          "objects": [
+            "authentication.models.EmailAndPasswordCredentials"
+          ],
+          "names": [
+            "EmailAndPasswordCredentials",
+            "Format",
+            "Json.format",
+            "authentication.models"
+          ]
+        },
+        {
+          "filename": "IdProfile.scala",
+          "imports": [
+            "authentication.api.Profile"
+          ],
+          "packages": [
+            "authentication.models"
+          ],
+          "classes": [
+            "authentication.models.IdProfile"
+          ],
+          "names": [
+            "IdProfile",
+            "Profile",
+            "authentication.models"
+          ],
+          "extends": {
+            "class authentication.models.IdProfile": {
+              "classes": [
+                "authentication.api.Profile"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "JwtToken.scala",
+          "packages": [
+            "authentication.models"
+          ],
+          "classes": [
+            "authentication.models.JwtToken"
+          ],
+          "names": [
+            "JwtToken",
+            "authentication.models"
+          ]
+        },
+        {
+          "filename": "NewSecurityUser.scala",
+          "imports": [
+            "commons.models.Email",
+            "play.api.libs.json._"
+          ],
+          "packages": [
+            "authentication.models"
+          ],
+          "classes": [
+            "authentication.models.NewSecurityUser",
+            "authentication.models.PlainTextPassword"
+          ],
+          "objects": [
+            "authentication.models.NewSecurityUser",
+            "authentication.models.PlainTextPassword"
+          ],
+          "names": [
+            "AnyVal",
+            "Format",
+            "JsResult",
+            "JsValue",
+            "Json.format",
+            "NewSecurityUser",
+            "PlainTextPassword",
+            "Writes.StringWrites.writes",
+            "authentication.models",
+            "reads",
+            "writes"
+          ],
+          "extends": {
+            "class authentication.models.PlainTextPassword": {
+              "classes": [
+                "AnyVal"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "NotAuthenticatedUserRequest.scala",
+          "imports": [
+            "play.api.mvc.Request",
+            "play.api.mvc.WrappedRequest",
+            "users.authentication.AuthenticatedUser",
+            "users.controllers.OptionallyAuthenticatedUserRequest"
+          ],
+          "packages": [
+            "authentication.models"
+          ],
+          "classes": [
+            "authentication.models.NotAuthenticatedUserRequest"
+          ],
+          "names": [
+            "A",
+            "None",
+            "NotAuthenticatedUserRequest",
+            "Option",
+            "OptionallyAuthenticatedUserRequest",
+            "WrappedRequest",
+            "authenticatedUserOption",
+            "authentication.models",
+            "request"
+          ],
+          "extends": {
+            "class authentication.models.NotAuthenticatedUserRequest": {
+              "classes": [
+                "play.api.mvc.WrappedRequest",
+                "users.controllers.OptionallyAuthenticatedUserRequest"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "SecurityUser.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "commons.models.Email",
+            "commons.models.WithId",
+            "java.time.Instant",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._"
+          ],
+          "packages": [
+            "authentication.models"
+          ],
+          "classes": [
+            "authentication.models.PasswordHash",
+            "authentication.models.SecurityUser",
+            "authentication.models.SecurityUserId"
+          ],
+          "objects": [
+            "authentication.models.PasswordHash",
+            "authentication.models.SecurityUserId"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "BaseId",
+            "Long",
+            "MappedColumnType.base",
+            "PasswordHash",
+            "SecurityUser",
+            "SecurityUserId",
+            "String",
+            "WithId",
+            "authentication.models",
+            "toString"
+          ],
+          "extends": {
+            "class authentication.models.PasswordHash": {
+              "classes": [
+                "AnyVal"
+              ]
+            },
+            "class authentication.models.SecurityUser": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class authentication.models.SecurityUserId": {
+              "classes": [
+                "AnyVal",
+                "commons.models.BaseId"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "7e577528aea67a9fb76c0292398e2795feb0f64e6ba5ef0e88ba151367592c99"
+    },
+    {
+      "label": "//app/authentication/repositories:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "SecurityUserRepo.scala",
+          "imports": [
+            "SecurityUserTable.securityUsers",
+            "authentication.exceptions.MissingSecurityUserException",
+            "authentication.models.PasswordHash",
+            "authentication.models.SecurityUser",
+            "authentication.models.SecurityUserId",
+            "commons.exceptions.MissingModelException",
+            "commons.models.Email",
+            "commons.utils.DbioUtils",
+            "commons.utils.DbioUtils.optionToDbio",
+            "java.time.Instant",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted._"
+          ],
+          "packages": [
+            "authentication.repositories"
+          ],
+          "classes": [
+            "authentication.repositories.SecurityUserRepo"
+          ],
+          "objects": [
+            "authentication.repositories.SecurityUserTable"
+          ],
+          "names": [
+            "DBIO",
+            "ProvenShape",
+            "Rep",
+            "SecurityUserId",
+            "SecurityUserRepo",
+            "SecurityUserTable",
+            "SecurityUsers",
+            "Table",
+            "TableQuery",
+            "authentication.repositories",
+            "column",
+            "createdAt",
+            "email",
+            "findByEmail",
+            "findByEmailOption",
+            "findById",
+            "id",
+            "insert",
+            "insertAndGet",
+            "password",
+            "require",
+            "tag",
+            "update",
+            "updateAndGet",
+            "updatedAt"
+          ]
+        }
+      ],
+      "sha256": "c9229db697109754577ef1d07e16abcf4d9e016fe3938602fac65f495936486b"
+    },
+    {
+      "label": "//app/authentication/services:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "SecurityUserService.scala",
+          "imports": [
+            "authentication.api._",
+            "authentication.models",
+            "authentication.models._",
+            "authentication.repositories.SecurityUserRepo",
+            "commons.models.Email",
+            "commons.repositories.DateTimeProvider",
+            "commons.services.ActionRunner",
+            "org.mindrot.jbcrypt.BCrypt",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "authentication.services"
+          ],
+          "classes": [
+            "authentication.services.SecurityUserService"
+          ],
+          "names": [
+            "BCrypt.hashpw",
+            "DBIO",
+            "PasswordHash",
+            "SecurityUserCreator",
+            "SecurityUserProvider",
+            "SecurityUserService",
+            "SecurityUserUpdater",
+            "authentication.services",
+            "create",
+            "dateTimeProvider.now",
+            "findByEmail",
+            "findByEmailOption",
+            "findById",
+            "hashPass",
+            "maybeUpdateEmail",
+            "maybeUpdatePassword",
+            "require",
+            "securityUserRepo.findByEmail",
+            "securityUserRepo.findByEmailOption",
+            "securityUserRepo.findById",
+            "securityUserRepo.insertAndGet",
+            "update",
+            "withUpdatedPassword"
+          ],
+          "extends": {
+            "class authentication.services.SecurityUserService": {
+              "classes": [
+                "SecurityUserProvider",
+                "SecurityUserCreator",
+                "SecurityUserUpdater"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "UsernameAndPasswordAuthenticator.scala",
+          "imports": [
+            "authentication.api._",
+            "authentication.exceptions.InvalidPasswordException",
+            "authentication.models._",
+            "org.mindrot.jbcrypt.BCrypt",
+            "play.api.mvc.Request",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "authentication.services"
+          ],
+          "classes": [
+            "authentication.services.UsernameAndPasswordAuthenticator"
+          ],
+          "names": [
+            "Authenticator",
+            "BCrypt.checkpw",
+            "DBIO",
+            "EmailAndPasswordCredentials",
+            "UsernameAndPasswordAuthenticator",
+            "authenticate",
+            "authenticated",
+            "authentication.services",
+            "request.body.user",
+            "require"
+          ],
+          "extends": {
+            "class authentication.services.UsernameAndPasswordAuthenticator": {
+              "classes": [
+                "Authenticator"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "1d41d559ac4a887e6896fa1538278d4564c9f00669376a8e5db356139aa24d4b"
+    },
+    {
+      "label": "//app/authentication:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "AuthenticationComponents.scala",
+          "imports": [
+            "authentication.api.Authenticator",
+            "authentication.api.SecurityUserCreator",
+            "authentication.api.SecurityUserProvider",
+            "authentication.api.SecurityUserUpdater",
+            "authentication.jwt.JwtAuthComponents",
+            "authentication.models.CredentialsWrapper",
+            "authentication.repositories.SecurityUserRepo",
+            "authentication.services.SecurityUserService",
+            "authentication.services.UsernameAndPasswordAuthenticator",
+            "com.softwaremill.macwire.wire",
+            "commons.CommonsComponents",
+            "commons.config.WithControllerComponents",
+            "commons.config.WithExecutionContextComponents"
+          ],
+          "packages": [
+            "authentication"
+          ],
+          "traits": [
+            "authentication.AuthenticationComponents"
+          ],
+          "names": [
+            "AuthenticationComponents",
+            "Authenticator",
+            "CommonsComponents",
+            "JwtAuthComponents",
+            "SecurityUserCreator",
+            "SecurityUserProvider",
+            "SecurityUserRepo",
+            "SecurityUserService",
+            "SecurityUserUpdater",
+            "UsernameAndPasswordAuthenticator",
+            "WithControllerComponents",
+            "WithExecutionContextComponents",
+            "authentication",
+            "wire"
+          ],
+          "extends": {
+            "trait authentication.AuthenticationComponents": {
+              "classes": [
+                "commons.CommonsComponents",
+                "commons.config.WithControllerComponents",
+                "commons.config.WithExecutionContextComponents",
+                "authentication.jwt.JwtAuthComponents"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "04fbd544b297a528d862a007c1ea7d901080d3fb4adfd7f0f68eac66cfdb4b16"
+    },
+    {
+      "label": "//app/commons/config:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "WithControllerComponents.scala",
+          "imports": [
+            "play.api.mvc.ControllerComponents"
+          ],
+          "packages": [
+            "commons.config"
+          ],
+          "traits": [
+            "commons.config.WithControllerComponents"
+          ],
+          "names": [
+            "ControllerComponents",
+            "WithControllerComponents",
+            "commons.config",
+            "controllerComponents"
+          ]
+        },
+        {
+          "filename": "WithExecutionContextComponents.scala",
+          "imports": [
+            "scala.concurrent.ExecutionContext"
+          ],
+          "packages": [
+            "commons.config"
+          ],
+          "traits": [
+            "commons.config.WithExecutionContextComponents"
+          ],
+          "names": [
+            "ExecutionContext",
+            "WithExecutionContextComponents",
+            "commons.config",
+            "executionContext"
+          ]
+        }
+      ],
+      "sha256": "036414ca5ff3ceba1c67910611aee0d25eeaca0d58567cd07d35e049c3058b48"
+    },
+    {
+      "label": "//app/commons/controllers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "RealWorldAbstractController.scala",
+          "imports": [
+            "commons.exceptions.ValidationException",
+            "commons.models.ValidationResultWrapper",
+            "play.api.libs.json.JsError",
+            "play.api.libs.json.Json",
+            "play.api.libs.json.Reads",
+            "play.api.mvc.AbstractController",
+            "play.api.mvc.BodyParser",
+            "play.api.mvc.ControllerComponents",
+            "play.api.mvc.Result",
+            "scala.concurrent.ExecutionContext"
+          ],
+          "packages": [
+            "commons.controllers"
+          ],
+          "classes": [
+            "commons.controllers.RealWorldAbstractController"
+          ],
+          "names": [
+            "A",
+            "AbstractController",
+            "BodyParser",
+            "ExecutionContext",
+            "PartialFunction",
+            "Reads",
+            "RealWorldAbstractController",
+            "UnprocessableEntity",
+            "ValidationException",
+            "ValidationResultWrapper",
+            "commons.controllers",
+            "controllerComponents",
+            "defaultExecutionContext",
+            "handleFailedValidation",
+            "parse.json.validate",
+            "validateJson"
+          ],
+          "extends": {
+            "class commons.controllers.RealWorldAbstractController": {
+              "classes": [
+                "play.api.mvc.AbstractController"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "5eb070c833c86784c0ba4d4307fae97d9767aa62227a9c63cf5e28eff2fcb817"
+    },
+    {
+      "label": "//app/commons/exceptions:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "MissingModelException.scala",
+          "packages": [
+            "commons.exceptions"
+          ],
+          "classes": [
+            "commons.exceptions.MissingModelException"
+          ],
+          "names": [
+            "MissingModelException",
+            "RuntimeException",
+            "commons.exceptions",
+            "msg"
+          ],
+          "extends": {
+            "class commons.exceptions.MissingModelException": {
+              "classes": [
+                "RuntimeException"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ValidationException.scala",
+          "imports": [
+            "commons.validations.PropertyViolation"
+          ],
+          "packages": [
+            "commons.exceptions"
+          ],
+          "classes": [
+            "commons.exceptions.ValidationException"
+          ],
+          "names": [
+            "RuntimeException",
+            "ValidationException",
+            "commons.exceptions",
+            "violations.toString"
+          ],
+          "extends": {
+            "class commons.exceptions.ValidationException": {
+              "classes": [
+                "RuntimeException"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "b4e5bbd2b8400f9efedbf50df4a21d6029f5f528f52477f90b6ee07f37234f32"
+    },
+    {
+      "label": "//app/commons/models:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "BaseId.scala",
+          "packages": [
+            "commons.models"
+          ],
+          "traits": [
+            "commons.models.BaseId"
+          ],
+          "names": [
+            "Any",
+            "BaseId",
+            "U",
+            "commons.models",
+            "value"
+          ],
+          "extends": {
+            "trait commons.models.BaseId": {
+              "classes": [
+                "Any"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Email.scala",
+          "imports": [
+            "play.api.libs.json._",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._"
+          ],
+          "packages": [
+            "commons.models"
+          ],
+          "classes": [
+            "commons.models.Email"
+          ],
+          "objects": [
+            "commons.models.Email"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "Email",
+            "Format",
+            "JsResult",
+            "JsValue",
+            "MappedColumnType.base",
+            "String",
+            "Writes.StringWrites.writes",
+            "commons.models",
+            "reads",
+            "writes"
+          ],
+          "extends": {
+            "class commons.models.Email": {
+              "classes": [
+                "AnyVal"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "IdMetaModel.scala",
+          "packages": [
+            "commons.models"
+          ],
+          "traits": [
+            "commons.models.IdMetaModel"
+          ],
+          "names": [
+            "BaseId",
+            "IdMetaModel",
+            "ModelId",
+            "Property",
+            "commons.models"
+          ]
+        },
+        {
+          "filename": "Ordering.scala",
+          "packages": [
+            "commons.models"
+          ],
+          "classes": [
+            "commons.models.Ordering"
+          ],
+          "objects": [
+            "commons.models.Ascending",
+            "commons.models.Descending"
+          ],
+          "traits": [
+            "commons.models.Direction"
+          ],
+          "names": [
+            "Ascending",
+            "Descending",
+            "Direction",
+            "Ordering",
+            "commons.models",
+            "copy",
+            "toAsc",
+            "toDesc"
+          ],
+          "extends": {
+            "object commons.models.Ascending": {
+              "classes": [
+                "Direction"
+              ]
+            },
+            "object commons.models.Descending": {
+              "classes": [
+                "Direction"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Page.scala",
+          "packages": [
+            "commons.models"
+          ],
+          "classes": [
+            "commons.models.Page"
+          ],
+          "names": [
+            "Model",
+            "Page",
+            "commons.models"
+          ]
+        },
+        {
+          "filename": "Property.scala",
+          "packages": [
+            "commons.models"
+          ],
+          "classes": [
+            "commons.models.Property"
+          ],
+          "names": [
+            "Property",
+            "T",
+            "commons.models"
+          ]
+        },
+        {
+          "filename": "Username.scala",
+          "imports": [
+            "play.api.libs.json._",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._"
+          ],
+          "packages": [
+            "commons.models"
+          ],
+          "classes": [
+            "commons.models.Username"
+          ],
+          "objects": [
+            "commons.models.Username"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "Format",
+            "JsResult",
+            "JsValue",
+            "MappedColumnType.base",
+            "String",
+            "Username",
+            "Writes.StringWrites.writes",
+            "commons.models",
+            "reads",
+            "writes"
+          ],
+          "extends": {
+            "class commons.models.Username": {
+              "classes": [
+                "AnyVal"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ValidationResultWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "commons.models"
+          ],
+          "classes": [
+            "commons.models.ValidationResultWrapper"
+          ],
+          "objects": [
+            "commons.models.ValidationResultWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "ValidationResultWrapper",
+            "commons.models"
+          ]
+        },
+        {
+          "filename": "WithId.scala",
+          "packages": [
+            "commons.models"
+          ],
+          "traits": [
+            "commons.models.WithId"
+          ],
+          "names": [
+            "BaseId",
+            "Id",
+            "Underlying",
+            "WithId",
+            "commons.models",
+            "id"
+          ]
+        }
+      ],
+      "sha256": "9e67ce17d727e0737bf77f0fa5a28e7d270fc83e410f4048c25208cb8dbcb25d"
+    },
+    {
+      "label": "//app/commons/repositories:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "DateTimeProvider.scala",
+          "imports": [
+            "java.time.Instant"
+          ],
+          "packages": [
+            "commons.repositories"
+          ],
+          "traits": [
+            "commons.repositories.DateTimeProvider"
+          ],
+          "names": [
+            "DateTimeProvider",
+            "Instant",
+            "commons.repositories",
+            "now"
+          ]
+        },
+        {
+          "filename": "DbConfigHelper.scala",
+          "imports": [
+            "play.api.db.slick.DatabaseConfigProvider",
+            "slick.basic.DatabaseConfig",
+            "slick.jdbc.JdbcBackend",
+            "slick.jdbc.JdbcProfile"
+          ],
+          "packages": [
+            "commons.repositories"
+          ],
+          "classes": [
+            "commons.repositories.DbConfigHelper"
+          ],
+          "names": [
+            "DatabaseConfig",
+            "DatabaseDef",
+            "DbConfigHelper",
+            "JdbcBackend",
+            "JdbcProfile",
+            "commons.repositories",
+            "dbConfig.db",
+            "dbConfig.profile",
+            "dbConfigProvider.get"
+          ]
+        },
+        {
+          "filename": "DbConfigHelperHolder.scala",
+          "packages": [
+            "commons.repositories"
+          ],
+          "traits": [
+            "commons.repositories.DbConfigHelperHolder"
+          ],
+          "names": [
+            "DbConfigHelper",
+            "DbConfigHelperHolder",
+            "commons.repositories"
+          ]
+        },
+        {
+          "filename": "RepoHelper.scala",
+          "imports": [
+            "commons.models.Ascending",
+            "commons.models.Descending",
+            "commons.models.Direction",
+            "slick.ast.Ordering",
+            "slick.lifted.ColumnOrdered",
+            "slick.lifted.Rep"
+          ],
+          "packages": [
+            "commons.repositories"
+          ],
+          "objects": [
+            "commons.repositories.RepoHelper"
+          ],
+          "names": [
+            "Ascending",
+            "ColumnOrdered",
+            "Descending",
+            "RepoHelper",
+            "SlickOrdering.Asc",
+            "SlickOrdering.Desc",
+            "SlickOrdering.Direction",
+            "commons.repositories",
+            "createSlickColumnOrdered",
+            "direction",
+            "toSlickDirection"
+          ]
+        }
+      ],
+      "sha256": "0bed5159c9036c56a1c6b6b0f3bbceac787bb0d981d53b34ab46c503c62ff139"
+    },
+    {
+      "label": "//app/commons/services:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ActionRunner.scala",
+          "imports": [
+            "commons.repositories.DbConfigHelper",
+            "dbConfigHelper.driver.api._",
+            "scala.concurrent.Future"
+          ],
+          "packages": [
+            "commons.services"
+          ],
+          "classes": [
+            "commons.services.ActionRunner"
+          ],
+          "names": [
+            "A",
+            "ActionRunner",
+            "Future",
+            "commons.services",
+            "dbConfigHelper.db.run",
+            "run",
+            "runTransactionally"
+          ]
+        },
+        {
+          "filename": "InstantProvider.scala",
+          "imports": [
+            "commons.repositories.DateTimeProvider",
+            "java.time.Instant"
+          ],
+          "packages": [
+            "commons.services"
+          ],
+          "classes": [
+            "commons.services.InstantProvider"
+          ],
+          "names": [
+            "DateTimeProvider",
+            "Instant",
+            "Instant.now",
+            "InstantProvider",
+            "commons.services",
+            "now"
+          ],
+          "extends": {
+            "class commons.services.InstantProvider": {
+              "classes": [
+                "commons.repositories.DateTimeProvider"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "d144d0d18371a48c9f8ee461b099445a0d57bf708d0cfe5b31f0889444c2c251"
+    },
+    {
+      "label": "//app/commons/utils:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "DbioUtils.scala",
+          "imports": [
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "commons.utils"
+          ],
+          "objects": [
+            "commons.utils.DbioUtils"
+          ],
+          "names": [
+            "A",
+            "DBIO",
+            "DBIO.failed",
+            "DBIO.successful",
+            "DbioUtils",
+            "None",
+            "Some",
+            "commons.utils",
+            "fail",
+            "optionToDbio",
+            "predicate",
+            "someVal"
+          ]
+        },
+        {
+          "filename": "RealWorldStringUtils.scala",
+          "packages": [
+            "commons.utils"
+          ],
+          "objects": [
+            "commons.utils.RealWorldStringUtils"
+          ],
+          "names": [
+            "Boolean",
+            "RealWorldStringUtils",
+            "commons.utils",
+            "endsWithWhiteSpace",
+            "startsWithWhiteSpace",
+            "str.matches"
+          ]
+        }
+      ],
+      "sha256": "900bfa7681c2f2e0c221cdf95ec039e3edf0a499d6cda523628c5d227d99b353"
+    },
+    {
+      "label": "//app/commons/validations/constraints:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "EmailAlreadyTakenViolation.scala",
+          "imports": [
+            "commons.models.Email"
+          ],
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "classes": [
+            "commons.validations.constraints.EmailAlreadyTakenViolation"
+          ],
+          "names": [
+            "EmailAlreadyTakenViolation",
+            "String",
+            "Violation",
+            "commons.validations.constraints"
+          ],
+          "extends": {
+            "class commons.validations.constraints.EmailAlreadyTakenViolation": {
+              "classes": [
+                "Violation"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "InvalidEmailViolation.scala",
+          "imports": [
+            "commons.models.Email"
+          ],
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "classes": [
+            "commons.validations.constraints.InvalidEmailViolation"
+          ],
+          "names": [
+            "InvalidEmailViolation",
+            "String",
+            "Violation",
+            "commons.validations.constraints"
+          ],
+          "extends": {
+            "class commons.validations.constraints.InvalidEmailViolation": {
+              "classes": [
+                "Violation"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "MaxLengthViolation.scala",
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "classes": [
+            "commons.validations.constraints.MaxLengthViolation"
+          ],
+          "names": [
+            "MaxLengthViolation",
+            "String",
+            "Violation",
+            "commons.validations.constraints"
+          ],
+          "extends": {
+            "class commons.validations.constraints.MaxLengthViolation": {
+              "classes": [
+                "Violation"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "MinLengthViolation.scala",
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "classes": [
+            "commons.validations.constraints.MinLengthViolation"
+          ],
+          "names": [
+            "MinLengthViolation",
+            "String",
+            "Violation",
+            "commons.validations.constraints"
+          ],
+          "extends": {
+            "class commons.validations.constraints.MinLengthViolation": {
+              "classes": [
+                "Violation"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "NotNullViolation.scala",
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "objects": [
+            "commons.validations.constraints.NotNullViolation"
+          ],
+          "names": [
+            "NotNullViolation",
+            "String",
+            "Violation",
+            "commons.validations.constraints",
+            "message"
+          ],
+          "extends": {
+            "object commons.validations.constraints.NotNullViolation": {
+              "classes": [
+                "Violation"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "PrefixOrSuffixWithWhiteSpacesViolation.scala",
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "objects": [
+            "commons.validations.constraints.PrefixOrSuffixWithWhiteSpacesViolation"
+          ],
+          "names": [
+            "PrefixOrSuffixWithWhiteSpacesViolation",
+            "String",
+            "Violation",
+            "commons.validations.constraints",
+            "message"
+          ],
+          "extends": {
+            "object commons.validations.constraints.PrefixOrSuffixWithWhiteSpacesViolation": {
+              "classes": [
+                "Violation"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "UsernameAlreadyTakenViolation.scala",
+          "imports": [
+            "commons.models.Username"
+          ],
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "classes": [
+            "commons.validations.constraints.UsernameAlreadyTakenViolation"
+          ],
+          "names": [
+            "String",
+            "UsernameAlreadyTakenViolation",
+            "Violation",
+            "commons.validations.constraints"
+          ],
+          "extends": {
+            "class commons.validations.constraints.UsernameAlreadyTakenViolation": {
+              "classes": [
+                "Violation"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Violation.scala",
+          "packages": [
+            "commons.validations.constraints"
+          ],
+          "traits": [
+            "commons.validations.constraints.Violation"
+          ],
+          "names": [
+            "String",
+            "Violation",
+            "commons.validations.constraints",
+            "message"
+          ]
+        }
+      ],
+      "sha256": "3fd64f8bca0b68993e7c02fd13c0bb71d5be03ea5663acdcb849f0e3bf4f9053"
+    },
+    {
+      "label": "//app/commons/validations:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "PropertyViolation.scala",
+          "imports": [
+            "commons.validations.constraints.Violation"
+          ],
+          "packages": [
+            "commons.validations"
+          ],
+          "classes": [
+            "commons.validations.PropertyViolation"
+          ],
+          "names": [
+            "PropertyViolation",
+            "commons.validations"
+          ]
+        }
+      ],
+      "sha256": "979c091a397a7d89c3d6ba4fcb3bcbdc1f86d528900506b1ff6f217b63fb62e8"
+    },
+    {
+      "label": "//app/commons:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "CommonsComponents.scala",
+          "imports": [
+            "com.softwaremill.macwire.wire",
+            "commons.repositories.DateTimeProvider",
+            "commons.repositories.DbConfigHelper",
+            "commons.services.ActionRunner",
+            "commons.services.InstantProvider",
+            "play.api.db.slick.DatabaseConfigProvider"
+          ],
+          "packages": [
+            "commons"
+          ],
+          "traits": [
+            "commons.CommonsComponents"
+          ],
+          "names": [
+            "ActionRunner",
+            "CommonsComponents",
+            "DatabaseConfigProvider",
+            "DateTimeProvider",
+            "DbConfigHelper",
+            "InstantProvider",
+            "commons",
+            "databaseConfigProvider",
+            "wire"
+          ]
+        }
+      ],
+      "sha256": "f5a216ca845d5b4d00c760704acb0890b125a580e9b936d359e3e1599f03aa62"
+    },
+    {
+      "label": "//app/config:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "RealWorldApplicationLoader.scala",
+          "imports": [
+            "_root_.controllers.AssetsComponents",
+            "articles.ArticleComponents",
+            "authentication.AuthenticationComponents",
+            "java.util.UUID",
+            "play.api.ApplicationLoader.Context",
+            "play.api._",
+            "play.api.cache.AsyncCacheApi",
+            "play.api.cache.ehcache.EhCacheComponents",
+            "play.api.db.evolutions.DynamicEvolutions",
+            "play.api.db.evolutions.EvolutionsComponents",
+            "play.api.db.slick._",
+            "play.api.db.slick.evolutions.SlickEvolutionsComponents",
+            "play.api.i18n._",
+            "play.api.libs.ws.ahc.AhcWSComponents",
+            "play.api.mvc._",
+            "play.api.routing.Router",
+            "play.filters.cors.CORSConfig",
+            "play.filters.cors.CORSFilter",
+            "slick.basic.BasicProfile",
+            "slick.basic.DatabaseConfig",
+            "users.UserComponents"
+          ],
+          "packages": [
+            "config"
+          ],
+          "classes": [
+            "config.RealWorldApplicationLoader",
+            "config.RealWorldComponents"
+          ],
+          "names": [
+            "AhcWSComponents",
+            "Application",
+            "ApplicationLoader",
+            "ArticleComponents",
+            "AssetsComponents",
+            "AsyncCacheApi",
+            "AuthenticationComponents",
+            "BasicProfile",
+            "BuiltInComponentsFromContext",
+            "CORSConfig.fromConfiguration",
+            "CORSFilter",
+            "DatabaseConfig",
+            "DatabaseConfigProvider",
+            "DefaultSlickApi",
+            "DynamicEvolutions",
+            "EhCacheComponents",
+            "EvolutionsComponents",
+            "I18nComponents",
+            "List",
+            "P",
+            "PartialFunction",
+            "RealWorldApplicationLoader",
+            "RealWorldComponents",
+            "Router",
+            "Router.from",
+            "Seq",
+            "SlickApi",
+            "SlickComponents",
+            "SlickEvolutionsComponents",
+            "Unit",
+            "UserComponents",
+            "applicationEvolutions",
+            "applicationLifecycle",
+            "cacheApi",
+            "config",
+            "configuration",
+            "context",
+            "environment",
+            "executionContext",
+            "get",
+            "httpFilters",
+            "load",
+            "onStart",
+            "slickApi.dbConfig",
+            "userRoutes.orElse"
+          ],
+          "extends": {
+            "class config.RealWorldApplicationLoader": {
+              "classes": [
+                "ApplicationLoader"
+              ]
+            },
+            "class config.RealWorldComponents": {
+              "classes": [
+                "BuiltInComponentsFromContext",
+                "SlickComponents",
+                "play.api.db.slick.evolutions.SlickEvolutionsComponents",
+                "_root_.controllers.AssetsComponents",
+                "I18nComponents",
+                "play.api.db.evolutions.EvolutionsComponents",
+                "play.api.libs.ws.ahc.AhcWSComponents",
+                "authentication.AuthenticationComponents",
+                "users.UserComponents",
+                "articles.ArticleComponents",
+                "play.api.cache.ehcache.EhCacheComponents"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "fba035f9edc787a5bd87265a2763886d300022aa5ffeb41d37d15bd23c5bc68d"
+    },
+    {
+      "label": "//app/users/authentication:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "AuthenticatedUser.scala",
+          "imports": [
+            "authentication.models.SecurityUserId",
+            "users.models.User",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "users.authentication"
+          ],
+          "classes": [
+            "users.authentication.AuthenticatedUser"
+          ],
+          "objects": [
+            "users.authentication.AuthenticatedUser"
+          ],
+          "names": [
+            "AuthenticatedUser",
+            "apply",
+            "userAndToken",
+            "users.authentication"
+          ]
+        }
+      ],
+      "sha256": "7415b7199496ecd605c23705bd8ba9970f868b49476a61e156c7dad656bd8094"
+    },
+    {
+      "label": "//app/users/controllers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "AuthenticatedActionBuilder.scala",
+          "imports": [
+            "play.api.mvc.ActionBuilder",
+            "play.api.mvc.AnyContent"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "traits": [
+            "users.controllers.AuthenticatedActionBuilder"
+          ],
+          "names": [
+            "ActionBuilder",
+            "AuthenticatedActionBuilder",
+            "users.controllers"
+          ],
+          "extends": {
+            "trait users.controllers.AuthenticatedActionBuilder": {
+              "classes": [
+                "play.api.mvc.ActionBuilder"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "AuthenticatedUserRequest.scala",
+          "imports": [
+            "play.api.mvc.Request",
+            "play.api.mvc.Security.AuthenticatedRequest",
+            "users.authentication.AuthenticatedUser"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.AuthenticatedUserRequest"
+          ],
+          "names": [
+            "A",
+            "AuthenticatedRequest",
+            "AuthenticatedUserRequest",
+            "Option",
+            "OptionallyAuthenticatedUserRequest",
+            "Some",
+            "authenticatedUser",
+            "request",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.AuthenticatedUserRequest": {
+              "classes": [
+                "play.api.mvc.Security.AuthenticatedRequest",
+                "OptionallyAuthenticatedUserRequest"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "BaseActionBuilder.scala",
+          "imports": [
+            "authentication.exceptions.ExceptionWithCode",
+            "authentication.jwt.services.JwtAuthenticator",
+            "play.api.mvc._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.User",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.BaseActionBuilder"
+          ],
+          "names": [
+            "BaseActionBuilder",
+            "DBIO",
+            "authenticate",
+            "users.controllers"
+          ]
+        },
+        {
+          "filename": "HttpExceptionResponse.scala",
+          "imports": [
+            "authentication.exceptions.AuthenticationExceptionCode",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.HttpExceptionResponse"
+          ],
+          "objects": [
+            "users.controllers.HttpExceptionResponse"
+          ],
+          "names": [
+            "Format",
+            "HttpExceptionResponse",
+            "Json.format",
+            "String",
+            "code.message",
+            "users.controllers"
+          ]
+        },
+        {
+          "filename": "JwtAuthenticatedActionBuilder.scala",
+          "imports": [
+            "authentication.exceptions.AuthenticationExceptionCode",
+            "authentication.exceptions.ExceptionWithCode",
+            "authentication.jwt.services.JwtAuthenticator",
+            "authentication.models.NotAuthenticatedUserRequest",
+            "commons.services.ActionRunner",
+            "play.api.libs.json.Json",
+            "play.api.mvc",
+            "play.api.mvc.Results._",
+            "play.api.mvc._",
+            "scala.concurrent.ExecutionContext",
+            "scala.concurrent.Future",
+            "users.authentication.AuthenticatedUser",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.JwtAuthenticatedActionBuilder"
+          ],
+          "names": [
+            "A",
+            "AuthenticatedActionBuilder",
+            "BaseActionBuilder",
+            "BodyParser",
+            "ExecutionContext",
+            "Future",
+            "HttpExceptionResponse",
+            "JwtAuthenticatedActionBuilder",
+            "Unauthorized",
+            "ec",
+            "executionContext",
+            "invokeBlock",
+            "jwtAuthenticator",
+            "mvc.BodyParsers.Default",
+            "onUnauthorized",
+            "parsers",
+            "userRepo",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.JwtAuthenticatedActionBuilder": {
+              "classes": [
+                "BaseActionBuilder",
+                "AuthenticatedActionBuilder"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "JwtOptionallyAuthenticatedActionBuilder.scala",
+          "imports": [
+            "authentication.exceptions.ExceptionWithCode",
+            "authentication.jwt.services.JwtAuthenticator",
+            "authentication.models.NotAuthenticatedUserRequest",
+            "commons.services.ActionRunner",
+            "play.api.mvc",
+            "play.api.mvc._",
+            "scala.concurrent.ExecutionContext",
+            "scala.concurrent.Future",
+            "users.authentication.AuthenticatedUser",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.JwtOptionallyAuthenticatedActionBuilder"
+          ],
+          "names": [
+            "A",
+            "BaseActionBuilder",
+            "BodyParser",
+            "ExecutionContext",
+            "Future",
+            "JwtOptionallyAuthenticatedActionBuilder",
+            "OptionallyAuthenticatedActionBuilder",
+            "actionRunner.runTransactionally",
+            "ec",
+            "executionContext",
+            "invokeBlock",
+            "jwtAuthenticator",
+            "mvc.BodyParsers.Default",
+            "parsers",
+            "userRepo",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.JwtOptionallyAuthenticatedActionBuilder": {
+              "classes": [
+                "BaseActionBuilder",
+                "OptionallyAuthenticatedActionBuilder"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "LoginController.scala",
+          "imports": [
+            "authentication.api._",
+            "authentication.exceptions.InvalidPasswordException",
+            "authentication.exceptions.MissingSecurityUserException",
+            "authentication.models.CredentialsWrapper",
+            "commons.controllers.RealWorldAbstractController",
+            "commons.services.ActionRunner",
+            "play.api.libs.json._",
+            "play.api.mvc._",
+            "users.models.UserDetailsWithToken",
+            "users.models.UserDetailsWithTokenWrapper",
+            "users.services.UserService"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.LoginController"
+          ],
+          "names": [
+            "Action",
+            "Action.async",
+            "LoginController",
+            "RealWorldAbstractController",
+            "components",
+            "login",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.LoginController": {
+              "classes": [
+                "commons.controllers.RealWorldAbstractController"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "OptionallyAuthenticatedActionBuilder.scala",
+          "imports": [
+            "play.api.mvc.ActionBuilder",
+            "play.api.mvc.AnyContent"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "traits": [
+            "users.controllers.OptionallyAuthenticatedActionBuilder"
+          ],
+          "names": [
+            "ActionBuilder",
+            "OptionallyAuthenticatedActionBuilder",
+            "users.controllers"
+          ],
+          "extends": {
+            "trait users.controllers.OptionallyAuthenticatedActionBuilder": {
+              "classes": [
+                "play.api.mvc.ActionBuilder"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "OptionallyAuthenticatedUserRequest.scala",
+          "imports": [
+            "play.api.mvc.Request",
+            "users.authentication.AuthenticatedUser"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "traits": [
+            "users.controllers.OptionallyAuthenticatedUserRequest"
+          ],
+          "names": [
+            "BodyContentType",
+            "Option",
+            "OptionallyAuthenticatedUserRequest",
+            "Request",
+            "authenticatedUserOption",
+            "users.controllers"
+          ],
+          "extends": {
+            "trait users.controllers.OptionallyAuthenticatedUserRequest": {
+              "classes": [
+                "play.api.mvc.Request"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ProfileController.scala",
+          "imports": [
+            "commons.controllers.RealWorldAbstractController",
+            "commons.exceptions.MissingModelException",
+            "commons.models.Username",
+            "commons.services.ActionRunner",
+            "play.api.libs.json._",
+            "play.api.mvc._",
+            "users.models._",
+            "users.services.ProfileService"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.ProfileController"
+          ],
+          "names": [
+            "Action",
+            "ProfileController",
+            "RealWorldAbstractController",
+            "authenticatedAction.async",
+            "components",
+            "findByUsername",
+            "follow",
+            "optionallyAuthenticatedActionBuilder.async",
+            "unfollow",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.ProfileController": {
+              "classes": [
+                "commons.controllers.RealWorldAbstractController"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "UserController.scala",
+          "imports": [
+            "authentication.api._",
+            "authentication.models.IdProfile",
+            "authentication.models.JwtToken",
+            "authentication.models.SecurityUserId",
+            "commons.controllers.RealWorldAbstractController",
+            "commons.services.ActionRunner",
+            "play.api.libs.json._",
+            "play.api.mvc._",
+            "users.models._",
+            "users.services.UserRegistrationService",
+            "users.services.UserService"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.UserController"
+          ],
+          "names": [
+            "Action",
+            "Action.async",
+            "IdProfile",
+            "RealWorldAbstractController",
+            "UserController",
+            "authenticatedAction.async",
+            "components",
+            "generateToken",
+            "getCurrentUser",
+            "jwtAuthenticator.generate",
+            "register",
+            "update",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.UserController": {
+              "classes": [
+                "commons.controllers.RealWorldAbstractController"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "542905c6e9f0dadf03565eeb05d5d7138640b3080b56c44bfafdd69a4b816618"
+    },
+    {
+      "label": "//app/users/models:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "FollowAssociation.scala",
+          "imports": [
+            "commons.models.BaseId",
+            "commons.models.IdMetaModel",
+            "commons.models.Property",
+            "commons.models.WithId",
+            "slick.jdbc.MySQLProfile.api.DBIO",
+            "slick.jdbc.MySQLProfile.api.MappedTo",
+            "slick.jdbc.MySQLProfile.api.Rep",
+            "slick.jdbc.MySQLProfile.api.TableQuery",
+            "slick.jdbc.MySQLProfile.api._"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.FollowAssociation",
+            "users.models.FollowAssociationId"
+          ],
+          "objects": [
+            "users.models.FollowAssociationId",
+            "users.models.FollowAssociationMetaModel"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "BaseId",
+            "FollowAssociation",
+            "FollowAssociationId",
+            "FollowAssociationMetaModel",
+            "IdMetaModel",
+            "Long",
+            "MappedColumnType.base",
+            "ModelId",
+            "Property",
+            "WithId",
+            "users.models"
+          ],
+          "extends": {
+            "class users.models.FollowAssociation": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class users.models.FollowAssociationId": {
+              "classes": [
+                "AnyVal",
+                "commons.models.BaseId"
+              ]
+            },
+            "object users.models.FollowAssociationMetaModel": {
+              "classes": [
+                "commons.models.IdMetaModel"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Profile.scala",
+          "imports": [
+            "commons.models.Username",
+            "play.api.libs.json._"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.Profile"
+          ],
+          "objects": [
+            "users.models.Profile"
+          ],
+          "names": [
+            "Boolean",
+            "Format",
+            "JsResult",
+            "JsSuccess",
+            "JsValue",
+            "Json.obj",
+            "Profile",
+            "Reads",
+            "String",
+            "Username",
+            "Writes",
+            "apply",
+            "reads",
+            "reads.reads",
+            "users.models",
+            "writes",
+            "writes.writes"
+          ]
+        },
+        {
+          "filename": "ProfileWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.ProfileWrapper"
+          ],
+          "objects": [
+            "users.models.ProfileWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "ProfileWrapper",
+            "users.models"
+          ]
+        },
+        {
+          "filename": "UpdateUserWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.UpdateUserWrapper"
+          ],
+          "objects": [
+            "users.models.UpdateUserWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "UpdateUserWrapper",
+            "users.models"
+          ]
+        },
+        {
+          "filename": "User.scala",
+          "imports": [
+            "authentication.models.SecurityUserId",
+            "commons.models.WithId",
+            "commons.models._",
+            "java.time.Instant",
+            "play.api.libs.json._",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.User",
+            "users.models.UserId"
+          ],
+          "objects": [
+            "users.models.UserId",
+            "users.models.UserMetaModel"
+          ],
+          "names": [
+            "AnyVal",
+            "BaseColumnType",
+            "BaseId",
+            "Format",
+            "IdMetaModel",
+            "JsResult",
+            "JsValue",
+            "Long",
+            "MappedColumnType.base",
+            "ModelId",
+            "Property",
+            "User",
+            "UserId",
+            "UserMetaModel",
+            "WithId",
+            "Writes.LongWrites.writes",
+            "reads",
+            "users.models",
+            "writes"
+          ],
+          "extends": {
+            "class users.models.User": {
+              "classes": [
+                "commons.models.WithId"
+              ]
+            },
+            "class users.models.UserId": {
+              "classes": [
+                "AnyVal",
+                "BaseId"
+              ]
+            },
+            "object users.models.UserMetaModel": {
+              "classes": [
+                "IdMetaModel"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "UserDetails.scala",
+          "imports": [
+            "commons.models.Email",
+            "commons.models.Username",
+            "java.time.Instant",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.UserDetails"
+          ],
+          "objects": [
+            "users.models.UserDetails"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "UserDetails",
+            "apply",
+            "users.models"
+          ]
+        },
+        {
+          "filename": "UserDetailsWithToken.scala",
+          "imports": [
+            "commons.models.Email",
+            "commons.models.Username",
+            "java.time.Instant",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.UserDetailsWithToken",
+            "users.models.UserDetailsWithTokenWrapper"
+          ],
+          "objects": [
+            "users.models.UserDetailsWithToken",
+            "users.models.UserDetailsWithTokenWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "UserDetailsWithToken",
+            "UserDetailsWithTokenWrapper",
+            "apply",
+            "users.models"
+          ]
+        },
+        {
+          "filename": "UserDetailsWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.UserDetailsWrapper"
+          ],
+          "objects": [
+            "users.models.UserDetailsWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "UserDetailsWrapper",
+            "users.models"
+          ]
+        },
+        {
+          "filename": "UserRegistration.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons.models.Email",
+            "commons.models.Username",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.UserRegistration"
+          ],
+          "objects": [
+            "users.models.UserRegistration"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "UserRegistration",
+            "users.models"
+          ]
+        },
+        {
+          "filename": "UserRegistrationWrapper.scala",
+          "imports": [
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.UserRegistrationWrapper"
+          ],
+          "objects": [
+            "users.models.UserRegistrationWrapper"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "UserRegistrationWrapper",
+            "users.models"
+          ]
+        },
+        {
+          "filename": "UserUpdate.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons.models.Email",
+            "commons.models.Username",
+            "play.api.libs.json.Format",
+            "play.api.libs.json.Json"
+          ],
+          "packages": [
+            "users.models"
+          ],
+          "classes": [
+            "users.models.UserUpdate"
+          ],
+          "objects": [
+            "users.models.UserUpdate"
+          ],
+          "names": [
+            "Format",
+            "Json.format",
+            "UserUpdate",
+            "users.models"
+          ]
+        }
+      ],
+      "sha256": "a7f82c0277204431fc01e7905937fb5c6031626a2ebb4ea6fe8d4ed2c2830edb"
+    },
+    {
+      "label": "//app/users/repositories:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "FollowAssociationRepo.scala",
+          "imports": [
+            "FollowAssociationTable.followAssociations",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.MySQLProfile.api.DBIO",
+            "slick.jdbc.MySQLProfile.api.MappedTo",
+            "slick.jdbc.MySQLProfile.api.Rep",
+            "slick.jdbc.MySQLProfile.api.TableQuery",
+            "slick.jdbc.MySQLProfile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted._",
+            "users.models.FollowAssociation",
+            "users.models.FollowAssociationId",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "users.repositories"
+          ],
+          "classes": [
+            "users.repositories.FollowAssociationRepo"
+          ],
+          "objects": [
+            "users.repositories.FollowAssociationTable"
+          ],
+          "names": [
+            "DBIO",
+            "FollowAssociationId",
+            "FollowAssociationRepo",
+            "FollowAssociationTable",
+            "FollowAssociations",
+            "ProvenShape",
+            "Rep",
+            "Table",
+            "TableQuery",
+            "column",
+            "delete",
+            "findByFollower",
+            "findByFollowerAndFollowed",
+            "followedId",
+            "followerId",
+            "getFollowerAndFollowedQuery",
+            "id",
+            "insert",
+            "require",
+            "tag",
+            "users.repositories"
+          ]
+        },
+        {
+          "filename": "ProfileRepo.scala",
+          "imports": [
+            "commons.models.Username",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.Profile",
+            "users.models._"
+          ],
+          "packages": [
+            "users.repositories"
+          ],
+          "classes": [
+            "users.repositories.ProfileRepo"
+          ],
+          "names": [
+            "Boolean",
+            "DBIO",
+            "ProfileRepo",
+            "findByUserId",
+            "findByUserIds",
+            "findByUsername",
+            "followedIds.contains",
+            "getFollowAssociations",
+            "getProfileByUserId",
+            "isFollowingGenerator",
+            "profile",
+            "require",
+            "userRepo.findByIds",
+            "userRepo.findByUsername",
+            "users.map",
+            "users.repositories"
+          ]
+        },
+        {
+          "filename": "UserRepo.scala",
+          "imports": [
+            "UsersTable.users",
+            "authentication.models.SecurityUserId",
+            "commons.exceptions.MissingModelException",
+            "commons.models.Email",
+            "commons.models.Username",
+            "commons.utils.DbioUtils",
+            "java.time.Instant",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "slick.jdbc.H2Profile.api.DBIO",
+            "slick.jdbc.H2Profile.api.MappedTo",
+            "slick.jdbc.H2Profile.api.Rep",
+            "slick.jdbc.H2Profile.api.TableQuery",
+            "slick.jdbc.H2Profile.api._",
+            "slick.lifted.ProvenShape",
+            "slick.lifted._",
+            "users.models.User",
+            "users.models.UserId"
+          ],
+          "packages": [
+            "users.repositories"
+          ],
+          "classes": [
+            "users.repositories.UserRepo"
+          ],
+          "objects": [
+            "users.repositories.UsersTable"
+          ],
+          "names": [
+            "DBIO",
+            "DBIO.successful",
+            "Email",
+            "ProvenShape",
+            "Rep",
+            "SecurityUserId",
+            "String",
+            "Table",
+            "TableQuery",
+            "UserId",
+            "UserRepo",
+            "Username",
+            "Users",
+            "UsersTable",
+            "bio",
+            "column",
+            "createdAt",
+            "email",
+            "findByEmail",
+            "findByEmailOption",
+            "findById",
+            "findByIds",
+            "findBySecurityUserId",
+            "findBySecurityUserIdOption",
+            "findByUsername",
+            "findByUsernameOption",
+            "id",
+            "image",
+            "insert",
+            "insertAndGet",
+            "require",
+            "securityUserId",
+            "tag",
+            "update",
+            "updateAndGet",
+            "updatedAt",
+            "username",
+            "users.repositories"
+          ]
+        }
+      ],
+      "sha256": "4e76d13bc7b16910abea9333a2e66e57968f253079902cf9f88c08d43e0f8a0b"
+    },
+    {
+      "label": "//app/users/services:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "EmailValidator.scala",
+          "imports": [
+            "authentication.api.SecurityUserProvider",
+            "commons.models.Email",
+            "commons.validations.constraints._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.EmailValidator"
+          ],
+          "names": [
+            "DBIO",
+            "DBIO.successful",
+            "EmailValidator",
+            "isNotEmailValid",
+            "org.apache.commons.validator.routines.EmailValidator.getInstance",
+            "users.services",
+            "validEmailAlreadyTaken",
+            "validate"
+          ]
+        },
+        {
+          "filename": "PasswordValidator.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons.utils.RealWorldStringUtils",
+            "commons.validations.constraints._"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.PasswordValidator"
+          ],
+          "names": [
+            "Nil",
+            "PasswordValidator",
+            "Seq",
+            "password.value",
+            "users.services",
+            "validate"
+          ]
+        },
+        {
+          "filename": "ProfileService.scala",
+          "imports": [
+            "authentication.api._",
+            "commons.models.Username",
+            "commons.repositories.DateTimeProvider",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.FollowAssociation",
+            "users.models.FollowAssociationId",
+            "users.models.Profile",
+            "users.models.UserId",
+            "users.repositories.FollowAssociationRepo",
+            "users.repositories.ProfileRepo",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.ProfileService"
+          ],
+          "names": [
+            "DBIO",
+            "Profile",
+            "ProfileService",
+            "createFollowAssociation",
+            "deleteFollowAssociation",
+            "findByUsername",
+            "follow",
+            "profileRepo.findByUsername",
+            "require",
+            "unfollow",
+            "userRepo.findByUsername",
+            "users.services"
+          ]
+        },
+        {
+          "filename": "UserRegistrationService.scala",
+          "imports": [
+            "authentication.api.SecurityUserCreator",
+            "authentication.models.NewSecurityUser",
+            "authentication.models.SecurityUserId",
+            "commons.exceptions.ValidationException",
+            "commons.repositories.DateTimeProvider",
+            "commons.utils.DbioUtils",
+            "play.api.Configuration",
+            "scala.concurrent.ExecutionContext.Implicits.global",
+            "slick.dbio.DBIO",
+            "users.models.User",
+            "users.models.UserId",
+            "users.models.UserRegistration",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.UserRegistrationService"
+          ],
+          "names": [
+            "DBIO",
+            "NewSecurityUser",
+            "Some",
+            "User",
+            "UserRegistrationService",
+            "dateTimeProvider.now",
+            "doRegister",
+            "register",
+            "savedUser",
+            "securityUserCreator.create",
+            "user",
+            "userRepo.insertAndGet",
+            "users.services",
+            "validate"
+          ]
+        },
+        {
+          "filename": "UserRegistrationValidator.scala",
+          "imports": [
+            "commons.services.ActionRunner",
+            "commons.validations.PropertyViolation",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.UserRegistration"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.UserRegistrationValidator"
+          ],
+          "names": [
+            "DBIO",
+            "UserRegistrationValidator",
+            "users.services",
+            "validate",
+            "validateEmail",
+            "validatePassword",
+            "validateUsername"
+          ]
+        },
+        {
+          "filename": "UserService.scala",
+          "imports": [
+            "authentication.api._",
+            "authentication.models.SecurityUserId",
+            "commons.exceptions.ValidationException",
+            "commons.models.Email",
+            "commons.repositories.DateTimeProvider",
+            "commons.utils.DbioUtils",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models._",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.UserService"
+          ],
+          "names": [
+            "DBIO",
+            "UserDetails",
+            "UserService",
+            "getUserDetails",
+            "require",
+            "securityUserUpdater.update",
+            "update",
+            "updateSecurityUser",
+            "updateUser",
+            "user.copy",
+            "userRepo.findById",
+            "userRepo.updateAndGet",
+            "userUpdate.bio.orElse",
+            "userUpdate.email.getOrElse",
+            "userUpdate.image.orElse",
+            "userUpdate.username.getOrElse",
+            "users.services",
+            "validate"
+          ]
+        },
+        {
+          "filename": "UserUpdateValidator.scala",
+          "imports": [
+            "commons.validations.PropertyViolation",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.models.User",
+            "users.models.UserUpdate"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.UserUpdateValidator"
+          ],
+          "names": [
+            "DBIO",
+            "UserUpdateValidator",
+            "users.services",
+            "validate",
+            "validateEmail",
+            "validatePassword",
+            "validateUsername"
+          ]
+        },
+        {
+          "filename": "UsernameValidator.scala",
+          "imports": [
+            "commons.models.Username",
+            "commons.validations.constraints._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.UsernameValidator"
+          ],
+          "names": [
+            "DBIO",
+            "DBIO.successful",
+            "UsernameValidator",
+            "users.services",
+            "validUsernameAlreadyTaken",
+            "validate"
+          ]
+        }
+      ],
+      "sha256": "0cd7ae0e8026a95345b4614ff166127d8b21279dee3670a69b77a816ccd8812d"
+    },
+    {
+      "label": "//app/users:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "UserComponents.scala",
+          "imports": [
+            "_root_.authentication.AuthenticationComponents",
+            "com.softwaremill.macwire.wire",
+            "commons.config.WithControllerComponents",
+            "commons.config.WithExecutionContextComponents",
+            "commons.models.Username",
+            "play.api.routing.Router",
+            "play.api.routing.sird._",
+            "users.controllers._",
+            "users.repositories.FollowAssociationRepo",
+            "users.repositories.ProfileRepo",
+            "users.repositories.UserRepo",
+            "users.services._"
+          ],
+          "packages": [
+            "users"
+          ],
+          "traits": [
+            "users.UserComponents"
+          ],
+          "names": [
+            "AuthenticatedActionBuilder",
+            "AuthenticationComponents",
+            "DELETE",
+            "EmailValidator",
+            "FollowAssociationRepo",
+            "GET",
+            "JwtAuthenticatedActionBuilder",
+            "JwtOptionallyAuthenticatedActionBuilder",
+            "LoginController",
+            "OptionallyAuthenticatedActionBuilder",
+            "POST",
+            "PUT",
+            "PasswordValidator",
+            "ProfileController",
+            "ProfileRepo",
+            "ProfileService",
+            "Router.Routes",
+            "UserComponents",
+            "UserController",
+            "UserRegistrationService",
+            "UserRegistrationValidator",
+            "UserRepo",
+            "UserService",
+            "UserUpdateValidator",
+            "UsernameValidator",
+            "WithControllerComponents",
+            "WithExecutionContextComponents",
+            "loginController.login",
+            "p",
+            "profileController.findByUsername",
+            "profileController.follow",
+            "profileController.unfollow",
+            "userController.getCurrentUser",
+            "userController.register",
+            "userController.update",
+            "users",
+            "wire"
+          ],
+          "extends": {
+            "trait users.UserComponents": {
+              "classes": [
+                "_root_.authentication.AuthenticationComponents",
+                "commons.config.WithControllerComponents",
+                "commons.config.WithExecutionContextComponents"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "5a71cf4e990fbacfd1b0dc3d6a7a4a9ee25731748556d191f33680aaeb1cf8fb"
+    },
+    {
+      "label": "//test/articles/test_helpers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ArticleTestHelper.scala",
+          "imports": [
+            "articles.models._",
+            "articlesPageRequest._",
+            "commons_test.test_helpers.ResponseTransformer",
+            "commons_test.test_helpers.WsScalaTestClientWithHost",
+            "commons_test.test_helpers.WsScalaTestClientWithHost.TestWsClient",
+            "play.api.http.HeaderNames",
+            "play.api.libs.json.JsObject",
+            "play.api.libs.json.Json",
+            "play.api.libs.ws.EmptyBody",
+            "play.api.libs.ws.WSResponse",
+            "scala.concurrent.ExecutionContext",
+            "scala.concurrent.Future"
+          ],
+          "packages": [
+            "articles.test_helpers"
+          ],
+          "classes": [
+            "articles.test_helpers.ArticleTestHelper"
+          ],
+          "names": [
+            "ArticleTestHelper",
+            "ArticlesAll",
+            "ArticlesByAuthor",
+            "ArticlesByFavorited",
+            "ArticlesByTag",
+            "ExecutionContext",
+            "Future",
+            "Json.toJson",
+            "None",
+            "ReturnType",
+            "Seq",
+            "Some",
+            "WsScalaTestClientWithHost",
+            "articles.test_helpers",
+            "articlesPageRequest",
+            "create",
+            "delete",
+            "executionContext",
+            "favorite",
+            "findAll",
+            "getBySlug",
+            "getQueryParams",
+            "update"
+          ],
+          "extends": {
+            "class articles.test_helpers.ArticleTestHelper": {
+              "classes": [
+                "commons_test.test_helpers.WsScalaTestClientWithHost"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Articles.scala",
+          "imports": [
+            "articles.models.NewArticle"
+          ],
+          "packages": [
+            "articles.test_helpers"
+          ],
+          "objects": [
+            "articles.test_helpers.Articles"
+          ],
+          "names": [
+            "Articles",
+            "NewArticle",
+            "articles.test_helpers"
+          ]
+        },
+        {
+          "filename": "CommentTestHelper.scala",
+          "imports": [
+            "articles.models._",
+            "commons_test.test_helpers.ResponseTransformer",
+            "commons_test.test_helpers.WsScalaTestClientWithHost",
+            "commons_test.test_helpers.WsScalaTestClientWithHost.TestWsClient",
+            "play.api.http.HeaderNames",
+            "play.api.libs.json.Json",
+            "play.api.libs.ws.WSResponse",
+            "scala.concurrent.ExecutionContext",
+            "scala.concurrent.Future"
+          ],
+          "packages": [
+            "articles.test_helpers"
+          ],
+          "classes": [
+            "articles.test_helpers.CommentTestHelper"
+          ],
+          "names": [
+            "CommentTestHelper",
+            "ExecutionContext",
+            "Future",
+            "ReturnType",
+            "WsScalaTestClientWithHost",
+            "articles.test_helpers",
+            "create",
+            "delete",
+            "executionContext",
+            "list"
+          ],
+          "extends": {
+            "class articles.test_helpers.CommentTestHelper": {
+              "classes": [
+                "commons_test.test_helpers.WsScalaTestClientWithHost"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Comments.scala",
+          "imports": [
+            "articles.models.NewComment"
+          ],
+          "packages": [
+            "articles.test_helpers"
+          ],
+          "objects": [
+            "articles.test_helpers.Comments"
+          ],
+          "names": [
+            "Comments",
+            "NewComment",
+            "articles.test_helpers"
+          ]
+        },
+        {
+          "filename": "Tags.scala",
+          "imports": [
+            "articles.models.NewTag"
+          ],
+          "packages": [
+            "articles.test_helpers"
+          ],
+          "objects": [
+            "articles.test_helpers.Tags"
+          ],
+          "names": [
+            "NewTag",
+            "Tags",
+            "articles.test_helpers"
+          ]
+        }
+      ],
+      "sha256": "283d5a4070e8342e68ab25624ee06630693b0bc5d1e41d5968d80aef0a126899"
+    },
+    {
+      "label": "//test/articles:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ArticleCreateTest.scala",
+          "imports": [
+            "articles.models.ArticleWrapper",
+            "articles.test_helpers.Articles",
+            "commons.repositories.DateTimeProvider",
+            "commons_test.test_helpers.FixedDateTimeProvider",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest.RealWorldWithTestConfig",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "java.time.Instant",
+            "play.api.ApplicationLoader.Context",
+            "play.api.libs.ws.WSResponse",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.ArticleCreateTest",
+            "articles.RealWorldWithTestConfigWithFixedDateTimeProvider"
+          ],
+          "names": [
+            "ArticleCreateTest",
+            "DateTimeProvider",
+            "FixedDateTimeProvider",
+            "Instant",
+            "Instant.now",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "RealWorldWithTestConfig",
+            "RealWorldWithTestConfigWithFixedDateTimeProvider",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles",
+            "context",
+            "createComponents",
+            "dateTime",
+            "dtProvider"
+          ],
+          "extends": {
+            "class articles.ArticleCreateTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            },
+            "class articles.RealWorldWithTestConfigWithFixedDateTimeProvider": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest.RealWorldWithTestConfig"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ArticleDeleteTest.scala",
+          "imports": [
+            "articles.models.ArticleWithTags",
+            "articles.test_helpers.Articles",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "core.tags.test_helpers.TagTestHelper",
+            "play.api.libs.ws.WSResponse",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.ArticleDeleteTest"
+          ],
+          "names": [
+            "ArticleDeleteTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "TagTestHelper",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles",
+            "executionContext",
+            "tagsTestHelper"
+          ],
+          "extends": {
+            "class articles.ArticleDeleteTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ArticleFavoriteTest.scala",
+          "imports": [
+            "articles.models.ArticleWithTags",
+            "articles.models.ArticleWrapper",
+            "articles.test_helpers.Articles",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "play.api.libs.ws.WSResponse",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations",
+            "users.test_helpers.UserTestHelper"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.ArticleFavoriteTest"
+          ],
+          "names": [
+            "ArticleFavoriteTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles"
+          ],
+          "extends": {
+            "class articles.ArticleFavoriteTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ArticleListTest.scala",
+          "imports": [
+            "articles.models._",
+            "articles.test_helpers.Articles",
+            "articles.test_helpers.Tags",
+            "commons.models.Username",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "play.api.libs.ws.WSResponse",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers._"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.ArticleListTest"
+          ],
+          "names": [
+            "ArticleListTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles"
+          ],
+          "extends": {
+            "class articles.ArticleListTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ArticleUpdateTest.scala",
+          "imports": [
+            "articles.models.ArticleUpdate",
+            "articles.models.ArticleWithTags",
+            "articles.models.ArticleWrapper",
+            "articles.test_helpers.Articles",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.ArticleUpdateTest"
+          ],
+          "names": [
+            "ArticleUpdateTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles"
+          ],
+          "extends": {
+            "class articles.ArticleUpdateTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "CommentCreateTest.scala",
+          "imports": [
+            "articles.models._",
+            "articles.test_helpers.Articles",
+            "articles.test_helpers.Comments",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "play.api.libs.ws.WSResponse",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.CommentCreateTest"
+          ],
+          "names": [
+            "CommentCreateTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles"
+          ],
+          "extends": {
+            "class articles.CommentCreateTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "CommentDeleteTest.scala",
+          "imports": [
+            "articles.models.ArticleWithTags",
+            "articles.models.CommentList",
+            "articles.models.CommentWithAuthor",
+            "articles.test_helpers.Articles",
+            "articles.test_helpers.Comments",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.CommentDeleteTest"
+          ],
+          "names": [
+            "CommentDeleteTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles"
+          ],
+          "extends": {
+            "class articles.CommentDeleteTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "CommentListTest.scala",
+          "imports": [
+            "articles.models.ArticleWithTags",
+            "articles.models.CommentList",
+            "articles.models.CommentWithAuthor",
+            "articles.test_helpers.Articles",
+            "articles.test_helpers.Comments",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "play.api.libs.ws.WSResponse",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "articles"
+          ],
+          "classes": [
+            "articles.CommentListTest"
+          ],
+          "names": [
+            "CommentListTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "articles"
+          ],
+          "extends": {
+            "class articles.CommentListTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "d57440ff1c3dc7263c9be2ee3aedfd9cd60b383076b220e27d1f4140a3d6a3d4"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "BaseOneServerPerTest_WithBeforeAndAfterHooks.scala",
+          "imports": [
+            "org.scalatest._",
+            "org.scalatestplus.play.FakeApplicationFactory",
+            "org.scalatestplus.play.ServerProvider",
+            "play.api.Application",
+            "play.api.test._"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "traits": [
+            "commons_test.test_helpers.BaseOneServerPerTest_WithBeforeAndAfterHooks"
+          ],
+          "names": [
+            "Application",
+            "BaseOneServerPerTest_WithBeforeAndAfterHooks",
+            "DefaultTestServerFactory.start",
+            "FakeApplicationFactory",
+            "IllegalStateException",
+            "Outcome",
+            "RunningServer",
+            "ServerProvider",
+            "System.err.println",
+            "TestSuite",
+            "TestSuiteMixin",
+            "Throwable",
+            "Unit",
+            "a",
+            "afterServerStarted",
+            "app",
+            "beforeServerStopped",
+            "commons_test.test_helpers",
+            "fakeApplication",
+            "newAppForTest",
+            "newServerForTest",
+            "privateApp",
+            "privateServer",
+            "rs.stopServer.close",
+            "runningServer",
+            "volatile",
+            "withFixture"
+          ],
+          "extends": {
+            "trait commons_test.test_helpers.BaseOneServerPerTest_WithBeforeAndAfterHooks": {
+              "classes": [
+                "TestSuiteMixin",
+                "org.scalatestplus.play.ServerProvider"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "FixedDateTimeProvider.scala",
+          "imports": [
+            "commons.repositories.DateTimeProvider",
+            "java.time.Instant"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "classes": [
+            "commons_test.test_helpers.FixedDateTimeProvider"
+          ],
+          "names": [
+            "DateTimeProvider",
+            "FixedDateTimeProvider",
+            "Instant",
+            "commons_test.test_helpers",
+            "dateTime",
+            "now"
+          ],
+          "extends": {
+            "class commons_test.test_helpers.FixedDateTimeProvider": {
+              "classes": [
+                "commons.repositories.DateTimeProvider"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "Host.scala",
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "classes": [
+            "commons_test.test_helpers.Host"
+          ],
+          "names": [
+            "Host",
+            "commons_test.test_helpers"
+          ]
+        },
+        {
+          "filename": "OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp.scala",
+          "imports": [
+            "org.scalatest.TestSuite",
+            "org.scalatestplus.play.FakeApplicationFactory",
+            "play.api.Application"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "traits": [
+            "commons_test.test_helpers.OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp"
+          ],
+          "names": [
+            "Application",
+            "BaseOneServerPerTest_WithBeforeAndAfterHooks",
+            "FakeApplicationFactory",
+            "OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp",
+            "TestSuite",
+            "WithApplicationComponents_FixedForCompileTimeTestSetUp",
+            "commons_test.test_helpers",
+            "fakeApplication",
+            "newApplication"
+          ],
+          "extends": {
+            "trait commons_test.test_helpers.OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp": {
+              "classes": [
+                "BaseOneServerPerTest_WithBeforeAndAfterHooks",
+                "WithApplicationComponents_FixedForCompileTimeTestSetUp",
+                "org.scalatestplus.play.FakeApplicationFactory"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ProgrammaticDateTimeProvider.scala",
+          "imports": [
+            "commons.services.InstantProvider",
+            "java.time.Instant"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "classes": [
+            "commons_test.test_helpers.ProgrammaticDateTimeProvider"
+          ],
+          "names": [
+            "Instant",
+            "InstantProvider",
+            "ProgrammaticDateTimeProvider",
+            "commons_test.test_helpers",
+            "currentTime",
+            "now"
+          ],
+          "extends": {
+            "class commons_test.test_helpers.ProgrammaticDateTimeProvider": {
+              "classes": [
+                "commons.services.InstantProvider"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "RealWorldWithServerAndTestConfigBaseTest.scala",
+          "imports": [
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest.RealWorldWithTestConfig",
+            "commons_test.test_helpers.WsScalaTestClientWithHost.TestWsClient",
+            "config.RealWorldComponents",
+            "java.util.concurrent.Executors",
+            "org.scalatest._",
+            "play.api.ApplicationLoader.Context",
+            "play.api.Configuration",
+            "play.api.http.Status",
+            "play.api.test.DefaultAwaitTimeout",
+            "scala.concurrent.ExecutionContext"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "classes": [
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest"
+          ],
+          "objects": [
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest"
+          ],
+          "traits": [
+            "commons_test.test_helpers.RealWorldWithServerBaseTest"
+          ],
+          "names": [
+            "Configuration",
+            "Configuration.from",
+            "DefaultAwaitTimeout",
+            "ExecutionContext",
+            "ExecutionContext.fromExecutorService",
+            "FlatSpec",
+            "Host",
+            "MustMatchers",
+            "OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp",
+            "OptionValues",
+            "RealWorldComponents",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "RealWorldWithServerBaseTest",
+            "RealWorldWithTestConfig",
+            "Status",
+            "TestComponents",
+            "TestWsClient",
+            "WithAwaitUtilities",
+            "WithTestExecutionContext",
+            "WsScalaTestClientWithHost",
+            "commons_test.test_helpers",
+            "configuration",
+            "context",
+            "createComponents",
+            "testConfig.withFallback",
+            "wsClientWithConnectionData"
+          ],
+          "extends": {
+            "class commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest": {
+              "classes": [
+                "RealWorldWithServerBaseTest"
+              ]
+            },
+            "trait commons_test.test_helpers.RealWorldWithServerBaseTest": {
+              "classes": [
+                "FlatSpec",
+                "MustMatchers",
+                "OptionValues",
+                "WsScalaTestClientWithHost",
+                "OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp",
+                "play.api.http.Status",
+                "play.api.test.DefaultAwaitTimeout",
+                "WithAwaitUtilities",
+                "WithTestExecutionContext"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "ResponseTransformer.scala",
+          "imports": [
+            "play.api.libs.json.Reads",
+            "play.api.libs.ws.WSResponse"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "objects": [
+            "commons_test.test_helpers.FromJsonToModelResponseTransformerFactory",
+            "commons_test.test_helpers.IdentityResponseTransformer",
+            "commons_test.test_helpers.ResponseTransformer"
+          ],
+          "traits": [
+            "commons_test.test_helpers.ResponseTransformer"
+          ],
+          "names": [
+            "FromJsonToModelResponseTransformerFactory",
+            "IdentityResponseTransformer",
+            "Reads",
+            "ResponseTransformer",
+            "ResultType",
+            "T",
+            "WSResponse",
+            "WrapperType",
+            "apply",
+            "commons_test.test_helpers",
+            "rawResponse",
+            "unwrap"
+          ],
+          "extends": {
+            "object commons_test.test_helpers.IdentityResponseTransformer": {
+              "classes": [
+                "ResponseTransformer"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "TestUtils.scala",
+          "imports": [
+            "commons.services.ActionRunner",
+            "scala.concurrent.Await",
+            "scala.concurrent.Future",
+            "scala.concurrent.duration.Duration",
+            "scala.concurrent.duration.DurationInt",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "objects": [
+            "commons_test.test_helpers.TestUtils"
+          ],
+          "names": [
+            "Await.result",
+            "Future",
+            "Map",
+            "T",
+            "TestUtils",
+            "actionRunner.runTransactionally",
+            "commons_test.test_helpers",
+            "runAndAwaitResult"
+          ]
+        },
+        {
+          "filename": "WithApplicationComponents_FixedForCompileTimeTestSetUp.scala",
+          "imports": [
+            "play.api.BuiltInComponents",
+            "play.api._"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "traits": [
+            "commons_test.test_helpers.WithApplicationComponents_FixedForCompileTimeTestSetUp"
+          ],
+          "names": [
+            "Application",
+            "ApplicationLoader.Context",
+            "ApplicationLoader.Context.create",
+            "BuiltInComponents",
+            "Environment.simple",
+            "TestComponents",
+            "WithApplicationComponents_FixedForCompileTimeTestSetUp",
+            "commons_test.test_helpers",
+            "components",
+            "components.application",
+            "context",
+            "createComponents",
+            "newApplication"
+          ]
+        },
+        {
+          "filename": "WithArticleTestHelper.scala",
+          "imports": [
+            "articles.models._",
+            "articles.test_helpers.ArticleTestHelper",
+            "articles.test_helpers.CommentTestHelper",
+            "core.tags.test_helpers.TagTestHelper"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "traits": [
+            "commons_test.test_helpers.WithArticleTestHelper"
+          ],
+          "names": [
+            "ArticleTestHelper",
+            "ArticleWithTags",
+            "ArticleWrapper",
+            "CommentList",
+            "CommentTestHelper",
+            "CommentWithAuthor",
+            "CommentWrapper",
+            "FromJsonToModelResponseTransformerFactory",
+            "ResponseTransformer",
+            "Seq",
+            "TagListWrapper",
+            "TagTestHelper",
+            "WithArticleTestHelper",
+            "WithTestExecutionContext",
+            "articleTestHelper",
+            "commentTestHelper",
+            "commons_test.test_helpers",
+            "executionContext",
+            "tagTestHelper"
+          ]
+        },
+        {
+          "filename": "WithAwaitUtilities.scala",
+          "imports": [
+            "commons.services.ActionRunner",
+            "play.api.test.DefaultAwaitTimeout",
+            "scala.concurrent.Await",
+            "scala.concurrent.Future",
+            "slick.dbio.DBIO"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "traits": [
+            "commons_test.test_helpers.WithAwaitUtilities"
+          ],
+          "names": [
+            "A",
+            "Await.result",
+            "DefaultAwaitTimeout",
+            "WithAwaitUtilities",
+            "await",
+            "commons_test.test_helpers",
+            "runAndAwait"
+          ]
+        },
+        {
+          "filename": "WithTestExecutionContext.scala",
+          "imports": [
+            "scala.concurrent.ExecutionContext"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "traits": [
+            "commons_test.test_helpers.WithTestExecutionContext"
+          ],
+          "names": [
+            "ExecutionContext",
+            "WithTestExecutionContext",
+            "commons_test.test_helpers",
+            "executionContext"
+          ]
+        },
+        {
+          "filename": "WithUserTestHelper.scala",
+          "imports": [
+            "users.models.UserDetailsWithToken",
+            "users.models.UserDetailsWithTokenWrapper",
+            "users.test_helpers.ProfileTestHelper",
+            "users.test_helpers.UserTestHelper"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "traits": [
+            "commons_test.test_helpers.WithUserTestHelper"
+          ],
+          "names": [
+            "FromJsonToModelResponseTransformerFactory",
+            "ProfileTestHelper",
+            "ResponseTransformer",
+            "UserDetailsWithToken",
+            "UserDetailsWithTokenWrapper",
+            "UserTestHelper",
+            "WithTestExecutionContext",
+            "WithUserTestHelper",
+            "commons_test.test_helpers",
+            "executionContext",
+            "profileTestHelper",
+            "userTestHelper"
+          ]
+        },
+        {
+          "filename": "WsScalaTestClientWithHost.scala",
+          "imports": [
+            "commons_test.test_helpers.WsScalaTestClientWithHost.TestWsClient",
+            "org.scalatestplus.play.PortNumber",
+            "play.api.libs.ws.WSClient",
+            "play.api.libs.ws.WSRequest"
+          ],
+          "packages": [
+            "commons_test.test_helpers"
+          ],
+          "objects": [
+            "commons_test.test_helpers.WsScalaTestClientWithHost"
+          ],
+          "traits": [
+            "commons_test.test_helpers.WsScalaTestClientWithHost"
+          ],
+          "names": [
+            "TestWsClient",
+            "WSRequest",
+            "WsScalaTestClientWithHost",
+            "commons_test.test_helpers",
+            "testWsClient.url",
+            "url",
+            "wsClient.url",
+            "wsUrl"
+          ]
+        }
+      ],
+      "sha256": "0f0e68d4b43114fdb4f175b33e46dc1b4d068f2d58ea9b9e2e085a49a8907169"
+    },
+    {
+      "label": "//test/core/tags/test_helpers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "TagTestHelper.scala",
+          "imports": [
+            "commons_test.test_helpers.ResponseTransformer",
+            "commons_test.test_helpers.WsScalaTestClientWithHost",
+            "commons_test.test_helpers.WsScalaTestClientWithHost.TestWsClient",
+            "scala.concurrent.ExecutionContext",
+            "scala.concurrent.Future"
+          ],
+          "packages": [
+            "core.tags.test_helpers"
+          ],
+          "classes": [
+            "core.tags.test_helpers.TagTestHelper"
+          ],
+          "names": [
+            "ExecutionContext",
+            "Future",
+            "ReturnType",
+            "TagTestHelper",
+            "WsScalaTestClientWithHost",
+            "core.tags.test_helpers",
+            "executionContext",
+            "findAll"
+          ],
+          "extends": {
+            "class core.tags.test_helpers.TagTestHelper": {
+              "classes": [
+                "commons_test.test_helpers.WsScalaTestClientWithHost"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "27766e40c5909932ccb7f9c138453bec8f88ad21104e8c7dc1dbf1294322f67c"
+    },
+    {
+      "label": "//test/core/tags:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "TagListTest.scala",
+          "imports": [
+            "articles.models.ArticleWithTags",
+            "articles.models.NewTag",
+            "articles.models.TagListWrapper",
+            "articles.test_helpers.Articles",
+            "articles.test_helpers.Tags",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "play.api.libs.ws.WSResponse",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "core.tags"
+          ],
+          "classes": [
+            "core.tags.TagListTest"
+          ],
+          "names": [
+            "ArticleWithTags",
+            "Articles.hotToTrainYourDragon.copy",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "TagListTest",
+            "UserDetailsWithToken",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "article",
+            "articleTestHelper.create",
+            "core.tags",
+            "createTag",
+            "userTestHelper.register"
+          ],
+          "extends": {
+            "class core.tags.TagListTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "a51a884d418cdaa85488e00e2ff8b412f34f4a82f221cce6f8bf89df2eaee029"
+    },
+    {
+      "label": "//test/users/controllers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "AuthenticationTest.scala",
+          "imports": [
+            "authentication.exceptions.MissingOrInvalidCredentialsCode",
+            "com.softwaremill.macwire.wire",
+            "commons_test.test_helpers.ProgrammaticDateTimeProvider",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest.RealWorldWithTestConfig",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "play.api.ApplicationLoader.Context",
+            "play.api.http.HeaderNames",
+            "play.api.libs.json._",
+            "play.api.mvc._",
+            "play.api.routing.Router",
+            "play.api.routing.sird._",
+            "scala.concurrent.ExecutionContext",
+            "users.models.UserDetailsWithToken",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.AuthenticationTest",
+            "users.controllers.AuthenticationTestController",
+            "users.controllers.JwtAuthenticationTestComponents"
+          ],
+          "names": [
+            "AbstractController",
+            "Action",
+            "AuthenticationTest",
+            "AuthenticationTestController",
+            "GET",
+            "JwtAuthenticationTestComponents",
+            "PartialFunction",
+            "ProgrammaticDateTimeProvider",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "RealWorldWithTestConfig",
+            "Router",
+            "Router.from",
+            "String",
+            "WithUserTestHelper",
+            "authenticated",
+            "authenticatedAction",
+            "authenticationTestController.authenticated",
+            "authenticationTestController.public",
+            "components",
+            "context",
+            "createComponents",
+            "p",
+            "programmaticDateTimeProvider",
+            "public",
+            "users.controllers",
+            "wire"
+          ],
+          "extends": {
+            "class users.controllers.AuthenticationTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            },
+            "class users.controllers.AuthenticationTestController": {
+              "classes": [
+                "AbstractController"
+              ]
+            },
+            "class users.controllers.JwtAuthenticationTestComponents": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest.RealWorldWithTestConfig"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "LoginTest.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithArticleTestHelper",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "users.models.UserDetailsWithToken",
+            "users.models.UserDetailsWithTokenWrapper",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.LoginTest"
+          ],
+          "names": [
+            "LoginTest",
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "WithArticleTestHelper",
+            "WithUserTestHelper",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.LoginTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithArticleTestHelper",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "UserRegistrationTest.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons.models.ValidationResultWrapper",
+            "commons.validations.constraints.EmailAlreadyTakenViolation",
+            "commons.validations.constraints.MinLengthViolation",
+            "commons.validations.constraints.UsernameAlreadyTakenViolation",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "play.api.libs.ws.WSResponse",
+            "users.test_helpers.UserRegistrations",
+            "users.test_helpers.UserTestHelper"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.UserRegistrationTest"
+          ],
+          "names": [
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "UserRegistrationTest",
+            "UserTestHelper",
+            "executionContext",
+            "userTestHelper",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.UserRegistrationTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "UserUpdateTest.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons.models.Email",
+            "commons.models.Username",
+            "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+            "commons_test.test_helpers.WithUserTestHelper",
+            "users.models.UserDetailsWithToken",
+            "users.models.UserDetailsWithTokenWrapper",
+            "users.models.UserUpdate",
+            "users.test_helpers.UserRegistrations"
+          ],
+          "packages": [
+            "users.controllers"
+          ],
+          "classes": [
+            "users.controllers.UserUpdateTest"
+          ],
+          "names": [
+            "RealWorldWithServerAndTestConfigBaseTest",
+            "UserUpdateTest",
+            "WithUserTestHelper",
+            "users.controllers"
+          ],
+          "extends": {
+            "class users.controllers.UserUpdateTest": {
+              "classes": [
+                "commons_test.test_helpers.RealWorldWithServerAndTestConfigBaseTest",
+                "commons_test.test_helpers.WithUserTestHelper"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "8ee822a6ddc3321093b1593c5b00d2175e4bdad47ddda7d4135c5fc9ad35b489"
+    },
+    {
+      "label": "//test/users/test_helpers:scala",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ProfileTestHelper.scala",
+          "imports": [
+            "commons.models.Username",
+            "commons_test.test_helpers.ResponseTransformer",
+            "commons_test.test_helpers.WsScalaTestClientWithHost",
+            "commons_test.test_helpers.WsScalaTestClientWithHost.TestWsClient",
+            "play.api.http.HeaderNames",
+            "play.api.libs.ws.EmptyBody",
+            "scala.concurrent.ExecutionContext",
+            "scala.concurrent.Future"
+          ],
+          "packages": [
+            "users.test_helpers"
+          ],
+          "classes": [
+            "users.test_helpers.ProfileTestHelper"
+          ],
+          "names": [
+            "Future",
+            "ProfileTestHelper",
+            "ReturnType",
+            "WsScalaTestClientWithHost",
+            "follow",
+            "users.test_helpers"
+          ],
+          "extends": {
+            "class users.test_helpers.ProfileTestHelper": {
+              "classes": [
+                "commons_test.test_helpers.WsScalaTestClientWithHost"
+              ]
+            }
+          }
+        },
+        {
+          "filename": "UserRegistrations.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons.models.Email",
+            "commons.models.Username",
+            "users.models.UserRegistration"
+          ],
+          "packages": [
+            "users.test_helpers"
+          ],
+          "objects": [
+            "users.test_helpers.UserRegistrations"
+          ],
+          "names": [
+            "UserRegistration",
+            "UserRegistrations",
+            "users.test_helpers"
+          ]
+        },
+        {
+          "filename": "UserTestHelper.scala",
+          "imports": [
+            "authentication.models.PlainTextPassword",
+            "commons.models.Email",
+            "commons_test.test_helpers.ResponseTransformer",
+            "commons_test.test_helpers.WsScalaTestClientWithHost",
+            "commons_test.test_helpers.WsScalaTestClientWithHost.TestWsClient",
+            "play.api.http.HeaderNames",
+            "play.api.libs.json.JsObject",
+            "play.api.libs.json.JsString",
+            "play.api.libs.json.JsValue",
+            "play.api.libs.json.Json",
+            "play.api.libs.ws.WSResponse",
+            "scala.concurrent.ExecutionContext",
+            "scala.concurrent.Future",
+            "users.models._"
+          ],
+          "packages": [
+            "users.test_helpers"
+          ],
+          "classes": [
+            "users.test_helpers.UserTestHelper"
+          ],
+          "names": [
+            "ExecutionContext",
+            "Future",
+            "JsObject",
+            "JsValue",
+            "Json.toJson",
+            "ReturnType",
+            "UserTestHelper",
+            "WsScalaTestClientWithHost",
+            "buildEmailAndPasswordRequestBody",
+            "email.value",
+            "executionContext",
+            "login",
+            "password.value",
+            "register",
+            "require",
+            "update",
+            "users.test_helpers"
+          ],
+          "extends": {
+            "class users.test_helpers.UserTestHelper": {
+              "classes": [
+                "commons_test.test_helpers.WsScalaTestClientWithHost"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "e742b1ee23139baae9bd826abfb7bbe47de0b5d7f8e9415f6ff9e1385d0242e5"
+    }
+  ],
+  "key": "1"
+}

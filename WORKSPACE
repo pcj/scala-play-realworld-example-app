@@ -1,58 +1,149 @@
-workspace(name = "scala_play_realworld_example_app")
-
-# gazelle:repository_macro go_repositories.bzl%go_repositories
-
-# ------------------------------------------------
-
-local_repository(
-    name = "build_stack_scala_gazelle",
-    path = "/Users/pcj/go/src/github.com/stackb/scala-gazelle",
-)
-
-# ------------------------------------------------
-
-load("@build_stack_scala_gazelle//quickstart:repositories.bzl", "repositories")
+load("//bazel_tools:repositories.bzl", "repositories")
 
 repositories()
 
-# ------------------------------------------------
+# ---------------------------------------------------------------
+# zig dependencies
+# ---------------------------------------------------------------
 
-load("@build_stack_scala_gazelle//quickstart:setup.bzl", "setup")
+load("@hermetic_cc_toolchain//toolchain:defs.bzl", zig_toolchains = "toolchains")
 
-setup()
+zig_toolchains()
 
-# ------------------------------------------------
+# ---------------------------------------------------------------
+# protobuf
+# ---------------------------------------------------------------
 
-load("@build_stack_scala_gazelle//quickstart:install.bzl", "install")
+load("@com_google_protobuf//:protobuf_deps.bzl", "protobuf_deps")
 
-install()
+protobuf_deps()
 
-# ------------------------------------------------
+# ---------------------------------------------------------------
+# scala
+# ---------------------------------------------------------------
+
+load("@io_bazel_rules_scala//scala:toolchains.bzl", "scala_register_toolchains")
+
+scala_register_toolchains()
+
+load("@io_bazel_rules_scala//:scala_config.bzl", "scala_config")
+
+scala_config(
+    enable_compiler_dependency_tracking = True,
+    scala_version = "2.13.12",
+)
+
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_repositories")
+
+scala_repositories(fetch_sources = True)
+
+load("@io_bazel_rules_scala//testing:scalatest.bzl", "scalatest_repositories")
+
+scalatest_repositories()
+
+# ---------------------------------------------------------------
+# golang
+# ---------------------------------------------------------------
+
+# gazelle:repository_macro bazel_tools/go_repositories.bzl%go_repositories
+
+load("@io_bazel_rules_go//go:deps.bzl", "go_register_toolchains", "go_rules_dependencies")
+
+go_rules_dependencies()
+
+go_register_toolchains(go_version = "1.20.12")
+
+load("//bazel_tools:go_repositories.bzl", "go_repositories")
+
+go_repositories()
+
+# ---------------------------------------------------------------
+# gazelle
+# ---------------------------------------------------------------
+
+load("@bazel_gazelle//:deps.bzl", "gazelle_dependencies")
+
+gazelle_dependencies()
+
+# ---------------------------------------------------------------
+# stackb/rules_proto
+# ---------------------------------------------------------------
+
+register_toolchains("@build_stack_rules_proto//toolchain:standard")
+
+load("@build_stack_rules_proto//:go_deps.bzl", "gazelle_protobuf_extension_go_deps")
+
+gazelle_protobuf_extension_go_deps()
+
+load("@build_stack_rules_proto//deps:go_core_deps.bzl", "go_core_deps")
+
+go_core_deps()
+
+# ---------------------------------------------------------------
+# build_stack_scala_gazelle
+# ---------------------------------------------------------------
+
+load("@build_stack_scala_gazelle//:workspace_deps.bzl", "language_scala_deps")
+
+language_scala_deps()
+
+load("@build_stack_scala_gazelle//:go_repos.bzl", "gazelle_extension_deps", build_stack_scala_gazelle_gazelle_go_repositories = "go_repositories")
+
+build_stack_scala_gazelle_gazelle_go_repositories()
+
+gazelle_extension_deps()
+
+# ---------------------------------------------------------------
+# maven
+# ---------------------------------------------------------------
 
 load("@rules_jvm_external//:defs.bzl", "maven_install")
+
+# We need to define a set of dependencies for maven_google_java_format
+# otherwise it fails becuase of some weird wrong guava dependencies.
+maven_install(
+    name = "maven_google_java_format",
+    artifacts = [
+        "com.google.googlejavaformat:google-java-format:1.9",
+    ],
+    fetch_sources = True,
+    repositories = [
+        "https://omnistac.jfrog.io/artifactory/libs-release/",
+    ],
+    use_credentials_from_home_netrc_file = True,
+)
 
 maven_install(
     name = "maven",
     artifacts = [
-        "com.lihaoyi:mill-contrib-bloop_2.13:0.11.7",
-        "org.jsoup:jsoup:1.17.2",
-        "com.eed3si9n.jarjarabrams:jarjar-abrams-core_2.13:1.9.0",
-        "io.github.alexarchambault:data-class_2.13:0.2.6",
+        "com.github.slugify:slugify:2.4",
+        "com.h2database:h2:1.4.200",
+        "com.softwaremill.macwire:macros_2.13:2.3.3",
+        "com.typesafe.play:play-json_2.13:2.8.1",
+        "com.typesafe.play:play-slick_2.13:5.0.0",
+        "com.typesafe.play:play-slick-evolutions_2.13:5.0.0",
+        "commons-validator:commons-validator:1.6",
+        "org.apache.commons:commons-lang3:3.9",
+        "org.julienrf:play-json-derived-codecs_2.13:7.0.0",
+        "org.mindrot:jbcrypt:0.4",
+        "org.scalatestplus.play:scalatestplus-play_2.13:5.0.0",
     ],
     fetch_javadoc = False,
     fetch_sources = False,
     generate_compat_repositories = True,
-    maven_install_json = "@//:maven_install.json",
+    maven_install_json = "//:maven_install.json",
     repositories = [
         "https://repo.maven.apache.org/maven2/",
     ],
-    use_credentials_from_home_netrc_file = True,
+    use_credentials_from_home_netrc_file = False,
     version_conflict_policy = "pinned",
 )
 
 load("@maven//:compat.bzl", "compat_repositories")
-load("@maven//:defs.bzl", "pinned_maven_install")
 
 compat_repositories()
+
+# This is generate the maven_install.json lock file update target
+load("@maven//:defs.bzl", "pinned_maven_install")
 
 pinned_maven_install()

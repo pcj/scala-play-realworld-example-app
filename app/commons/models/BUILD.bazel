@@ -1,0 +1,24 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "BaseId.scala",
+        "Email.scala",
+        "IdMetaModel.scala",
+        "Ordering.scala",
+        "Page.scala",
+        "Property.scala",
+        "Username.scala",
+        "ValidationResultWrapper.scala",
+        "WithId.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@maven//:com_fasterxml_jackson_core_jackson_core",  # keep
+        "@maven//:com_fasterxml_jackson_core_jackson_databind",  # keep
+        "@maven//:com_typesafe_play_play_functional_2_13",  # keep
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:com_typesafe_slick_slick_2_13",
+    ],
+)
