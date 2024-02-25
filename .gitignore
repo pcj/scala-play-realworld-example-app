@@ -28,3 +28,7 @@ dist
 /out
 /RUNNING_PID
 /.vagrant
+
+# bazel
+/bazel-*
+/.vscode
