@@ -1,0 +1,22 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["ArticleComponents.scala"],
+    visibility = ["//visibility:public"],
+    exports = [
+        "//app/commons:scala",
+        "//app/commons/config:scala",
+        "//app/users:scala",
+    ],
+    deps = [
+        "//app/articles/controllers:scala",
+        "//app/commons:scala",
+        "//app/commons/config:scala",
+        "//app/commons/controllers:scala",
+        "//app/users:scala",
+        "//app/users/controllers:scala",
+        "@maven//:com_softwaremill_macwire_macros_2_13",
+        "@maven//:com_typesafe_play_play_2_13",
+    ],
+)

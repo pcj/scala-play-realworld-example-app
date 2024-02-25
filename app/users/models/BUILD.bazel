@@ -1,0 +1,29 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "FollowAssociation.scala",
+        "Profile.scala",
+        "ProfileWrapper.scala",
+        "UpdateUserWrapper.scala",
+        "User.scala",
+        "UserDetails.scala",
+        "UserDetailsWithToken.scala",
+        "UserDetailsWrapper.scala",
+        "UserRegistration.scala",
+        "UserRegistrationWrapper.scala",
+        "UserUpdate.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//app/commons/models:scala"],
+    deps = [
+        # "//app/authentication/models:scala",
+        "//app/commons/models:scala",
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:com_typesafe_slick_slick_2_13",
+        "@maven//:com_typesafe_play_play_functional_2_13",  # keep
+        "@maven//:com_fasterxml_jackson_core_jackson_core",  # keep
+        "@maven//:com_fasterxml_jackson_core_jackson_databind",  # keep
+    ],
+)

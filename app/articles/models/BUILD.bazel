@@ -1,0 +1,37 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Article.scala",
+        "ArticlePage.scala",
+        "ArticleTagAssociation.scala",
+        "ArticleUpdate.scala",
+        "ArticleUpdateWrapper.scala",
+        "ArticleWithTags.scala",
+        "ArticleWrapper.scala",
+        "ArticlesPageRequest.scala",
+        "Comment.scala",
+        "CommentList.scala",
+        "CommentWithAuthor.scala",
+        "CommentWrapper.scala",
+        "FavoriteAssociation.scala",
+        "NewArticle.scala",
+        "NewArticleWrapper.scala",
+        "NewComment.scala",
+        "NewCommentWrapper.scala",
+        "NewTag.scala",
+        "Tag.scala",
+        "TagListWrapper.scala",
+        "UserFeedPageRequest.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//app/commons/models:scala"],
+    deps = [
+        "//app/commons/models:scala",
+        "//app/commons/repositories:scala",
+        "//app/users/models:scala",
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:com_typesafe_slick_slick_2_13",
+    ],
+)

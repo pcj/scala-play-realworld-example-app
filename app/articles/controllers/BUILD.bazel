@@ -1,0 +1,24 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ArticleController.scala",
+        "CommentController.scala",
+        "TagController.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//app/commons/controllers:scala"],
+    deps = [
+        "//app/articles/exceptions:scala",
+        "//app/articles/services:scala",
+        "//app/commons/controllers:scala",
+        "//app/commons/exceptions:scala",
+        "//app/commons/models:scala",
+        "//app/commons/services:scala",
+        "//app/users/controllers:scala",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:org_apache_commons_commons_lang3",
+    ],
+)

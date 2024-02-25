@@ -1,0 +1,19 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "FollowAssociationRepo.scala",
+        "ProfileRepo.scala",
+        "UserRepo.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//app/authentication/models:scala",
+        "//app/commons/exceptions:scala",
+        "//app/commons/models:scala",
+        "//app/commons/utils:scala",
+        "//app/users/models:scala",
+        "@maven//:com_typesafe_slick_slick_2_13",
+    ],
+)

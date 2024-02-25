@@ -1,0 +1,15 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ActionRunner.scala",
+        "InstantProvider.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//app/commons/repositories:scala"],
+    deps = [
+        "//app/commons/repositories:scala",
+        "@maven//:com_typesafe_slick_slick_2_13",  # keep
+    ],
+)

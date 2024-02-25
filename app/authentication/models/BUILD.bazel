@@ -1,0 +1,29 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "CredentialsWrapper.scala",
+        "EmailAndPasswordCredentials.scala",
+        "IdProfile.scala",
+        "JwtToken.scala",
+        "NewSecurityUser.scala",
+        "NotAuthenticatedUserRequest.scala",
+        "SecurityUser.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = [
+        "//app/authentication/api:scala",
+        "//app/commons/models:scala",
+        "//app/users/controllers:scala",
+    ],
+    deps = [
+        "//app/authentication/api:scala",
+        "//app/commons/models:scala",
+        "//app/users/authentication:scala",
+        "//app/users/controllers:scala",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:com_typesafe_slick_slick_2_13",
+    ],
+)

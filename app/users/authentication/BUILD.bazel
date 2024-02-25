@@ -1,0 +1,12 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["AuthenticatedUser.scala"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//app/authentication/models:scala",
+        "//app/commons/models:scala",
+        "//app/users/models:scala",
+    ],
+)

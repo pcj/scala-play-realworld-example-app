@@ -1,0 +1,37 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "AuthenticatedActionBuilder.scala",
+        "AuthenticatedUserRequest.scala",
+        "BaseActionBuilder.scala",
+        "HttpExceptionResponse.scala",
+        "JwtAuthenticatedActionBuilder.scala",
+        "JwtOptionallyAuthenticatedActionBuilder.scala",
+        "LoginController.scala",
+        "OptionallyAuthenticatedActionBuilder.scala",
+        "OptionallyAuthenticatedUserRequest.scala",
+        "ProfileController.scala",
+        "UserController.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//app/commons/controllers:scala"],
+    deps = [
+        "//app/authentication/api:scala",
+        "//app/authentication/exceptions:scala",
+        "//app/authentication/jwt/services:scala",
+        "//app/authentication/models:scala",
+        "//app/commons/controllers:scala",
+        "//app/commons/exceptions:scala",
+        "//app/commons/models:scala",
+        "//app/commons/services:scala",
+        "//app/users/authentication:scala",
+        "//app/users/models:scala",
+        "//app/users/repositories:scala",
+        "//app/users/services:scala",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:com_typesafe_slick_slick_2_13",
+    ],
+)

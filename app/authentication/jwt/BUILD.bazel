@@ -1,0 +1,21 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["JwtAuthComponents.scala"],
+    visibility = ["//visibility:public"],
+    exports = [
+        "//app/commons:scala",
+        "//app/commons/config:scala",
+    ],
+    deps = [
+        "//app/authentication/api:scala",
+        "//app/authentication/jwt/services:scala",
+        "//app/authentication/models:scala",
+        "//app/commons:scala",
+        "//app/commons/config:scala",
+        "@maven//:com_softwaremill_macwire_macros_2_13",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_exceptions",
+    ],
+)

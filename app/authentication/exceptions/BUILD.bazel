@@ -1,0 +1,16 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "AuthenticationExceptionCode.scala",
+        "ExceptionWithCode.scala",
+        "InvalidPasswordException.scala",
+        "MissingSecurityUserException.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:org_julienrf_play_json_derived_codecs_2_13",
+    ],
+)

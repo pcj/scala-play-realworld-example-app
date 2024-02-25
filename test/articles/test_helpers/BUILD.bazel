@@ -1,0 +1,21 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ArticleTestHelper.scala",
+        "Articles.scala",
+        "CommentTestHelper.scala",
+        "Comments.scala",
+        "Tags.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//test/commons_test/test_helpers:scala"],
+    deps = [
+        "//app/articles/models:scala",
+        "//test/commons_test/test_helpers:scala",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_json_2_13",
+        "@maven//:com_typesafe_play_play_ws_standalone_json_2_13",
+    ],
+)

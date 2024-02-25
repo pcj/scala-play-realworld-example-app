@@ -1,0 +1,20 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "JwtAuthenticator.scala",
+        "JwtTokenGenerator.scala",
+        "SecretProvider.scala",
+    ],
+    visibility = ["//visibility:public"],
+    exports = ["//app/authentication/api:scala"],
+    deps = [
+        "//app/authentication/api:scala",
+        "//app/authentication/models:scala",
+        "//app/commons/repositories:scala",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_exceptions",
+        "@maven//:io_jsonwebtoken_jjwt",
+    ],
+)

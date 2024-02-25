@@ -1,0 +1,28 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["RealWorldApplicationLoader.scala"],
+    visibility = ["//visibility:public"],
+    exports = [
+        "//app/articles:scala",
+        "//app/authentication:scala",
+        "//app/users:scala",
+    ],
+    deps = [
+        "//app/articles:scala",
+        "//app/authentication:scala",
+        "//app/authentication/jwt:scala",
+        "//app/commons:scala",
+        "//app/commons/config:scala",
+        "//app/users:scala",
+        "@maven//:com_typesafe_play_build_link",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_ahc_ws_standalone_2_13",
+        "@maven//:com_typesafe_play_play_exceptions",
+        "@maven//:com_typesafe_play_play_jdbc_evolutions_2_13",
+        "@maven//:com_typesafe_play_play_slick_2_13",
+        "@maven//:com_typesafe_play_play_slick_evolutions_2_13",
+        "@maven//:com_typesafe_slick_slick_2_13",
+    ],
+)

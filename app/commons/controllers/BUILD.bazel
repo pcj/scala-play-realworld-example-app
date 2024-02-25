@@ -1,0 +1,14 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = ["RealWorldAbstractController.scala"],
+    visibility = ["//visibility:public"],
+    exports = ["@maven//:com_typesafe_play_play_2_13"],
+    deps = [
+        "//app/commons/exceptions:scala",
+        "//app/commons/models:scala",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_json_2_13",
+    ],
+)

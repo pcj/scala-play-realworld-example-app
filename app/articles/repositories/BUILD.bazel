@@ -1,0 +1,25 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "ArticleRepo.scala",
+        "ArticleTagAssociationRepo.scala",
+        "ArticleWithTagsRepo.scala",
+        "CommentRepo.scala",
+        "CommentWithAuthorRepo.scala",
+        "FavoriteAssociationRepo.scala",
+        "TagRepo.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//app/articles/models:scala",
+        "//app/commons/exceptions:scala",
+        "//app/commons/models:scala",
+        "//app/commons/utils:scala",
+        "//app/users/models:scala",
+        "//app/users/repositories:scala",
+        "@maven//:com_typesafe_slick_slick_2_13",
+        "@maven//:org_apache_commons_commons_lang3",
+    ],
+)

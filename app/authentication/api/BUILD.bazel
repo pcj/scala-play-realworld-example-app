@@ -1,0 +1,20 @@
+load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "scala",
+    srcs = [
+        "Authenticator.scala",
+        "Profile.scala",
+        "SecurityUserCreator.scala",
+        "SecurityUserProvider.scala",
+        "SecurityUserUpdater.scala",
+        "TokenGenerator.scala",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//app/authentication/models:scala",
+        "//app/commons/models:scala",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_slick_slick_2_13",
+    ],
+)
