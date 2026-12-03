@@ -2,7 +2,7 @@
   "packageCount": 54,
   "rules": [
     {
-      "label": "//app/articles/controllers:scala",
+      "label": "//app/articles/controllers:articlecontroller",
       "kind": "scala_library",
       "files": [
         {
@@ -77,7 +77,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "a63788c7de12aaaac52e293ebe1af19147f73e19b6921dd1c889dc4f980d68f8"
+    },
+    {
+      "label": "//app/articles/controllers:commentcontroller",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentController.scala",
           "imports": [
@@ -120,7 +127,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "2d03338f2387f5797c37871acf827f528bbbac0554ab366c206ac305c55c5e8a"
+    },
+    {
+      "label": "//app/articles/controllers:tagcontroller",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "TagController.scala",
           "imports": [
@@ -157,10 +171,10 @@
           }
         }
       ],
-      "sha256": "d237963cf6dab5d79406dbc94e2f1e878770a78a264ced5c15f4eac7f3ee83a7"
+      "sha256": "56db53d61abd3ede6813209a23afce384e27131e525238a1008dcd0a23d5dcd6"
     },
     {
-      "label": "//app/articles/exceptions:scala",
+      "label": "//app/articles/exceptions:authormismatchexception",
       "kind": "scala_library",
       "files": [
         {
@@ -192,7 +206,7 @@
       "sha256": "0c9bf72047f5467979bc8b3b4b795da135c91bcd070b3550e201b19e30ef5ca9"
     },
     {
-      "label": "//app/articles/models:scala",
+      "label": "//app/articles/models:article",
       "kind": "scala_library",
       "files": [
         {
@@ -263,7 +277,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "76e31258ba6abbe1c483734e9eacd79ab33ac75e37c259cb0e2d234002f68f95"
+    },
+    {
+      "label": "//app/articles/models:articlepage",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticlePage.scala",
           "imports": [
@@ -285,7 +306,72 @@
             "Json.format",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "d969adfe55de77dec8873363503e6bccf55dc365d22c8e106964834a7bdfb821"
+    },
+    {
+      "label": "//app/articles/models:articlespagerequest",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "ArticlesPageRequest.scala",
+          "imports": [
+            "commons.models.Username"
+          ],
+          "packages": [
+            "articles.models"
+          ],
+          "classes": [
+            "articles.models.ArticlesAll",
+            "articles.models.ArticlesByAuthor",
+            "articles.models.ArticlesByFavorited",
+            "articles.models.ArticlesByTag"
+          ],
+          "traits": [
+            "articles.models.ArticlesPageRequest"
+          ],
+          "names": [
+            "ArticlesAll",
+            "ArticlesByAuthor",
+            "ArticlesByFavorited",
+            "ArticlesByTag",
+            "ArticlesPageRequest",
+            "Long",
+            "articles.models",
+            "limit",
+            "offset"
+          ],
+          "extends": {
+            "class articles.models.ArticlesAll": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            },
+            "class articles.models.ArticlesByAuthor": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            },
+            "class articles.models.ArticlesByFavorited": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            },
+            "class articles.models.ArticlesByTag": {
+              "classes": [
+                "ArticlesPageRequest"
+              ]
+            }
+          }
+        }
+      ],
+      "sha256": "f0e8ffebe771cf4c6cb87d652cd33a233ae027b5ed57ba03804527338e521ea6"
+    },
+    {
+      "label": "//app/articles/models:articletagassociation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleTagAssociation.scala",
           "imports": [
@@ -352,7 +438,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "0f0bb2b3cb1ea66cfa1c33e3e246edb892b79a9b2092bd2091b92bbdeb85b185"
+    },
+    {
+      "label": "//app/articles/models:articleupdate",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleUpdate.scala",
           "imports": [
@@ -374,7 +467,14 @@
             "Json.format",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "bddb8dddd6341a7e74ad4e63f244ed635da925f2804f25b83d9a8582d0a05706"
+    },
+    {
+      "label": "//app/articles/models:articleupdatewrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleUpdateWrapper.scala",
           "imports": [
@@ -396,7 +496,14 @@
             "Json.format",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "52cdf52261aa012e5947ba96e7c8e98c36c33ee00085bd6d0fbe238b2a439880"
+    },
+    {
+      "label": "//app/articles/models:articlewithtags",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleWithTags.scala",
           "imports": [
@@ -423,7 +530,14 @@
             "fromTagValues",
             "tagValues.sorted"
           ]
-        },
+        }
+      ],
+      "sha256": "5a3ad98bbadba12e439a7e8bd079e9fbbd8219ca6040ba05d573f533a6c32dab"
+    },
+    {
+      "label": "//app/articles/models:articlewrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleWrapper.scala",
           "imports": [
@@ -445,58 +559,14 @@
             "Json.format",
             "articles.models"
           ]
-        },
-        {
-          "filename": "ArticlesPageRequest.scala",
-          "imports": [
-            "commons.models.Username"
-          ],
-          "packages": [
-            "articles.models"
-          ],
-          "classes": [
-            "articles.models.ArticlesAll",
-            "articles.models.ArticlesByAuthor",
-            "articles.models.ArticlesByFavorited",
-            "articles.models.ArticlesByTag"
-          ],
-          "traits": [
-            "articles.models.ArticlesPageRequest"
-          ],
-          "names": [
-            "ArticlesAll",
-            "ArticlesByAuthor",
-            "ArticlesByFavorited",
-            "ArticlesByTag",
-            "ArticlesPageRequest",
-            "Long",
-            "articles.models",
-            "limit",
-            "offset"
-          ],
-          "extends": {
-            "class articles.models.ArticlesAll": {
-              "classes": [
-                "ArticlesPageRequest"
-              ]
-            },
-            "class articles.models.ArticlesByAuthor": {
-              "classes": [
-                "ArticlesPageRequest"
-              ]
-            },
-            "class articles.models.ArticlesByFavorited": {
-              "classes": [
-                "ArticlesPageRequest"
-              ]
-            },
-            "class articles.models.ArticlesByTag": {
-              "classes": [
-                "ArticlesPageRequest"
-              ]
-            }
-          }
-        },
+        }
+      ],
+      "sha256": "637c655b6e679c5ffc0e9534536df910e25db58b4946f1148330dc61d4f7065b"
+    },
+    {
+      "label": "//app/articles/models:comment",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Comment.scala",
           "imports": [
@@ -563,7 +633,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "2f361830a5beb78ca2547f45a44f24d47b017406d8be49af579a5174861a8f61"
+    },
+    {
+      "label": "//app/articles/models:commentlist",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentList.scala",
           "imports": [
@@ -585,7 +662,14 @@
             "Json.format",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "c4a664866b61eb29ff4c1a6518c874fc6af9e2710b5680a70d12435da5472649"
+    },
+    {
+      "label": "//app/articles/models:commentwithauthor",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentWithAuthor.scala",
           "imports": [
@@ -609,7 +693,14 @@
             "apply",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "cd976096b2b93e09a255c23358477b4cba063aecff40b5ddec786b03f0fa4e7f"
+    },
+    {
+      "label": "//app/articles/models:commentwrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentWrapper.scala",
           "imports": [
@@ -631,7 +722,14 @@
             "Json.format",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "8cb6a772453ab78acf679659947e6185529294fc0742f105a8d961f2c0f2c403"
+    },
+    {
+      "label": "//app/articles/models:favoriteassociation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "FavoriteAssociation.scala",
           "imports": [
@@ -690,7 +788,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "98dba9e2e3d54e56d1f35c99865553b823372e1979dbef4147ff73a511ce9926"
+    },
+    {
+      "label": "//app/articles/models:newarticle",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NewArticle.scala",
           "imports": [
@@ -717,7 +822,14 @@
             "dateTimeProvider.now",
             "toArticle"
           ]
-        },
+        }
+      ],
+      "sha256": "23347b2e7ffd5f2787ea39a99db90a719234668a89b2d5a528592cf8aa2d4f5c"
+    },
+    {
+      "label": "//app/articles/models:newarticlewrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NewArticleWrapper.scala",
           "imports": [
@@ -739,7 +851,14 @@
             "NewArticleWrapper",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "5fdc115f17415e07b4911d33b884d389904967925fbc2881b3b7704ef2df07b3"
+    },
+    {
+      "label": "//app/articles/models:newcomment",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NewComment.scala",
           "imports": [
@@ -760,7 +879,14 @@
             "NewComment",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "c3e1c480ad6aee66148839b12f23f359c0d6d67a8b5b84578f7036ce8f9473da"
+    },
+    {
+      "label": "//app/articles/models:newcommentwrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NewCommentWrapper.scala",
           "imports": [
@@ -781,7 +907,14 @@
             "NewCommentWrapper",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "ac8e112209fe86d1640de206bdbdb815218459bc175b4426e0559ca4c9465664"
+    },
+    {
+      "label": "//app/articles/models:newtag",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NewTag.scala",
           "packages": [
@@ -796,7 +929,14 @@
             "articles.models",
             "toTag"
           ]
-        },
+        }
+      ],
+      "sha256": "3e6c9f970d8a58d2a1465b9ad9c5faff0ed505160ef15aa9b87d12a1704bd7e1"
+    },
+    {
+      "label": "//app/articles/models:tag",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Tag.scala",
           "imports": [
@@ -856,7 +996,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "63f7dd6e85574dfcb3cb15104327a57f563d82bd21746e095ae8661f2cf620b3"
+    },
+    {
+      "label": "//app/articles/models:taglistwrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "TagListWrapper.scala",
           "imports": [
@@ -878,7 +1025,14 @@
             "TagListWrapper",
             "articles.models"
           ]
-        },
+        }
+      ],
+      "sha256": "23578e1d23139d63fdd4b87d0d8511f20828c190be99356d0ad45e90a2e0d0d0"
+    },
+    {
+      "label": "//app/articles/models:userfeedpagerequest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserFeedPageRequest.scala",
           "imports": [
@@ -896,10 +1050,10 @@
           ]
         }
       ],
-      "sha256": "efcc1f9923b5df60135334a04565d2113dbffe702ad865c64a6dcc33106b2390"
+      "sha256": "1fd8047bbc833af581a134c8787f678fce7a21212566c8d2db2aa4b92fa12eba"
     },
     {
-      "label": "//app/articles/repositories:scala",
+      "label": "//app/articles/repositories:articlerepo",
       "kind": "scala_library",
       "files": [
         {
@@ -991,7 +1145,14 @@
             "updateAndGet",
             "updatedAt"
           ]
-        },
+        }
+      ],
+      "sha256": "70450d649c4f74d3e03b8ffda4277c485b855b7aea7d85f333376c4ec9a7cff8"
+    },
+    {
+      "label": "//app/articles/repositories:articletagassociationrepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleTagAssociationRepo.scala",
           "imports": [
@@ -1046,7 +1207,14 @@
             "tag",
             "tagId"
           ]
-        },
+        }
+      ],
+      "sha256": "1d209eebf49d362620f58d9bfd439562b325ee8ac0a1bf26c44322c3d0f1177d"
+    },
+    {
+      "label": "//app/articles/repositories:articlewithtagsrepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleWithTagsRepo.scala",
           "imports": [
@@ -1095,7 +1263,14 @@
             "profileRepo.getProfileByUserId",
             "require"
           ]
-        },
+        }
+      ],
+      "sha256": "23c48b9ae5f0b1c7dc76844fbdd3cf98c9e12dc3b309a463d5ef47c447abcc02"
+    },
+    {
+      "label": "//app/articles/repositories:commentrepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentRepo.scala",
           "imports": [
@@ -1152,7 +1327,14 @@
             "tag",
             "updatedAt"
           ]
-        },
+        }
+      ],
+      "sha256": "cea1f25dddb1429acc178165c8eb168323f658b5363968c1eb644d396497f1cf"
+    },
+    {
+      "label": "//app/articles/repositories:commentwithauthorrepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentWithAuthorRepo.scala",
           "imports": [
@@ -1184,7 +1366,14 @@
             "profileByUserId",
             "require"
           ]
-        },
+        }
+      ],
+      "sha256": "2f55bc2a1ab272cff27348a778397652635d0be7a8fa6f4b76685da1bc6ee1e7"
+    },
+    {
+      "label": "//app/articles/repositories:favoriteassociationrepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "FavoriteAssociationRepo.scala",
           "imports": [
@@ -1236,7 +1425,14 @@
             "tag",
             "userId"
           ]
-        },
+        }
+      ],
+      "sha256": "03969bafc5a45da829cf3a78360a2acbf60f4667119541b3a8d6321a8bf6fb43"
+    },
+    {
+      "label": "//app/articles/repositories:tagrepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "TagRepo.scala",
           "imports": [
@@ -1285,10 +1481,10 @@
           ]
         }
       ],
-      "sha256": "7b32214ce7838ecf9c4d217f61727384b93d0fba5c3107654b7aeedb337b7975"
+      "sha256": "103c17eb96870a85cc4149405d0bd11e4825f1e1cbd4e22c4152b20e3d32175f"
     },
     {
-      "label": "//app/articles/services:scala",
+      "label": "//app/articles/services:articlecreateupdateservice",
       "kind": "scala_library",
       "files": [
         {
@@ -1354,7 +1550,14 @@
             "updatedArticle",
             "validate"
           ]
-        },
+        }
+      ],
+      "sha256": "0c5fa286462b25d84e14428ec29e0ee2e9053c346f6c359a1c749663e84b089c"
+    },
+    {
+      "label": "//app/articles/services:articledeleteservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleDeleteService.scala",
           "imports": [
@@ -1402,7 +1605,14 @@
             "require",
             "validate"
           ]
-        },
+        }
+      ],
+      "sha256": "3d318429e1683501b48ae73603a73c332accfccf078db4eca51588715983008c"
+    },
+    {
+      "label": "//app/articles/services:articlefavoriteservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleFavoriteService.scala",
           "imports": [
@@ -1445,7 +1655,14 @@
             "require",
             "unfavorite"
           ]
-        },
+        }
+      ],
+      "sha256": "e576903b405c6bba3a0959e4aece0d73d97df90ad128edb243e9d9426dd41a11"
+    },
+    {
+      "label": "//app/articles/services:articlereadservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleReadService.scala",
           "imports": [
@@ -1475,7 +1692,14 @@
             "findFeed",
             "require"
           ]
-        },
+        }
+      ],
+      "sha256": "07b12e4c1972c98c4959ba7f5c633eb6f43e0c935bee397c84aa4a0664efabea"
+    },
+    {
+      "label": "//app/articles/services:articlevalidator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleValidator.scala",
           "imports": [
@@ -1518,7 +1742,14 @@
             "validateTags",
             "validateTitle"
           ]
-        },
+        }
+      ],
+      "sha256": "36cf10577b081581c016ebe1f2898a9b79582da04b1912da42b7c0eb5988a873"
+    },
+    {
+      "label": "//app/articles/services:articlewriteservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleWriteService.scala",
           "imports": [
@@ -1549,7 +1780,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "c5b1d34d44564e8721d96c0276deb0a658527758b8ccf695d4630554b223545f"
+    },
+    {
+      "label": "//app/articles/services:commentservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentService.scala",
           "imports": [
@@ -1591,7 +1829,14 @@
             "savedComment",
             "validateAuthor"
           ]
-        },
+        }
+      ],
+      "sha256": "98d3f53eacbfec6b29d8f128841c72fb23e99da49e4ba3dc7a336b105099b1bc"
+    },
+    {
+      "label": "//app/articles/services:slugifier",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Slugifier.scala",
           "imports": [
@@ -1613,7 +1858,14 @@
             "slugifier.slugify",
             "slugify"
           ]
-        },
+        }
+      ],
+      "sha256": "1d99e55a13cea3efd54aca3993749347adfa5a1ed7417cf03f9233996e94c713"
+    },
+    {
+      "label": "//app/articles/services:tagservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "TagService.scala",
           "imports": [
@@ -1636,10 +1888,10 @@
           ]
         }
       ],
-      "sha256": "439a74fe6d66e1b949bd8e11cb98f3d6b4178a3b57582dc1e4cf04ed23117da8"
+      "sha256": "04b8b69a5b1f88bda8b0d918f56dfce1e3cd01bbb263d7600402b5807637b451"
     },
     {
-      "label": "//app/articles:scala",
+      "label": "//app/articles:articlecomponents",
       "kind": "scala_library",
       "files": [
         {
@@ -1729,7 +1981,7 @@
       "sha256": "0b39e74644245716abacb9114c01fc8aca43c5033a78d91d3cb85295c754936b"
     },
     {
-      "label": "//app/authentication/api:scala",
+      "label": "//app/authentication/api:authenticator",
       "kind": "scala_library",
       "files": [
         {
@@ -1751,7 +2003,14 @@
             "authenticate",
             "authentication.api"
           ]
-        },
+        }
+      ],
+      "sha256": "2277896b2bf67073bf8d82b7a4fd0f59f230d95a7dcdb744c516bf60b627f694"
+    },
+    {
+      "label": "//app/authentication/api:profile",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Profile.scala",
           "packages": [
@@ -1764,7 +2023,14 @@
             "Profile",
             "authentication.api"
           ]
-        },
+        }
+      ],
+      "sha256": "e8558b6460af08117aa1b7f1044fa82e7d5e67fa418bf8433b801c4a832a1304"
+    },
+    {
+      "label": "//app/authentication/api:securityusercreator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "SecurityUserCreator.scala",
           "imports": [
@@ -1784,7 +2050,14 @@
             "authentication.api",
             "create"
           ]
-        },
+        }
+      ],
+      "sha256": "cd7864831e3659e4407bb06bd9cab5f06d5e43c0b7a329483a68830dc0d9dfa3"
+    },
+    {
+      "label": "//app/authentication/api:securityuserprovider",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "SecurityUserProvider.scala",
           "imports": [
@@ -1807,7 +2080,14 @@
             "findByEmailOption",
             "findById"
           ]
-        },
+        }
+      ],
+      "sha256": "04f50db6a093d6d38704c5643b8f2f9e107f0b0e9fbda380d9a5b83fe716603c"
+    },
+    {
+      "label": "//app/authentication/api:securityuserupdater",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "SecurityUserUpdater.scala",
           "imports": [
@@ -1833,7 +2113,14 @@
             "authentication.api",
             "update"
           ]
-        },
+        }
+      ],
+      "sha256": "f0c6c0121147e126e3bb043b86f4ac66222ea10da9ee125358adc92f4da14983"
+    },
+    {
+      "label": "//app/authentication/api:tokengenerator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "TokenGenerator.scala",
           "packages": [
@@ -1852,10 +2139,10 @@
           ]
         }
       ],
-      "sha256": "a35db2aadd76f6281150c68fb5bfcbba4903f695b49648a837ae479c57677012"
+      "sha256": "05ff97e8207f6bed8bcae200617c0eec847b4656138d5215b23417281facc06c"
     },
     {
-      "label": "//app/authentication/exceptions:scala",
+      "label": "//app/authentication/exceptions:authenticationexceptioncode",
       "kind": "scala_library",
       "files": [
         {
@@ -1905,7 +2192,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "1e1cdc8fdba932257cd6b18553bce3e0c13c975ddd3c94096139b069e5e69999"
+    },
+    {
+      "label": "//app/authentication/exceptions:exceptionwithcode",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ExceptionWithCode.scala",
           "packages": [
@@ -1927,7 +2221,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "ccb32638b0b8a9b1a552501ba787c0427d659d6bd246833bb8bc58274ea66985"
+    },
+    {
+      "label": "//app/authentication/exceptions:invalidpasswordexception",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "InvalidPasswordException.scala",
           "packages": [
@@ -1949,7 +2250,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "14bc2b2dee28d600dd39a5d71b49d96948d64f9142b14b9c3ccc1389aaca837d"
+    },
+    {
+      "label": "//app/authentication/exceptions:missingsecurityuserexception",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "MissingSecurityUserException.scala",
           "packages": [
@@ -1973,10 +2281,10 @@
           }
         }
       ],
-      "sha256": "35977ea2006c91c0a841c645c059873a8a3fe57dd668744ca6c00fb1f2400e3d"
+      "sha256": "3aa8fd52e3c954d3dc5c261c4582b54d4bc469e303e1dbe6f09873c69623cb0b"
     },
     {
-      "label": "//app/authentication/jwt/services:scala",
+      "label": "//app/authentication/jwt/services:jwtauthenticator",
       "kind": "scala_library",
       "files": [
         {
@@ -2015,7 +2323,14 @@
             "parse",
             "validate"
           ]
-        },
+        }
+      ],
+      "sha256": "e6a5e04798a78c20c7a570770be40dc8864b851b45110f18445710f2b7259284"
+    },
+    {
+      "label": "//app/authentication/jwt/services:jwttokengenerator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "JwtTokenGenerator.scala",
           "imports": [
@@ -2056,7 +2371,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "6652e762076c7e8868e6fb8ef3732fd4812d27f5085ce412fd12b8aede2d2b8f"
+    },
+    {
+      "label": "//app/authentication/jwt/services:secretprovider",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "SecretProvider.scala",
           "imports": [
@@ -2077,10 +2399,10 @@
           ]
         }
       ],
-      "sha256": "c7f7371a65752b3981238a7d565a7c13b302c2cd7fea2e24453dfd7057cc362a"
+      "sha256": "69b82bf9c920faa1b1dc1d5d81002f065eaa24c55977ffbfca78e8b8f5307979"
     },
     {
-      "label": "//app/authentication/jwt:scala",
+      "label": "//app/authentication/jwt:jwtauthcomponents",
       "kind": "scala_library",
       "files": [
         {
@@ -2134,7 +2456,7 @@
       "sha256": "c93db403612c767591e04cc090131db05e9df35c2230270290ba5c45a590fc3d"
     },
     {
-      "label": "//app/authentication/models:scala",
+      "label": "//app/authentication/models:credentialswrapper",
       "kind": "scala_library",
       "files": [
         {
@@ -2158,7 +2480,14 @@
             "Json.format",
             "authentication.models"
           ]
-        },
+        }
+      ],
+      "sha256": "b8885ef71c9f66574c4c6e8bdeead6426bec441f59f8e0e8c74fca1d282f68be"
+    },
+    {
+      "label": "//app/authentication/models:emailandpasswordcredentials",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "EmailAndPasswordCredentials.scala",
           "imports": [
@@ -2181,7 +2510,14 @@
             "Json.format",
             "authentication.models"
           ]
-        },
+        }
+      ],
+      "sha256": "1455b92a6445a95f001d14eef7735cba057464fedbae1c3e4c10213dcd79b283"
+    },
+    {
+      "label": "//app/authentication/models:idprofile",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "IdProfile.scala",
           "imports": [
@@ -2205,7 +2541,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "3e2c8e1d78fcfebf4cce10fa2cfc6311ba2236e4a958504ccece885c05fac64c"
+    },
+    {
+      "label": "//app/authentication/models:jwttoken",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "JwtToken.scala",
           "packages": [
@@ -2218,7 +2561,14 @@
             "JwtToken",
             "authentication.models"
           ]
-        },
+        }
+      ],
+      "sha256": "5460dcfbaf0937d81bdc0d3c7e029b2f4f012f9a99ee50214c80c65214ffdb67"
+    },
+    {
+      "label": "//app/authentication/models:newsecurityuser",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NewSecurityUser.scala",
           "imports": [
@@ -2256,7 +2606,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "51f3572a98474a9dde380324ce7397ccf3a145ea3c41f76eeffd159a6d5172a1"
+    },
+    {
+      "label": "//app/authentication/models:notauthenticateduserrequest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NotAuthenticatedUserRequest.scala",
           "imports": [
@@ -2290,7 +2647,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "47edbb5897a79e2d31da9ce935b40056a64c36b522ca84c65827c2abc0aabd03"
+    },
+    {
+      "label": "//app/authentication/models:securityuser",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "SecurityUser.scala",
           "imports": [
@@ -2350,10 +2714,10 @@
           }
         }
       ],
-      "sha256": "7e577528aea67a9fb76c0292398e2795feb0f64e6ba5ef0e88ba151367592c99"
+      "sha256": "7d0bed70c257f79d292c9116fa7001b4d99dfd9ab0d88458b2c857c991bedbd1"
     },
     {
-      "label": "//app/authentication/repositories:scala",
+      "label": "//app/authentication/repositories:securityuserrepo",
       "kind": "scala_library",
       "files": [
         {
@@ -2420,7 +2784,7 @@
       "sha256": "c9229db697109754577ef1d07e16abcf4d9e016fe3938602fac65f495936486b"
     },
     {
-      "label": "//app/authentication/services:scala",
+      "label": "//app/authentication/services:securityuserservice",
       "kind": "scala_library",
       "files": [
         {
@@ -2477,7 +2841,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "8aa5bc583912a0efecd85940cbd94d6d4b4b3a094ed25dbec2450642e26cbef4"
+    },
+    {
+      "label": "//app/authentication/services:usernameandpasswordauthenticator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UsernameAndPasswordAuthenticator.scala",
           "imports": [
@@ -2516,10 +2887,10 @@
           }
         }
       ],
-      "sha256": "1d41d559ac4a887e6896fa1538278d4564c9f00669376a8e5db356139aa24d4b"
+      "sha256": "6be9b5e914cd9281b24ab043640ef01f98c03a92c75893661adadd0eb9f07514"
     },
     {
-      "label": "//app/authentication:scala",
+      "label": "//app/authentication:authenticationcomponents",
       "kind": "scala_library",
       "files": [
         {
@@ -2576,7 +2947,7 @@
       "sha256": "04fbd544b297a528d862a007c1ea7d901080d3fb4adfd7f0f68eac66cfdb4b16"
     },
     {
-      "label": "//app/commons/config:scala",
+      "label": "//app/commons/config:withcontrollercomponents",
       "kind": "scala_library",
       "files": [
         {
@@ -2596,7 +2967,14 @@
             "commons.config",
             "controllerComponents"
           ]
-        },
+        }
+      ],
+      "sha256": "88006393aa844745b0fb2787cbf0018c47ffb6ca45fd10beb5b7c9f896948817"
+    },
+    {
+      "label": "//app/commons/config:withexecutioncontextcomponents",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WithExecutionContextComponents.scala",
           "imports": [
@@ -2616,10 +2994,10 @@
           ]
         }
       ],
-      "sha256": "036414ca5ff3ceba1c67910611aee0d25eeaca0d58567cd07d35e049c3058b48"
+      "sha256": "5f92120257b2797cecf3a19dd9d23e6485ab799b5ceb3ace022fea33a50f2a3d"
     },
     {
-      "label": "//app/commons/controllers:scala",
+      "label": "//app/commons/controllers:realworldabstractcontroller",
       "kind": "scala_library",
       "files": [
         {
@@ -2672,7 +3050,7 @@
       "sha256": "5eb070c833c86784c0ba4d4307fae97d9767aa62227a9c63cf5e28eff2fcb817"
     },
     {
-      "label": "//app/commons/exceptions:scala",
+      "label": "//app/commons/exceptions:missingmodelexception",
       "kind": "scala_library",
       "files": [
         {
@@ -2696,7 +3074,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "bba1576948a09a0af62760a0b067522f95d1a121228796ba73bcfb4f3f8d52e9"
+    },
+    {
+      "label": "//app/commons/exceptions:validationexception",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ValidationException.scala",
           "imports": [
@@ -2723,10 +3108,10 @@
           }
         }
       ],
-      "sha256": "b4e5bbd2b8400f9efedbf50df4a21d6029f5f528f52477f90b6ee07f37234f32"
+      "sha256": "a717e95cd6e89a43f2ab278036af1e1422b24c3b7b68273054d2c7163d7b09ae"
     },
     {
-      "label": "//app/commons/models:scala",
+      "label": "//app/commons/models:baseid",
       "kind": "scala_library",
       "files": [
         {
@@ -2751,7 +3136,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "8e0949d4cc5ec2f274148900fd65cac6d51ade44920daf9ea2c8e8904b4b4d6a"
+    },
+    {
+      "label": "//app/commons/models:email",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Email.scala",
           "imports": [
@@ -2792,7 +3184,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "b54dc087655b198e058b30ace21bdb8d80cfa69bccd95a9092a0074aec80d5b7"
+    },
+    {
+      "label": "//app/commons/models:idmetamodel",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "IdMetaModel.scala",
           "packages": [
@@ -2808,7 +3207,14 @@
             "Property",
             "commons.models"
           ]
-        },
+        }
+      ],
+      "sha256": "21f3517ab9e4709488bc83783be959d3a31e27c6f3ed1fa0bb4772cdddb09196"
+    },
+    {
+      "label": "//app/commons/models:ordering",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Ordering.scala",
           "packages": [
@@ -2846,7 +3252,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "bb7d49f88277a0b384a2cf7cac0e17d49f1124b8ba09a46ca30c589048ef02d0"
+    },
+    {
+      "label": "//app/commons/models:page",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Page.scala",
           "packages": [
@@ -2860,7 +3273,14 @@
             "Page",
             "commons.models"
           ]
-        },
+        }
+      ],
+      "sha256": "36e555cabb7707cc5682024a1c47942c829348273d053b901001dea4b8f03966"
+    },
+    {
+      "label": "//app/commons/models:property",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Property.scala",
           "packages": [
@@ -2874,7 +3294,14 @@
             "T",
             "commons.models"
           ]
-        },
+        }
+      ],
+      "sha256": "139a63880737d81f8a618f0740dc9a9645c251ce03b23054fac76d565e6b39d8"
+    },
+    {
+      "label": "//app/commons/models:username",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Username.scala",
           "imports": [
@@ -2915,7 +3342,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "077b7cfe2a204b886cd8dbb84e5bc6e93a129b913070a058ddbadf06e1581e44"
+    },
+    {
+      "label": "//app/commons/models:validationresultwrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ValidationResultWrapper.scala",
           "imports": [
@@ -2937,7 +3371,14 @@
             "ValidationResultWrapper",
             "commons.models"
           ]
-        },
+        }
+      ],
+      "sha256": "d8be47ce4702194930148f016845ba0cc895eec48dfbd5a1ea1cee0b42dfc308"
+    },
+    {
+      "label": "//app/commons/models:withid",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WithId.scala",
           "packages": [
@@ -2956,10 +3397,10 @@
           ]
         }
       ],
-      "sha256": "9e67ce17d727e0737bf77f0fa5a28e7d270fc83e410f4048c25208cb8dbcb25d"
+      "sha256": "47c8f5aecb2302696438e5d63a301a3b93b84d5fe658859a344134a9b958c28b"
     },
     {
-      "label": "//app/commons/repositories:scala",
+      "label": "//app/commons/repositories:datetimeprovider",
       "kind": "scala_library",
       "files": [
         {
@@ -2979,7 +3420,14 @@
             "commons.repositories",
             "now"
           ]
-        },
+        }
+      ],
+      "sha256": "1ef33fe365e82e6833bacb508055b5b7e81dd3c35f5ee72b4e0eec8810a5f3ee"
+    },
+    {
+      "label": "//app/commons/repositories:dbconfighelper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "DbConfigHelper.scala",
           "imports": [
@@ -3005,7 +3453,14 @@
             "dbConfig.profile",
             "dbConfigProvider.get"
           ]
-        },
+        }
+      ],
+      "sha256": "2e4129c418a7ed2c480d5062b4e014117c7773583b886f5f49384d7a71c8947d"
+    },
+    {
+      "label": "//app/commons/repositories:dbconfighelperholder",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "DbConfigHelperHolder.scala",
           "packages": [
@@ -3019,7 +3474,14 @@
             "DbConfigHelperHolder",
             "commons.repositories"
           ]
-        },
+        }
+      ],
+      "sha256": "0d957a88a582fa8c549730b9afafdfa8e9be8213d9fd825db6982d2e6fdfc013"
+    },
+    {
+      "label": "//app/commons/repositories:repohelper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "RepoHelper.scala",
           "imports": [
@@ -3051,10 +3513,10 @@
           ]
         }
       ],
-      "sha256": "0bed5159c9036c56a1c6b6b0f3bbceac787bb0d981d53b34ab46c503c62ff139"
+      "sha256": "184875abb5750d1200cca92f6a2c8a025d6fc5cb0a6867f276986c65e93c609e"
     },
     {
-      "label": "//app/commons/services:scala",
+      "label": "//app/commons/services:actionrunner",
       "kind": "scala_library",
       "files": [
         {
@@ -3079,7 +3541,14 @@
             "run",
             "runTransactionally"
           ]
-        },
+        }
+      ],
+      "sha256": "d553266c000483511e40d1b3e023423561b6b5ea77e8c01bf6b5b24fc4f8f948"
+    },
+    {
+      "label": "//app/commons/services:instantprovider",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "InstantProvider.scala",
           "imports": [
@@ -3109,10 +3578,10 @@
           }
         }
       ],
-      "sha256": "d144d0d18371a48c9f8ee461b099445a0d57bf708d0cfe5b31f0889444c2c251"
+      "sha256": "9095f8e079671db656eae1c9144cf102bdad0f58ce56d02becf01f12b7532490"
     },
     {
-      "label": "//app/commons/utils:scala",
+      "label": "//app/commons/utils:dbioutils",
       "kind": "scala_library",
       "files": [
         {
@@ -3140,7 +3609,14 @@
             "predicate",
             "someVal"
           ]
-        },
+        }
+      ],
+      "sha256": "4b8dac96f8659f60afe6a14615dae0222bf8150aa2d7d201ae9958cd1a4aebd9"
+    },
+    {
+      "label": "//app/commons/utils:realworldstringutils",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "RealWorldStringUtils.scala",
           "packages": [
@@ -3159,10 +3635,10 @@
           ]
         }
       ],
-      "sha256": "900bfa7681c2f2e0c221cdf95ec039e3edf0a499d6cda523628c5d227d99b353"
+      "sha256": "e8d9f679eca2f587e30d1f9390eec61c471447fabd19cfdcd40d5e8217ba856a"
     },
     {
-      "label": "//app/commons/validations/constraints:scala",
+      "label": "//app/commons/validations/constraints:emailalreadytakenviolation",
       "kind": "scala_library",
       "files": [
         {
@@ -3189,7 +3665,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "60de5be143320312f3c994c1c2eb2d2d1b42ed478138ad3f7dacfa9bc6bc6255"
+    },
+    {
+      "label": "//app/commons/validations/constraints:invalidemailviolation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "InvalidEmailViolation.scala",
           "imports": [
@@ -3214,7 +3697,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "96436679a1e8dc3b19917a21ea26caac275549444ef2169b57e0be787da3e4c5"
+    },
+    {
+      "label": "//app/commons/validations/constraints:maxlengthviolation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "MaxLengthViolation.scala",
           "packages": [
@@ -3236,7 +3726,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "54913d02b7030caff823c40f4c1df0ccbf40141905927d20f92164cb98c8768c"
+    },
+    {
+      "label": "//app/commons/validations/constraints:minlengthviolation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "MinLengthViolation.scala",
           "packages": [
@@ -3258,7 +3755,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "049efcc275492e694434681e2fc5d01a9e32b3267ff4ff99eec86a8e154d4e31"
+    },
+    {
+      "label": "//app/commons/validations/constraints:notnullviolation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "NotNullViolation.scala",
           "packages": [
@@ -3281,7 +3785,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "2a6f3a4124e03963d65dedf599e7357c1a777c0a871d954c9d7d9e4bdda3530a"
+    },
+    {
+      "label": "//app/commons/validations/constraints:prefixorsuffixwithwhitespacesviolation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "PrefixOrSuffixWithWhiteSpacesViolation.scala",
           "packages": [
@@ -3304,7 +3815,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "ebfa4ac3ac8df9c28fcf82315177e31841c53b174ac4f7e2b8e85d1caa99ebf7"
+    },
+    {
+      "label": "//app/commons/validations/constraints:usernamealreadytakenviolation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UsernameAlreadyTakenViolation.scala",
           "imports": [
@@ -3329,7 +3847,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "b194c8e3467e403e823300f269f7c3a5d61361df7a49eaec358053a194b88fb0"
+    },
+    {
+      "label": "//app/commons/validations/constraints:violation",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Violation.scala",
           "packages": [
@@ -3346,10 +3871,10 @@
           ]
         }
       ],
-      "sha256": "3fd64f8bca0b68993e7c02fd13c0bb71d5be03ea5663acdcb849f0e3bf4f9053"
+      "sha256": "820368e939728c769466c45d8665a02459a2d624b495816ea51399f73714c50c"
     },
     {
-      "label": "//app/commons/validations:scala",
+      "label": "//app/commons/validations:propertyviolation",
       "kind": "scala_library",
       "files": [
         {
@@ -3372,7 +3897,7 @@
       "sha256": "979c091a397a7d89c3d6ba4fcb3bcbdc1f86d528900506b1ff6f217b63fb62e8"
     },
     {
-      "label": "//app/commons:scala",
+      "label": "//app/commons:commonscomponents",
       "kind": "scala_library",
       "files": [
         {
@@ -3407,7 +3932,7 @@
       "sha256": "f5a216ca845d5b4d00c760704acb0890b125a580e9b936d359e3e1599f03aa62"
     },
     {
-      "label": "//app/config:scala",
+      "label": "//app/config:realworldapplicationloader",
       "kind": "scala_library",
       "files": [
         {
@@ -3516,7 +4041,7 @@
       "sha256": "fba035f9edc787a5bd87265a2763886d300022aa5ffeb41d37d15bd23c5bc68d"
     },
     {
-      "label": "//app/users/authentication:scala",
+      "label": "//app/users/authentication:authenticateduser",
       "kind": "scala_library",
       "files": [
         {
@@ -3546,7 +4071,7 @@
       "sha256": "7415b7199496ecd605c23705bd8ba9970f868b49476a61e156c7dad656bd8094"
     },
     {
-      "label": "//app/users/controllers:scala",
+      "label": "//app/users/controllers:authenticatedactionbuilder",
       "kind": "scala_library",
       "files": [
         {
@@ -3573,7 +4098,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "553cb94a9cf690ac4ab936dfe1916914dd20d228d3387f0c37bd4b425b360024"
+    },
+    {
+      "label": "//app/users/controllers:authenticateduserrequest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "AuthenticatedUserRequest.scala",
           "imports": [
@@ -3606,7 +4138,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "be6bffea708a7e80d870eca7ccb369d3c7cf382be22d6c39e1ab6eec944eb6e6"
+    },
+    {
+      "label": "//app/users/controllers:baseactionbuilder",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "BaseActionBuilder.scala",
           "imports": [
@@ -3630,7 +4169,14 @@
             "authenticate",
             "users.controllers"
           ]
-        },
+        }
+      ],
+      "sha256": "d647f3b9817b34d6ba2f13f303a10e4d5c455654d3c6dcb991d8b0bf91dfa072"
+    },
+    {
+      "label": "//app/users/controllers:httpexceptionresponse",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "HttpExceptionResponse.scala",
           "imports": [
@@ -3655,7 +4201,14 @@
             "code.message",
             "users.controllers"
           ]
-        },
+        }
+      ],
+      "sha256": "ef0eb493bb7edbe9068d1ca6aa6772933798e5887ff11bffc0231c0139062d1e"
+    },
+    {
+      "label": "//app/users/controllers:jwtauthenticatedactionbuilder",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "JwtAuthenticatedActionBuilder.scala",
           "imports": [
@@ -3707,7 +4260,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "e06f48e27ae53a24c24e0608c224c85d15b234292d17611e43f99833948b2dd0"
+    },
+    {
+      "label": "//app/users/controllers:jwtoptionallyauthenticatedactionbuilder",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "JwtOptionallyAuthenticatedActionBuilder.scala",
           "imports": [
@@ -3754,7 +4314,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "78aff539b52dae9eff4f63328ec58b5400c7a5b5d1e70c36522ee747c249dbcb"
+    },
+    {
+      "label": "//app/users/controllers:logincontroller",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "LoginController.scala",
           "imports": [
@@ -3792,7 +4359,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "287c9f45504c74c1f0c4a9a6e1f7a9920da48e81995bd1ad18f954de356d8b3f"
+    },
+    {
+      "label": "//app/users/controllers:optionallyauthenticatedactionbuilder",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "OptionallyAuthenticatedActionBuilder.scala",
           "imports": [
@@ -3817,7 +4391,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "bd377196c305518d536bd4c73d9f8ea59f37fca13f941e0a138173bd3322ce01"
+    },
+    {
+      "label": "//app/users/controllers:optionallyauthenticateduserrequest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "OptionallyAuthenticatedUserRequest.scala",
           "imports": [
@@ -3845,7 +4426,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "6f9ad2e1c571f13790b543db2676835fb32aea94229b17a9dbd18445208d8029"
+    },
+    {
+      "label": "//app/users/controllers:profilecontroller",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ProfileController.scala",
           "imports": [
@@ -3883,7 +4471,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "a149c3ef26e3ab3ffd12d12b27195f6cf2f443bf397dd0a8ed7fb86a16a25899"
+    },
+    {
+      "label": "//app/users/controllers:usercontroller",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserController.scala",
           "imports": [
@@ -3929,10 +4524,10 @@
           }
         }
       ],
-      "sha256": "542905c6e9f0dadf03565eeb05d5d7138640b3080b56c44bfafdd69a4b816618"
+      "sha256": "8db5d91f9c2887c5ab94dd6e6212f967c23dffbc36b210c63b594d1f93e92111"
     },
     {
-      "label": "//app/users/models:scala",
+      "label": "//app/users/models:followassociation",
       "kind": "scala_library",
       "files": [
         {
@@ -3992,7 +4587,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "0dd707dbe6d81214446b037996b24fc65966ca1097008d72e5d52f04be88ed7e"
+    },
+    {
+      "label": "//app/users/models:profile",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Profile.scala",
           "imports": [
@@ -4027,7 +4629,14 @@
             "writes",
             "writes.writes"
           ]
-        },
+        }
+      ],
+      "sha256": "38a108892b3dd71ad379fee20cb222a5b0b27a2a8a222bf1ae832aa3f294adad"
+    },
+    {
+      "label": "//app/users/models:profilewrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ProfileWrapper.scala",
           "imports": [
@@ -4049,7 +4658,14 @@
             "ProfileWrapper",
             "users.models"
           ]
-        },
+        }
+      ],
+      "sha256": "d1ef035b7ced3e9f4ccad63555e85eb8bed35356879d21eca68c653af7ca9026"
+    },
+    {
+      "label": "//app/users/models:updateuserwrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UpdateUserWrapper.scala",
           "imports": [
@@ -4071,7 +4687,14 @@
             "UpdateUserWrapper",
             "users.models"
           ]
-        },
+        }
+      ],
+      "sha256": "5b43e8de1cde13ffa3b2067f7c1783ec351499e66d702690db680a8281b3a374"
+    },
+    {
+      "label": "//app/users/models:user",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "User.scala",
           "imports": [
@@ -4136,7 +4759,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "d31dda59198a7fff1631b6366c71983232007ec7276ab3b7f38ae0f1f7c8b119"
+    },
+    {
+      "label": "//app/users/models:userdetails",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserDetails.scala",
           "imports": [
@@ -4162,7 +4792,14 @@
             "apply",
             "users.models"
           ]
-        },
+        }
+      ],
+      "sha256": "10643621f6fc36fdd8746c381fb359190d81594acb076bb1660593d71d148138"
+    },
+    {
+      "label": "//app/users/models:userdetailswithtoken",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserDetailsWithToken.scala",
           "imports": [
@@ -4191,7 +4828,14 @@
             "apply",
             "users.models"
           ]
-        },
+        }
+      ],
+      "sha256": "e9ae61d7e4b3c1b11d40bb7f442f84843b9f89eaa121e6d492c5605947f9f3eb"
+    },
+    {
+      "label": "//app/users/models:userdetailswrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserDetailsWrapper.scala",
           "imports": [
@@ -4213,7 +4857,14 @@
             "UserDetailsWrapper",
             "users.models"
           ]
-        },
+        }
+      ],
+      "sha256": "67f58a2493c4925b907c3e42a7ab2a0ce1b97dcb2fa5648b8f2dd29fb984f000"
+    },
+    {
+      "label": "//app/users/models:userregistration",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserRegistration.scala",
           "imports": [
@@ -4238,7 +4889,14 @@
             "UserRegistration",
             "users.models"
           ]
-        },
+        }
+      ],
+      "sha256": "a643bd826aa0dc6b83bbfada17bbb75208ce1525569e6ac6841d7055e16e77fa"
+    },
+    {
+      "label": "//app/users/models:userregistrationwrapper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserRegistrationWrapper.scala",
           "imports": [
@@ -4260,7 +4918,14 @@
             "UserRegistrationWrapper",
             "users.models"
           ]
-        },
+        }
+      ],
+      "sha256": "8a6d359043e1825950022ce7011171ed3d4df9e24efb3cb69a4725b513970829"
+    },
+    {
+      "label": "//app/users/models:userupdate",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserUpdate.scala",
           "imports": [
@@ -4287,10 +4952,10 @@
           ]
         }
       ],
-      "sha256": "a7f82c0277204431fc01e7905937fb5c6031626a2ebb4ea6fe8d4ed2c2830edb"
+      "sha256": "34b1d5b184b9d6ef4f7a0b8a1775166cb58e6cb48bd77a5544f1f98199573ce6"
     },
     {
-      "label": "//app/users/repositories:scala",
+      "label": "//app/users/repositories:followassociationrepo",
       "kind": "scala_library",
       "files": [
         {
@@ -4342,7 +5007,14 @@
             "tag",
             "users.repositories"
           ]
-        },
+        }
+      ],
+      "sha256": "810aff7f00e4c1cabf739a0b9f223d0612e9842aab141ebccd448312a52dab91"
+    },
+    {
+      "label": "//app/users/repositories:profilerepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ProfileRepo.scala",
           "imports": [
@@ -4376,7 +5048,14 @@
             "users.map",
             "users.repositories"
           ]
-        },
+        }
+      ],
+      "sha256": "0811855eb4be17295930ec1962b0f5bfa651bee723323eafc6add5ebb5f999fa"
+    },
+    {
+      "label": "//app/users/repositories:userrepo",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserRepo.scala",
           "imports": [
@@ -4450,10 +5129,10 @@
           ]
         }
       ],
-      "sha256": "4e76d13bc7b16910abea9333a2e66e57968f253079902cf9f88c08d43e0f8a0b"
+      "sha256": "def35be8c30552bcf894c4db1daa1b9020bb7e0e0b9352c9aa80caefdf7b044a"
     },
     {
-      "label": "//app/users/services:scala",
+      "label": "//app/users/services:emailvalidator",
       "kind": "scala_library",
       "files": [
         {
@@ -4481,7 +5160,14 @@
             "validEmailAlreadyTaken",
             "validate"
           ]
-        },
+        }
+      ],
+      "sha256": "e360a2e7bd98dda0cdb656cb2f62ea9fc3cb38e5a5e62469ae930776a8c9cfb2"
+    },
+    {
+      "label": "//app/users/services:passwordvalidator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "PasswordValidator.scala",
           "imports": [
@@ -4503,7 +5189,14 @@
             "users.services",
             "validate"
           ]
-        },
+        }
+      ],
+      "sha256": "7c7761a745bf7a861652c6e664b21b3fcd4605220705523502ecf43c8fb92983"
+    },
+    {
+      "label": "//app/users/services:profileservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ProfileService.scala",
           "imports": [
@@ -4540,7 +5233,45 @@
             "userRepo.findByUsername",
             "users.services"
           ]
-        },
+        }
+      ],
+      "sha256": "c9452ce189337ec658706346932989bcf40b06d1284af28eafdb142775cb4d75"
+    },
+    {
+      "label": "//app/users/services:usernamevalidator",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "UsernameValidator.scala",
+          "imports": [
+            "commons.models.Username",
+            "commons.validations.constraints._",
+            "scala.concurrent.ExecutionContext",
+            "slick.dbio.DBIO",
+            "users.repositories.UserRepo"
+          ],
+          "packages": [
+            "users.services"
+          ],
+          "classes": [
+            "users.services.UsernameValidator"
+          ],
+          "names": [
+            "DBIO",
+            "DBIO.successful",
+            "UsernameValidator",
+            "users.services",
+            "validUsernameAlreadyTaken",
+            "validate"
+          ]
+        }
+      ],
+      "sha256": "c6d7998c8ae22506d912ea1380a31b0c8dcd525a7423d42ef2891345cd55535d"
+    },
+    {
+      "label": "//app/users/services:userregistrationservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserRegistrationService.scala",
           "imports": [
@@ -4580,7 +5311,14 @@
             "users.services",
             "validate"
           ]
-        },
+        }
+      ],
+      "sha256": "c3b0843bc929f1dd56a27915d61dc26f42618cc809064b686c2531798669bf64"
+    },
+    {
+      "label": "//app/users/services:userregistrationvalidator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserRegistrationValidator.scala",
           "imports": [
@@ -4605,7 +5343,14 @@
             "validatePassword",
             "validateUsername"
           ]
-        },
+        }
+      ],
+      "sha256": "a318dc9ad1caf732cd6cd29984386f7cc1f1e0a1cf564b0a4dfcce23d0ba21f9"
+    },
+    {
+      "label": "//app/users/services:userservice",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserService.scala",
           "imports": [
@@ -4646,7 +5391,14 @@
             "users.services",
             "validate"
           ]
-        },
+        }
+      ],
+      "sha256": "84895571ac3bc6506709fd038247af948285512652f7ef19b91541085f4c299c"
+    },
+    {
+      "label": "//app/users/services:userupdatevalidator",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserUpdateValidator.scala",
           "imports": [
@@ -4671,36 +5423,12 @@
             "validatePassword",
             "validateUsername"
           ]
-        },
-        {
-          "filename": "UsernameValidator.scala",
-          "imports": [
-            "commons.models.Username",
-            "commons.validations.constraints._",
-            "scala.concurrent.ExecutionContext",
-            "slick.dbio.DBIO",
-            "users.repositories.UserRepo"
-          ],
-          "packages": [
-            "users.services"
-          ],
-          "classes": [
-            "users.services.UsernameValidator"
-          ],
-          "names": [
-            "DBIO",
-            "DBIO.successful",
-            "UsernameValidator",
-            "users.services",
-            "validUsernameAlreadyTaken",
-            "validate"
-          ]
         }
       ],
-      "sha256": "0cd7ae0e8026a95345b4614ff166127d8b21279dee3670a69b77a816ccd8812d"
+      "sha256": "b400d14ef79d554148eef9bae9faffb36b61bec06072e631002ba2b2575780eb"
     },
     {
-      "label": "//app/users:scala",
+      "label": "//app/users:usercomponents",
       "kind": "scala_library",
       "files": [
         {
@@ -4778,7 +5506,31 @@
       "sha256": "5a71cf4e990fbacfd1b0dc3d6a7a4a9ee25731748556d191f33680aaeb1cf8fb"
     },
     {
-      "label": "//test/articles/test_helpers:scala",
+      "label": "//test/articles/test_helpers:articles",
+      "kind": "scala_library",
+      "files": [
+        {
+          "filename": "Articles.scala",
+          "imports": [
+            "articles.models.NewArticle"
+          ],
+          "packages": [
+            "articles.test_helpers"
+          ],
+          "objects": [
+            "articles.test_helpers.Articles"
+          ],
+          "names": [
+            "Articles",
+            "NewArticle",
+            "articles.test_helpers"
+          ]
+        }
+      ],
+      "sha256": "87f188ade107aab1c7691efd55b02f6ee2942c8906c7faef06aa4ffac31806bf"
+    },
+    {
+      "label": "//test/articles/test_helpers:articletesthelper",
       "kind": "scala_library",
       "files": [
         {
@@ -4835,24 +5587,38 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "9bbd32c0f08eacb8114497bb5f0bab32984faf75de564df3c0bacac8d6c46fa9"
+    },
+    {
+      "label": "//test/articles/test_helpers:comments",
+      "kind": "scala_library",
+      "files": [
         {
-          "filename": "Articles.scala",
+          "filename": "Comments.scala",
           "imports": [
-            "articles.models.NewArticle"
+            "articles.models.NewComment"
           ],
           "packages": [
             "articles.test_helpers"
           ],
           "objects": [
-            "articles.test_helpers.Articles"
+            "articles.test_helpers.Comments"
           ],
           "names": [
-            "Articles",
-            "NewArticle",
+            "Comments",
+            "NewComment",
             "articles.test_helpers"
           ]
-        },
+        }
+      ],
+      "sha256": "769748b009f9959ec1ebc3d7a6e824cb79445842fe04ed04561e6d2fb8c9257a"
+    },
+    {
+      "label": "//test/articles/test_helpers:commenttesthelper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentTestHelper.scala",
           "imports": [
@@ -4891,24 +5657,14 @@
               ]
             }
           }
-        },
-        {
-          "filename": "Comments.scala",
-          "imports": [
-            "articles.models.NewComment"
-          ],
-          "packages": [
-            "articles.test_helpers"
-          ],
-          "objects": [
-            "articles.test_helpers.Comments"
-          ],
-          "names": [
-            "Comments",
-            "NewComment",
-            "articles.test_helpers"
-          ]
-        },
+        }
+      ],
+      "sha256": "b07086d4bf179bddc539080883ec2ec1993acc8a6e46903c801e8d79459e64db"
+    },
+    {
+      "label": "//test/articles/test_helpers:tags",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Tags.scala",
           "imports": [
@@ -4927,10 +5683,10 @@
           ]
         }
       ],
-      "sha256": "283d5a4070e8342e68ab25624ee06630693b0bc5d1e41d5968d80aef0a126899"
+      "sha256": "efea3fe9cf38b859e6966653450912d9284dbdb0e09517fc88bb3acd01b0f15b"
     },
     {
-      "label": "//test/articles:scala",
+      "label": "//test/articles:articlecreatetest",
       "kind": "scala_library",
       "files": [
         {
@@ -4988,7 +5744,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "d7f0e7d889a381c31cd4f5fcdc4c9c40acd9ef87d31c91706065b1a04200c439"
+    },
+    {
+      "label": "//test/articles:articledeletetest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleDeleteTest.scala",
           "imports": [
@@ -5027,7 +5790,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "ce7a40b91685c29be048bcffe25357bec39441d2eb99580da87a200e36309233"
+    },
+    {
+      "label": "//test/articles:articlefavoritetest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleFavoriteTest.scala",
           "imports": [
@@ -5064,7 +5834,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "128f1d8d60f148dcbfe9704e6c84cdc7362deeb081381f7d13f0a6b64fb26a0e"
+    },
+    {
+      "label": "//test/articles:articlelisttest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleListTest.scala",
           "imports": [
@@ -5101,7 +5878,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "bfbbbd6d4800df8a27f4ffd48c101b2564dcaff4525f9bf73245b3ea9d9f8e90"
+    },
+    {
+      "label": "//test/articles:articleupdatetest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ArticleUpdateTest.scala",
           "imports": [
@@ -5137,7 +5921,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "96f14c1d42bf58e7d52174017ce337c43a25a157bb30b25e7878cc3d9f59ac6d"
+    },
+    {
+      "label": "//test/articles:commentcreatetest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentCreateTest.scala",
           "imports": [
@@ -5173,7 +5964,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "3c78668706ed527652c7e85299734d152991984f40fcb0f4bca6acca4b400c60"
+    },
+    {
+      "label": "//test/articles:commentdeletetest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentDeleteTest.scala",
           "imports": [
@@ -5210,7 +6008,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "4c36a6bd108f96482a4f853fc4854908962b1c1d5f58115e2c0231a79be21af9"
+    },
+    {
+      "label": "//test/articles:commentlisttest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "CommentListTest.scala",
           "imports": [
@@ -5250,10 +6055,10 @@
           }
         }
       ],
-      "sha256": "d57440ff1c3dc7263c9be2ee3aedfd9cd60b383076b220e27d1f4140a3d6a3d4"
+      "sha256": "f662cf7ff878ec6e86efa75bcd8fe721c28c4edc49446f18bf54713109c1652e"
     },
     {
-      "label": "//test/commons_test/test_helpers:scala",
+      "label": "//test/commons_test/test_helpers:baseoneserverpertest_withbeforeandafterhooks",
       "kind": "scala_library",
       "files": [
         {
@@ -5308,7 +6113,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "31d0d8721f839f92a1f6171885c808ba99c401d783ebef85c19aa4e2262d7d9f"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:fixeddatetimeprovider",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "FixedDateTimeProvider.scala",
           "imports": [
@@ -5336,7 +6148,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "aa9690fa87aaa92ba3788fb1c8ddf54b43cc409806eb7c669ef036823a399152"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:host",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "Host.scala",
           "packages": [
@@ -5349,7 +6168,14 @@
             "Host",
             "commons_test.test_helpers"
           ]
-        },
+        }
+      ],
+      "sha256": "c5ac693bd454c1580b82ffd0ba3de991e79111826cf562910fecf52c99456852"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:oneserverpertestwithcomponents_fixedforcompiletimetestsetup",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp.scala",
           "imports": [
@@ -5383,7 +6209,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "ae63d8596e7e5fdf9f0fdfbbeae84add37ebd6770715bb3cb89b3d80f4a36f14"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:programmaticdatetimeprovider",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ProgrammaticDateTimeProvider.scala",
           "imports": [
@@ -5411,7 +6244,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "6011681b08f1c180763a6988e2c8aaccb0e738e194a3fc05a4ea6b38f48cac2a"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:realworldwithserverandtestconfigbasetest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "RealWorldWithServerAndTestConfigBaseTest.scala",
           "imports": [
@@ -5486,7 +6326,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "58b80cf93551ea63096c72d2fa5958bccb876fa9050d7236db87c42198559cd6"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:responsetransformer",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "ResponseTransformer.scala",
           "imports": [
@@ -5525,7 +6372,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "c7b173fd3fbe4952ccf4e332b61c6e68a68388dd8361f6e2482bfc80a47b1569"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:testutils",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "TestUtils.scala",
           "imports": [
@@ -5552,7 +6406,14 @@
             "commons_test.test_helpers",
             "runAndAwaitResult"
           ]
-        },
+        }
+      ],
+      "sha256": "fa701489ea97c5ed6ef0c916e297ffbead7d8105c431a5100d0dced0bc5e1e77"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:withapplicationcomponents_fixedforcompiletimetestsetup",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WithApplicationComponents_FixedForCompileTimeTestSetUp.scala",
           "imports": [
@@ -5580,7 +6441,14 @@
             "createComponents",
             "newApplication"
           ]
-        },
+        }
+      ],
+      "sha256": "85ba61e6b5b74255e3b27d59d092f576b397590451c383e10408e988637d603a"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:witharticletesthelper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WithArticleTestHelper.scala",
           "imports": [
@@ -5616,7 +6484,14 @@
             "executionContext",
             "tagTestHelper"
           ]
-        },
+        }
+      ],
+      "sha256": "3e8fdc60a772346a4de37725f036cc84fedecbc9acf4c3cde3423afad47a7522"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:withawaitutilities",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WithAwaitUtilities.scala",
           "imports": [
@@ -5641,7 +6516,14 @@
             "commons_test.test_helpers",
             "runAndAwait"
           ]
-        },
+        }
+      ],
+      "sha256": "2b47aa8aba1b50be20c3f13f585dc4c28cfbe06272b1ebcd734a90175bb5e9b4"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:withtestexecutioncontext",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WithTestExecutionContext.scala",
           "imports": [
@@ -5659,7 +6541,14 @@
             "commons_test.test_helpers",
             "executionContext"
           ]
-        },
+        }
+      ],
+      "sha256": "e883911bf318c902db07a94b731f0b9434a92fb43be593255408d04046b7a201"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:withusertesthelper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WithUserTestHelper.scala",
           "imports": [
@@ -5688,7 +6577,14 @@
             "profileTestHelper",
             "userTestHelper"
           ]
-        },
+        }
+      ],
+      "sha256": "edb73197c02fedf1073310d584dcbadda6a2951f1518a4d42c6f494cfc916049"
+    },
+    {
+      "label": "//test/commons_test/test_helpers:wsscalatestclientwithhost",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "WsScalaTestClientWithHost.scala",
           "imports": [
@@ -5718,10 +6614,10 @@
           ]
         }
       ],
-      "sha256": "0f0e68d4b43114fdb4f175b33e46dc1b4d068f2d58ea9b9e2e085a49a8907169"
+      "sha256": "85a30b9893e418ee25b6432e15f40864d1d392e8aec40d49db45b8f7846c1c2c"
     },
     {
-      "label": "//test/core/tags/test_helpers:scala",
+      "label": "//test/core/tags/test_helpers:tagtesthelper",
       "kind": "scala_library",
       "files": [
         {
@@ -5761,7 +6657,7 @@
       "sha256": "27766e40c5909932ccb7f9c138453bec8f88ad21104e8c7dc1dbf1294322f67c"
     },
     {
-      "label": "//test/core/tags:scala",
+      "label": "//test/core/tags:taglisttest",
       "kind": "scala_library",
       "files": [
         {
@@ -5813,7 +6709,7 @@
       "sha256": "a51a884d418cdaa85488e00e2ff8b412f34f4a82f221cce6f8bf89df2eaee029"
     },
     {
-      "label": "//test/users/controllers:scala",
+      "label": "//test/users/controllers:authenticationtest",
       "kind": "scala_library",
       "files": [
         {
@@ -5889,7 +6785,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "93710bd76c5548cae247d4cd9658572e4f8ae2b8c74ee8fae809909c1a4c4959"
+    },
+    {
+      "label": "//test/users/controllers:logintest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "LoginTest.scala",
           "imports": [
@@ -5923,7 +6826,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "b092feece704c09e8592bf254cf871725b404dde791ee74105cdf5e538873b3b"
+    },
+    {
+      "label": "//test/users/controllers:userregistrationtest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserRegistrationTest.scala",
           "imports": [
@@ -5958,7 +6868,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "9f6690ba2d02e53320f6c73dbd5885d3db9e788f68e98467e7a84a894fabeee8"
+    },
+    {
+      "label": "//test/users/controllers:userupdatetest",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserUpdateTest.scala",
           "imports": [
@@ -5994,10 +6911,10 @@
           }
         }
       ],
-      "sha256": "8ee822a6ddc3321093b1593c5b00d2175e4bdad47ddda7d4135c5fc9ad35b489"
+      "sha256": "94562d9f19ea46f862a11cef1b3c6589a3ffc062a5751935ce68f8d66c7453a6"
     },
     {
-      "label": "//test/users/test_helpers:scala",
+      "label": "//test/users/test_helpers:profiletesthelper",
       "kind": "scala_library",
       "files": [
         {
@@ -6033,7 +6950,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "sha256": "6f8558c3b747cb86a019f35bb8cf4608d76fb680b34c1d144c7a4a08f24d26ea"
+    },
+    {
+      "label": "//test/users/test_helpers:userregistrations",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserRegistrations.scala",
           "imports": [
@@ -6053,7 +6977,14 @@
             "UserRegistrations",
             "users.test_helpers"
           ]
-        },
+        }
+      ],
+      "sha256": "ca544824ceaeb4985d2cb2d831d78456b0d7d5ddc10a31c8bfcec7183db7bb0e"
+    },
+    {
+      "label": "//test/users/test_helpers:usertesthelper",
+      "kind": "scala_library",
+      "files": [
         {
           "filename": "UserTestHelper.scala",
           "imports": [
@@ -6106,7 +7037,7 @@
           }
         }
       ],
-      "sha256": "e742b1ee23139baae9bd826abfb7bbe47de0b5d7f8e9415f6ff9e1385d0242e5"
+      "sha256": "bacd010daae75c8480bad5a05e592455493e7fdcb55f44c61a8ebfb46410d610"
     }
   ],
   "key": "1"

@@ -1,20 +1,41 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "Authenticator.scala",
-        "Profile.scala",
-        "SecurityUserCreator.scala",
-        "SecurityUserProvider.scala",
-        "SecurityUserUpdater.scala",
-        "TokenGenerator.scala",
-    ],
+    name = "authenticator",
+    srcs = ["Authenticator.scala"],
     visibility = ["//visibility:public"],
     deps = [
-        "//app/authentication/models:scala",
-        "//app/commons/models:scala",
         "@maven//:com_typesafe_play_play_2_13",
         "@maven//:com_typesafe_slick_slick_2_13",
     ],
+)
+
+scala_library(
+    name = "profile",
+    srcs = ["Profile.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "securityusercreator",
+    srcs = ["SecurityUserCreator.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "securityuserprovider",
+    srcs = ["SecurityUserProvider.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "securityuserupdater",
+    srcs = ["SecurityUserUpdater.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "tokengenerator",
+    srcs = ["TokenGenerator.scala"],
+    visibility = ["//visibility:public"],
 )

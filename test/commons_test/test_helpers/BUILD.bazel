@@ -1,49 +1,92 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "BaseOneServerPerTest_WithBeforeAndAfterHooks.scala",
-        "FixedDateTimeProvider.scala",
-        "Host.scala",
-        "OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp.scala",
-        "ProgrammaticDateTimeProvider.scala",
-        "RealWorldWithServerAndTestConfigBaseTest.scala",
-        "ResponseTransformer.scala",
-        "TestUtils.scala",
-        "WithApplicationComponents_FixedForCompileTimeTestSetUp.scala",
-        "WithArticleTestHelper.scala",
-        "WithAwaitUtilities.scala",
-        "WithTestExecutionContext.scala",
-        "WithUserTestHelper.scala",
-        "WsScalaTestClientWithHost.scala",
-    ],
+    name = "baseoneserverpertest_withbeforeandafterhooks",
+    srcs = ["BaseOneServerPerTest_WithBeforeAndAfterHooks.scala"],
     visibility = ["//visibility:public"],
-    exports = [
-        "//app/commons/repositories:scala",
-        "//app/commons/services:scala",
-    ],
+    exports = ["@maven//:org_scalatestplus_play_scalatestplus_play_2_13"],
     deps = [
-        "//app/articles:scala",
-        "//app/authentication:scala",
-        "//app/authentication/jwt:scala",
-        "//app/commons:scala",
-        "//app/commons/config:scala",
-        "//app/commons/repositories:scala",
-        "//app/commons/services:scala",
-        "//app/config:scala",
-        "//app/users:scala",
-        "//app/users/models:scala",
-        "//test/articles/test_helpers:scala",
-        "//test/core/tags/test_helpers:scala",
-        "//test/users/test_helpers:scala",
         "@maven//:com_typesafe_play_play_2_13",
         "@maven//:com_typesafe_play_play_ahc_ws_2_13",
-        "@maven//:com_typesafe_play_play_exceptions",
-        "@maven//:com_typesafe_play_play_json_2_13",
-        "@maven//:com_typesafe_play_play_ws_standalone_json_2_13",
-        "@maven//:com_typesafe_slick_slick_2_13",
         "@maven//:org_scalatest_scalatest_2_13",
         "@maven//:org_scalatestplus_play_scalatestplus_play_2_13",
     ],
+)
+
+scala_library(
+    name = "fixeddatetimeprovider",
+    srcs = ["FixedDateTimeProvider.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "host",
+    srcs = ["Host.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "oneserverpertestwithcomponents_fixedforcompiletimetestsetup",
+    srcs = ["OneServerPerTestWithComponents_FixedForCompileTimeTestSetUp.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "programmaticdatetimeprovider",
+    srcs = ["ProgrammaticDateTimeProvider.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "realworldwithserverandtestconfigbasetest",
+    srcs = ["RealWorldWithServerAndTestConfigBaseTest.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "responsetransformer",
+    srcs = ["ResponseTransformer.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "testutils",
+    srcs = ["TestUtils.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "withapplicationcomponents_fixedforcompiletimetestsetup",
+    srcs = ["WithApplicationComponents_FixedForCompileTimeTestSetUp.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "witharticletesthelper",
+    srcs = ["WithArticleTestHelper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "withawaitutilities",
+    srcs = ["WithAwaitUtilities.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "withtestexecutioncontext",
+    srcs = ["WithTestExecutionContext.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "withusertesthelper",
+    srcs = ["WithUserTestHelper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "wsscalatestclientwithhost",
+    srcs = ["WsScalaTestClientWithHost.scala"],
+    visibility = ["//visibility:public"],
 )

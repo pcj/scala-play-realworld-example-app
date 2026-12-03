@@ -1,16 +1,24 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
+    name = "taglisttest",
     srcs = ["TagListTest.scala"],
     visibility = ["//visibility:public"],
     exports = ["//test/commons_test/test_helpers:scala"],
     deps = [
-        "//app/articles/models:scala",
-        "//app/users/models:scala",
-        "//test/articles/test_helpers:scala",
-        "//test/commons_test/test_helpers:scala",
-        "//test/users/test_helpers:scala",
+        "//app/articles/models:articlewithtags",
+        "//app/articles/models:newtag",
+        "//app/articles/models:taglistwrapper",
+        "//app/users/models:userdetailswithtoken",
+        "//test/articles/test_helpers:articles",
+        "//test/articles/test_helpers:tags",
+        "//test/commons_test/test_helpers:realworldwithserverandtestconfigbasetest",
+        "//test/commons_test/test_helpers:witharticletesthelper",
+        "//test/commons_test/test_helpers:withusertesthelper",
+        "//test/users/test_helpers:userregistrations",
+        "@maven//:com_typesafe_play_play_ws_2_13",
+        "@maven//:com_typesafe_play_play_ws_standalone_2_13",
         "@maven//:com_typesafe_play_play_ws_standalone_json_2_13",
+        "@maven//:com_typesafe_play_play_ws_standalone_xml_2_13",
     ],
 )

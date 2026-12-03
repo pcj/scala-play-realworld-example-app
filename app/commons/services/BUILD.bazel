@@ -1,15 +1,14 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "ActionRunner.scala",
-        "InstantProvider.scala",
-    ],
+    name = "actionrunner",
+    srcs = ["ActionRunner.scala"],
     visibility = ["//visibility:public"],
-    exports = ["//app/commons/repositories:scala"],
-    deps = [
-        "//app/commons/repositories:scala",
-        "@maven//:com_typesafe_slick_slick_2_13",  # keep
-    ],
+    deps = ["//app/commons/repositories:dbconfighelper"],
+)
+
+scala_library(
+    name = "instantprovider",
+    srcs = ["InstantProvider.scala"],
+    visibility = ["//visibility:public"],
 )

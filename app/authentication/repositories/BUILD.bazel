@@ -1,15 +1,15 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
+    name = "securityuserrepo",
     srcs = ["SecurityUserRepo.scala"],
     visibility = ["//visibility:public"],
     deps = [
-        "//app/authentication/exceptions:scala",
-        "//app/authentication/models:scala",
-        "//app/commons/exceptions:scala",
-        "//app/commons/models:scala",
-        "//app/commons/utils:scala",
+        "//app/authentication/exceptions:missingsecurityuserexception",
+        "//app/authentication/models:securityuser",
+        "//app/commons/exceptions:missingmodelexception",
+        "//app/commons/models:email",
+        "//app/commons/utils:dbioutils",
         "@maven//:com_typesafe_slick_slick_2_13",
     ],
 )

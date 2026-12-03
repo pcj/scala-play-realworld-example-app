@@ -27,6 +27,8 @@ SCALA_GAZELLE_CACHE_KEY = "1"
 # gazelle:resolve_conflicts scala_proto_package
 # gazelle:resolve_conflicts predefined_label
 
+# gazelle:scala_annotate imports
+
 gazelle_binary(
     name = "gazelle-custom",
     languages = [

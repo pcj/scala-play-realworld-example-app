@@ -1,21 +1,27 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "ProfileTestHelper.scala",
-        "UserRegistrations.scala",
-        "UserTestHelper.scala",
-    ],
+    name = "profiletesthelper",
+    srcs = ["ProfileTestHelper.scala"],
     visibility = ["//visibility:public"],
     exports = ["//test/commons_test/test_helpers:scala"],
     deps = [
-        "//app/authentication/models:scala",
-        "//app/commons/models:scala",
-        "//app/users/models:scala",
-        "//test/commons_test/test_helpers:scala",
+        "//app/commons/models:username",
+        "//test/commons_test/test_helpers:responsetransformer",
+        "//test/commons_test/test_helpers:wsscalatestclientwithhost",
         "@maven//:com_typesafe_play_play_2_13",
-        "@maven//:com_typesafe_play_play_json_2_13",
-        "@maven//:com_typesafe_play_play_ws_standalone_json_2_13",
+        "@maven//:com_typesafe_play_play_ws_standalone_2_13",
     ],
+)
+
+scala_library(
+    name = "userregistrations",
+    srcs = ["UserRegistrations.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "usertesthelper",
+    srcs = ["UserTestHelper.scala"],
+    visibility = ["//visibility:public"],
 )

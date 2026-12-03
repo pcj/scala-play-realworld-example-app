@@ -1,11 +1,14 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "DbioUtils.scala",
-        "RealWorldStringUtils.scala",
-    ],
+    name = "dbioutils",
+    srcs = ["DbioUtils.scala"],
     visibility = ["//visibility:public"],
     deps = ["@maven//:com_typesafe_slick_slick_2_13"],
+)
+
+scala_library(
+    name = "realworldstringutils",
+    srcs = ["RealWorldStringUtils.scala"],
+    visibility = ["//visibility:public"],
 )

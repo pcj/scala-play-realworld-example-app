@@ -1,25 +1,53 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "ArticleRepo.scala",
-        "ArticleTagAssociationRepo.scala",
-        "ArticleWithTagsRepo.scala",
-        "CommentRepo.scala",
-        "CommentWithAuthorRepo.scala",
-        "FavoriteAssociationRepo.scala",
-        "TagRepo.scala",
-    ],
+    name = "articlerepo",
+    srcs = ["ArticleRepo.scala"],
     visibility = ["//visibility:public"],
     deps = [
-        "//app/articles/models:scala",
-        "//app/commons/exceptions:scala",
-        "//app/commons/models:scala",
-        "//app/commons/utils:scala",
-        "//app/users/models:scala",
-        "//app/users/repositories:scala",
+        "//app/articles/models:tag",
+        "//app/commons/exceptions:missingmodelexception",
+        "//app/commons/utils:dbioutils",
+        "//app/users/models:user",
+        "//app/users/repositories:followassociationrepo",
+        "//app/users/repositories:userrepo",
         "@maven//:com_typesafe_slick_slick_2_13",
         "@maven//:org_apache_commons_commons_lang3",
     ],
+)
+
+scala_library(
+    name = "articletagassociationrepo",
+    srcs = ["ArticleTagAssociationRepo.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlewithtagsrepo",
+    srcs = ["ArticleWithTagsRepo.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "commentrepo",
+    srcs = ["CommentRepo.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "commentwithauthorrepo",
+    srcs = ["CommentWithAuthorRepo.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "favoriteassociationrepo",
+    srcs = ["FavoriteAssociationRepo.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "tagrepo",
+    srcs = ["TagRepo.scala"],
+    visibility = ["//visibility:public"],
 )

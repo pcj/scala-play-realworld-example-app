@@ -1,29 +1,75 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "FollowAssociation.scala",
-        "Profile.scala",
-        "ProfileWrapper.scala",
-        "UpdateUserWrapper.scala",
-        "User.scala",
-        "UserDetails.scala",
-        "UserDetailsWithToken.scala",
-        "UserDetailsWrapper.scala",
-        "UserRegistration.scala",
-        "UserRegistrationWrapper.scala",
-        "UserUpdate.scala",
-    ],
+    name = "followassociation",
+    srcs = ["FollowAssociation.scala"],
     visibility = ["//visibility:public"],
     exports = ["//app/commons/models:scala"],
     deps = [
-        # "//app/authentication/models:scala",
-        "//app/commons/models:scala",
-        "@maven//:com_typesafe_play_play_json_2_13",
+        "//app/commons/models:baseid",
+        "//app/commons/models:idmetamodel",
+        "//app/commons/models:property",
+        "//app/commons/models:withid",
         "@maven//:com_typesafe_slick_slick_2_13",
-        "@maven//:com_typesafe_play_play_functional_2_13",  # keep
-        "@maven//:com_fasterxml_jackson_core_jackson_core",  # keep
-        "@maven//:com_fasterxml_jackson_core_jackson_databind",  # keep
     ],
+)
+
+scala_library(
+    name = "profile",
+    srcs = ["Profile.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "profilewrapper",
+    srcs = ["ProfileWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "updateuserwrapper",
+    srcs = ["UpdateUserWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "user",
+    srcs = ["User.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userdetails",
+    srcs = ["UserDetails.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userdetailswithtoken",
+    srcs = ["UserDetailsWithToken.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userdetailswrapper",
+    srcs = ["UserDetailsWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userregistration",
+    srcs = ["UserRegistration.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userregistrationwrapper",
+    srcs = ["UserRegistrationWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userupdate",
+    srcs = ["UserUpdate.scala"],
+    visibility = ["//visibility:public"],
 )

@@ -1,32 +1,67 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "ArticleCreateUpdateService.scala",
-        "ArticleDeleteService.scala",
-        "ArticleFavoriteService.scala",
-        "ArticleReadService.scala",
-        "ArticleValidator.scala",
-        "ArticleWriteService.scala",
-        "CommentService.scala",
-        "Slugifier.scala",
-        "TagService.scala",
-    ],
+    name = "articlecreateupdateservice",
+    srcs = ["ArticleCreateUpdateService.scala"],
     visibility = ["//visibility:public"],
     deps = [
-        "//app/articles/exceptions:scala",
-        "//app/articles/models:scala",
-        "//app/articles/repositories:scala",
-        "//app/commons/exceptions:scala",
-        "//app/commons/models:scala",
-        "//app/commons/repositories:scala",
-        "//app/commons/utils:scala",
-        "//app/commons/validations:scala",
-        "//app/users/models:scala",
-        "//app/users/repositories:scala",
-        "@maven//:com_github_slugify_slugify",
+        "//app/articles/repositories:articlerepo",
+        "//app/articles/repositories:articletagassociationrepo",
+        "//app/articles/repositories:articlewithtagsrepo",
+        "//app/articles/repositories:tagrepo",
+        "//app/commons/exceptions:validationexception",
+        "//app/commons/repositories:datetimeprovider",
+        "//app/commons/utils:dbioutils",
+        "//app/users/models:user",
+        "//app/users/repositories:userrepo",
         "@maven//:com_typesafe_slick_slick_2_13",
-        "@maven//:org_apache_commons_commons_lang3",
     ],
+)
+
+scala_library(
+    name = "articledeleteservice",
+    srcs = ["ArticleDeleteService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlefavoriteservice",
+    srcs = ["ArticleFavoriteService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlereadservice",
+    srcs = ["ArticleReadService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlevalidator",
+    srcs = ["ArticleValidator.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlewriteservice",
+    srcs = ["ArticleWriteService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "commentservice",
+    srcs = ["CommentService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "slugifier",
+    srcs = ["Slugifier.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "tagservice",
+    srcs = ["TagService.scala"],
+    visibility = ["//visibility:public"],
 )

@@ -1,11 +1,13 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "MissingModelException.scala",
-        "ValidationException.scala",
-    ],
+    name = "missingmodelexception",
+    srcs = ["MissingModelException.scala"],
     visibility = ["//visibility:public"],
-    deps = ["//app/commons/validations:scala"],
+)
+
+scala_library(
+    name = "validationexception",
+    srcs = ["ValidationException.scala"],
+    visibility = ["//visibility:public"],
 )

@@ -1,21 +1,24 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "SecurityUserService.scala",
-        "UsernameAndPasswordAuthenticator.scala",
-    ],
+    name = "securityuserservice",
+    srcs = ["SecurityUserService.scala"],
     visibility = ["//visibility:public"],
     deps = [
-        "//app/authentication/api:scala",
-        "//app/authentication/exceptions:scala",
-        "//app/authentication/repositories:scala",
-        "//app/commons/models:scala",
-        "//app/commons/repositories:scala",
-        "//app/commons/services:scala",
-        "@maven//:com_typesafe_play_play_2_13",
+        "//app/authentication/api:securityusercreator",
+        "//app/authentication/api:securityuserprovider",
+        "//app/authentication/api:securityuserupdater",
+        "//app/authentication/repositories:securityuserrepo",
+        "//app/commons/models:email",
+        "//app/commons/repositories:datetimeprovider",
+        "//app/commons/services:actionrunner",
         "@maven//:com_typesafe_slick_slick_2_13",
         "@maven//:org_mindrot_jbcrypt",
     ],
+)
+
+scala_library(
+    name = "usernameandpasswordauthenticator",
+    srcs = ["UsernameAndPasswordAuthenticator.scala"],
+    visibility = ["//visibility:public"],
 )

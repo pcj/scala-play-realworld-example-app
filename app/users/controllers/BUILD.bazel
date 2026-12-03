@@ -1,37 +1,69 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "AuthenticatedActionBuilder.scala",
-        "AuthenticatedUserRequest.scala",
-        "BaseActionBuilder.scala",
-        "HttpExceptionResponse.scala",
-        "JwtAuthenticatedActionBuilder.scala",
-        "JwtOptionallyAuthenticatedActionBuilder.scala",
-        "LoginController.scala",
-        "OptionallyAuthenticatedActionBuilder.scala",
-        "OptionallyAuthenticatedUserRequest.scala",
-        "ProfileController.scala",
-        "UserController.scala",
-    ],
+    name = "authenticatedactionbuilder",
+    srcs = ["AuthenticatedActionBuilder.scala"],
     visibility = ["//visibility:public"],
-    exports = ["//app/commons/controllers:scala"],
-    deps = [
-        "//app/authentication/api:scala",
-        "//app/authentication/exceptions:scala",
-        "//app/authentication/jwt/services:scala",
-        "//app/authentication/models:scala",
-        "//app/commons/controllers:scala",
-        "//app/commons/exceptions:scala",
-        "//app/commons/models:scala",
-        "//app/commons/services:scala",
-        "//app/users/authentication:scala",
-        "//app/users/models:scala",
-        "//app/users/repositories:scala",
-        "//app/users/services:scala",
-        "@maven//:com_typesafe_play_play_2_13",
-        "@maven//:com_typesafe_play_play_json_2_13",
-        "@maven//:com_typesafe_slick_slick_2_13",
-    ],
+    exports = ["@maven//:com_typesafe_play_play_2_13"],
+    deps = ["@maven//:com_typesafe_play_play_2_13"],
+)
+
+scala_library(
+    name = "authenticateduserrequest",
+    srcs = ["AuthenticatedUserRequest.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "baseactionbuilder",
+    srcs = ["BaseActionBuilder.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "httpexceptionresponse",
+    srcs = ["HttpExceptionResponse.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "jwtauthenticatedactionbuilder",
+    srcs = ["JwtAuthenticatedActionBuilder.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "jwtoptionallyauthenticatedactionbuilder",
+    srcs = ["JwtOptionallyAuthenticatedActionBuilder.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "logincontroller",
+    srcs = ["LoginController.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "optionallyauthenticatedactionbuilder",
+    srcs = ["OptionallyAuthenticatedActionBuilder.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "optionallyauthenticateduserrequest",
+    srcs = ["OptionallyAuthenticatedUserRequest.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "profilecontroller",
+    srcs = ["ProfileController.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "usercontroller",
+    srcs = ["UserController.scala"],
+    visibility = ["//visibility:public"],
 )

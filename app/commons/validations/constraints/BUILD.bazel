@@ -1,17 +1,53 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "EmailAlreadyTakenViolation.scala",
-        "InvalidEmailViolation.scala",
-        "MaxLengthViolation.scala",
-        "MinLengthViolation.scala",
-        "NotNullViolation.scala",
-        "PrefixOrSuffixWithWhiteSpacesViolation.scala",
-        "UsernameAlreadyTakenViolation.scala",
-        "Violation.scala",
-    ],
+    name = "emailalreadytakenviolation",
+    srcs = ["EmailAlreadyTakenViolation.scala"],
     visibility = ["//visibility:public"],
-    deps = ["//app/commons/models:scala"],
+    deps = [
+        ":violation",
+        "//app/commons/models:email",
+    ],
+)
+
+scala_library(
+    name = "invalidemailviolation",
+    srcs = ["InvalidEmailViolation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "maxlengthviolation",
+    srcs = ["MaxLengthViolation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "minlengthviolation",
+    srcs = ["MinLengthViolation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "notnullviolation",
+    srcs = ["NotNullViolation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "prefixorsuffixwithwhitespacesviolation",
+    srcs = ["PrefixOrSuffixWithWhiteSpacesViolation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "usernamealreadytakenviolation",
+    srcs = ["UsernameAlreadyTakenViolation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "violation",
+    srcs = ["Violation.scala"],
+    visibility = ["//visibility:public"],
 )

@@ -1,8 +1,8 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
+    name = "propertyviolation",
     srcs = ["PropertyViolation.scala"],
     visibility = ["//visibility:public"],
-    deps = ["//app/commons/validations/constraints:scala"],
+    deps = ["//app/commons/validations/constraints:violation"],
 )

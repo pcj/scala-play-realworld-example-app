@@ -1,37 +1,137 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "Article.scala",
-        "ArticlePage.scala",
-        "ArticleTagAssociation.scala",
-        "ArticleUpdate.scala",
-        "ArticleUpdateWrapper.scala",
-        "ArticleWithTags.scala",
-        "ArticleWrapper.scala",
-        "ArticlesPageRequest.scala",
-        "Comment.scala",
-        "CommentList.scala",
-        "CommentWithAuthor.scala",
-        "CommentWrapper.scala",
-        "FavoriteAssociation.scala",
-        "NewArticle.scala",
-        "NewArticleWrapper.scala",
-        "NewComment.scala",
-        "NewCommentWrapper.scala",
-        "NewTag.scala",
-        "Tag.scala",
-        "TagListWrapper.scala",
-        "UserFeedPageRequest.scala",
-    ],
+    name = "article",
+    srcs = ["Article.scala"],
     visibility = ["//visibility:public"],
     exports = ["//app/commons/models:scala"],
     deps = [
-        "//app/commons/models:scala",
-        "//app/commons/repositories:scala",
-        "//app/users/models:scala",
+        "//app/commons/models:baseid",
+        "//app/commons/models:idmetamodel",
+        "//app/commons/models:property",
+        "//app/commons/models:withid",
+        "//app/users/models:user",
         "@maven//:com_typesafe_play_play_json_2_13",
         "@maven//:com_typesafe_slick_slick_2_13",
     ],
+)
+
+scala_library(
+    name = "articlepage",
+    srcs = ["ArticlePage.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articletagassociation",
+    srcs = ["ArticleTagAssociation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articleupdate",
+    srcs = ["ArticleUpdate.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articleupdatewrapper",
+    srcs = ["ArticleUpdateWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlewithtags",
+    srcs = ["ArticleWithTags.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlewrapper",
+    srcs = ["ArticleWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "articlespagerequest",
+    srcs = ["ArticlesPageRequest.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "comment",
+    srcs = ["Comment.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "commentlist",
+    srcs = ["CommentList.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "commentwithauthor",
+    srcs = ["CommentWithAuthor.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "commentwrapper",
+    srcs = ["CommentWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "favoriteassociation",
+    srcs = ["FavoriteAssociation.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "newarticle",
+    srcs = ["NewArticle.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "newarticlewrapper",
+    srcs = ["NewArticleWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "newcomment",
+    srcs = ["NewComment.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "newcommentwrapper",
+    srcs = ["NewCommentWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "newtag",
+    srcs = ["NewTag.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "tag",
+    srcs = ["Tag.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "taglistwrapper",
+    srcs = ["TagListWrapper.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userfeedpagerequest",
+    srcs = ["UserFeedPageRequest.scala"],
+    visibility = ["//visibility:public"],
 )

@@ -1,19 +1,26 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "FollowAssociationRepo.scala",
-        "ProfileRepo.scala",
-        "UserRepo.scala",
-    ],
+    name = "followassociationrepo",
+    srcs = ["FollowAssociationRepo.scala"],
     visibility = ["//visibility:public"],
     deps = [
-        "//app/authentication/models:scala",
-        "//app/commons/exceptions:scala",
-        "//app/commons/models:scala",
-        "//app/commons/utils:scala",
-        "//app/users/models:scala",
+        "//app/commons/models:baseid",
+        "//app/commons/models:withid",
+        "//app/users/models:followassociation",
+        "//app/users/models:user",
         "@maven//:com_typesafe_slick_slick_2_13",
     ],
+)
+
+scala_library(
+    name = "profilerepo",
+    srcs = ["ProfileRepo.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userrepo",
+    srcs = ["UserRepo.scala"],
+    visibility = ["//visibility:public"],
 )

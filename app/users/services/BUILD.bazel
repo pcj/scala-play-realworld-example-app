@@ -1,30 +1,54 @@
 load("@io_bazel_rules_scala//scala:scala.bzl", "scala_library")
 
 scala_library(
-    name = "scala",
-    srcs = [
-        "EmailValidator.scala",
-        "PasswordValidator.scala",
-        "ProfileService.scala",
-        "UserRegistrationService.scala",
-        "UserRegistrationValidator.scala",
-        "UserService.scala",
-        "UserUpdateValidator.scala",
-        "UsernameValidator.scala",
-    ],
+    name = "emailvalidator",
+    srcs = ["EmailValidator.scala"],
     visibility = ["//visibility:public"],
     deps = [
-        "//app/authentication/api:scala",
-        "//app/authentication/models:scala",
-        "//app/commons/exceptions:scala",
-        "//app/commons/models:scala",
-        "//app/commons/repositories:scala",
-        "//app/commons/services:scala",
-        "//app/commons/utils:scala",
-        "//app/commons/validations:scala",
-        "//app/users/models:scala",
-        "//app/users/repositories:scala",
-        "@maven//:com_typesafe_play_play_exceptions",
+        "//app/authentication/api:securityuserprovider",
+        "//app/commons/models:email",
         "@maven//:com_typesafe_slick_slick_2_13",
     ],
+)
+
+scala_library(
+    name = "passwordvalidator",
+    srcs = ["PasswordValidator.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "profileservice",
+    srcs = ["ProfileService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userregistrationservice",
+    srcs = ["UserRegistrationService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userregistrationvalidator",
+    srcs = ["UserRegistrationValidator.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userservice",
+    srcs = ["UserService.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "userupdatevalidator",
+    srcs = ["UserUpdateValidator.scala"],
+    visibility = ["//visibility:public"],
+)
+
+scala_library(
+    name = "usernamevalidator",
+    srcs = ["UsernameValidator.scala"],
+    visibility = ["//visibility:public"],
 )
